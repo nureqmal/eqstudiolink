@@ -76,7 +76,7 @@
         <img src="/assets/logo/logo-64.png" alt="eqstudio.link" style="width:34px; height:34px; border-radius:8px;" />
         <span style="font-family:var(--font-display); font-weight:700; font-size:1.15rem; color:var(--ink);">eqstudio</span>
       </a>
-      <a href="/billing.html" id="tier-badge" class="tier-badge tier-free" style="display:inline-flex; font-size:0.72rem; padding:0.2rem 0.55rem;">Pelan Percuma</a>
+      <a href="/billing.html" id="tier-badge" class="tier-badge tier-free" style="display:inline-flex; font-size:0.68rem; padding:0.2rem 0.45rem; white-space:nowrap; text-transform:uppercase; font-weight:700; letter-spacing:0.02em;">PERCUMA</a>
     </div>
 
     <!-- Quick + Create Button (Calendly Style) -->
@@ -152,7 +152,7 @@
  <div class="db-topbar-mobile">
  <div style="display:flex; align-items:center; gap:0.5rem; min-width:0;">
  <a href="/dashboard.html" class="brand"><img src="/assets/logo/logo-64.png" alt="eqstudio.link" /></a>
- <a href="/billing.html" id="tier-badge-mobile" class="tier-badge tier-free" style="display:inline-flex;">Pelan Percuma <span class="tier-badge-upgrade">· Naik Taraf</span></a>
+ <a href="/billing.html" id="tier-badge-mobile" class="tier-badge tier-free" style="display:inline-flex; font-size:0.68rem; padding:0.2rem 0.45rem; white-space:nowrap; text-transform:uppercase; font-weight:700; letter-spacing:0.02em;">PERCUMA</a>
  </div>
  <div style="display:flex; gap:0.35rem; align-items:center; flex-shrink:0;">
  <div class="lang-toggle" id="db-lang-toggle" title="Tukar Bahasa / Switch Language">
@@ -284,33 +284,36 @@
 
  <div class="card storefront-live-card" id="home-storefront-cockpit">
  <!-- Header Row: Title, Live Status, and Compact Readiness Gauge -->
- <div class="sf-live-header">
- <div class="sf-live-title-group">
- <div class="sf-live-icon-badge">
+ <div class="sf-live-header" style="align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.75rem;">
+ <div class="sf-live-title-group" style="margin-bottom:0;">
+ <div class="sf-live-icon-badge" style="width:36px; height:36px;">
  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
  </div>
  <div>
- <div class="sf-live-title-row">
- <h2 class="sf-live-title" data-i18n="sf_live_storefront_title">Laman Jualan Rasmi Bio (Paparan Pelanggan)</h2>
+ <div class="sf-live-title-row" style="gap:0.5rem; align-items:center;">
+ <h2 class="sf-live-title" style="font-size:1.05rem;" data-i18n="sf_live_storefront_title">Laman Jualan Rasmi Bio</h2>
  <span class="sf-live-status-pill" id="sf-status-pill">
  <span class="sf-status-dot"></span>
- <span id="sf-status-label" data-i18n="sf_score_optimized">Super-Optimized (Sedia Viral)</span>
+ <span id="sf-status-label" data-i18n="sf_score_optimized">Super-Optimized</span>
  </span>
  </div>
- <p class="sf-live-desc" id="sf-live-desc" data-i18n="sf_live_sub">Pautan rasmi di bio Instagram &amp; TikTok. Pelanggan pilih pakej, semak tarikh &amp; bayar deposit automatik.</p>
+ <p class="sf-live-desc" id="sf-live-desc" style="font-size:0.78rem; margin:0.15rem 0 0;" data-i18n="sf_live_sub">Pautan rasmi di bio media sosial anda untuk tempahan dan deposit automatik.</p>
  </div>
  </div>
 
  <!-- Compact Readiness Gauge & Clickable Quick Pillars -->
- <div class="sf-readiness-box" id="sf-readiness-box">
- <div class="sf-readiness-top">
- <span class="sf-readiness-label" data-i18n="sf_readiness_score">Kesiapsiagaan Laman Jualan</span>
- <span class="sf-readiness-pct" id="sf-score-number">100%</span>
+ <div class="sf-readiness-box" id="sf-readiness-box" style="margin-top:0; padding:0.45rem 0.75rem; border-radius:10px; min-width:220px;">
+ <div class="sf-readiness-top" style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.25rem;">
+ <span class="sf-readiness-label" style="font-size:0.72rem; font-weight:600;" data-i18n="sf_readiness_score">Kesiapsiagaan Laman</span>
+ <div style="display:flex; align-items:center; gap:0.4rem;">
+ <span class="sf-readiness-pct" id="sf-score-number" style="font-size:0.78rem; font-weight:700;">100%</span>
+ <button type="button" id="sf-readiness-toggle-btn" class="sf-readiness-toggle-btn">Semak Langkah ▾</button>
  </div>
- <div class="sf-readiness-track">
+ </div>
+ <div class="sf-readiness-track" style="height:4px; margin-bottom:0;">
  <div class="sf-readiness-bar" id="sf-progress-bar" style="width: 100%;"></div>
  </div>
- <div class="sf-quick-pills">
+ <div class="sf-quick-pills" id="sf-quick-pills-list" style="display:none; margin-top:0.6rem; padding-top:0.6rem; border-top:1px dashed var(--paper-line);">
  <button type="button" class="sf-q-pill completed" id="sf-pill-profile" data-page="tetapan-profil">
  <span class="sf-q-dot"></span>
  <span data-i18n="sf_pill_profile">Profil &amp; Logo</span>
@@ -388,119 +391,40 @@
  </div>
  </div>
 
+ <div class="card" id="home-recent-bookings-card" style="margin-bottom:1.5rem; display:block;">
+ <div class="section-title"><h2 style="margin:0; font-size:0.95rem;" data-i18n="home_recent_bookings_title">Booking Terbaru</h2></div>
+ <div style="overflow-x:auto; margin-top:0.6rem;">
+ <table class="home-recent-table">
+ <thead>
+ <tr>
+ <th data-i18n="home_recent_th_client">Pelanggan</th>
+ <th data-i18n="home_recent_th_date">Tarikh Booking</th>
+ <th data-i18n="home_recent_th_status">Status</th>
+ <th style="text-align:right;" data-i18n="home_recent_th_amount">Amaun</th>
+ </tr>
+ </thead>
+ <tbody id="home-recent-bookings-body"></tbody>
+ </table>
+ </div>
+ </div>
+
+
  <!-- ═════════════════════════════════════════════════════════════════════
  DESKTOP OPERATIONS COMMAND COCKPIT (Desktop Only — Hidden on Mobile)
  ═════════════════════════════════════════════════════════════════════ -->
- <div class="desktop-ops-cockpit" id="desktop-ops-cockpit">
- <!-- 1. Ops Pulse & Telemetry Status Bar -->
- <div class="desktop-ops-pulse-bar">
- <div class="ops-pulse-group">
- <span class="ops-pulse-indicator">
- <span class="ops-pulse-dot"></span>
- <span class="ops-pulse-label" data-i18n="ops_hud_title">STUDIO OPS HUD</span>
- </span>
- <span class="ops-pulse-divider">|</span>
- <span class="ops-telemetry-item">
- <span class="ops-telemetry-k" data-i18n="ops_collection_rate">Collection Rate:</span>
- <span class="ops-telemetry-v" id="desktop-ops-collection-rate">0%</span>
- </span>
- <span class="ops-pulse-divider">|</span>
- <span class="ops-telemetry-item">
- <span class="ops-telemetry-k" data-i18n="ops_avg_ticket">Avg Ticket:</span>
- <span class="ops-telemetry-v" id="desktop-ops-avg-ticket">RM0.00</span>
- </span>
- <span class="ops-pulse-divider">|</span>
- <span class="ops-telemetry-item">
- <span class="ops-telemetry-k" data-i18n="ops_active_links">Active Links:</span>
- <span class="ops-telemetry-v" id="desktop-ops-active-links">0</span>
- </span>
- </div>
- <div class="ops-command-shortcut-tip">
- <kbd>Ctrl</kbd>+<kbd>K</kbd> <span data-i18n="ops_cmd_tip">Pintas Perintah</span>
- </div>
- </div>
 
- <!-- 2. Dual-Column Technical Visualizers: Aging Matrix & Booking Heatmap -->
- <div class="desktop-telemetry-grid">
- <!-- Aging Receivables Matrix Widget -->
- <div class="card desktop-telemetry-card">
- <div class="desktop-telemetry-header">
- <div class="desktop-telemetry-title">
- <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
- <span data-i18n="ops_aging_title">Penuaan Invois & Pendedahan Tunai</span>
+<details class="dashboard-collapse-card" id="details-inline-ops" style="margin-bottom:1.25rem;">
+ <summary class="dashboard-collapse-summary">
+ <div style="display:flex; align-items:center; gap:0.6rem;">
+ <span style="font-size:1.05rem;">⚙️</span>
+ <span style="font-weight:700;">Kawalan Operasi Terus (INLINE OPS)</span>
+ <span class="dashboard-collapse-badge">Pilihan Lanjutan</span>
  </div>
- <span class="desktop-telemetry-tag" id="aging-total-unpaid-tag">RM0 Belum Dikutip</span>
- </div>
-
- <div class="aging-matrix-distribution">
- <div class="aging-matrix-bar" id="aging-progress-bar">
- <div class="aging-bar-seg seg-safe" style="width:0%;" title="Normal (< 7 hari)"></div>
- <div class="aging-bar-seg seg-warning" style="width:0%;" title="Perhatian (7-14 hari)"></div>
- <div class="aging-bar-seg seg-danger" style="width:0%;" title="Lewat (> 14 hari)"></div>
- </div>
- </div>
-
- <div class="aging-matrix-grid">
- <div class="aging-cell seg-safe">
- <span class="aging-label" data-i18n="ops_aging_safe_label">0 - 7 HARI</span>
- <span class="aging-val" id="aging-val-safe">RM0</span>
- <span class="aging-count" id="aging-cnt-safe">0 pelanggan</span>
- </div>
- <div class="aging-cell seg-warning">
- <span class="aging-label" data-i18n="ops_aging_warning_label">8 - 14 HARI</span>
- <span class="aging-val" id="aging-val-warning">RM0</span>
- <span class="aging-count" id="aging-cnt-warning">0 pelanggan</span>
- </div>
- <div class="aging-cell seg-danger">
- <span class="aging-label" data-i18n="ops_aging_danger_label">> 14 HARI (OVERDUE)</span>
- <span class="aging-val" id="aging-val-danger">RM0</span>
- <span class="aging-count" id="aging-cnt-danger">0 pelanggan</span>
- </div>
- </div>
- </div>
-
- <!-- Booking Heatmap & Peak Hours Matrix -->
- <div class="card desktop-telemetry-card">
- <div class="desktop-telemetry-header">
- <div class="desktop-telemetry-title">
- <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
- <span data-i18n="ops_heatmap_title">Kepadatan Slot Mingguan (Heatmap)</span>
- </div>
- <span class="desktop-telemetry-tag" id="heatmap-total-slots-tag">0 slot tempahan</span>
- </div>
-
- <div class="heatmap-container" id="desktop-booking-heatmap">
- <!-- Generated via JS: Days (Mon-Sun) vs Time Slots (Pagi, Tengahari, Petang, Malam) -->
- </div>
- <div class="heatmap-legend">
- <span data-i18n="ops_heatmap_intensity">Intensiti Slot:</span>
- <div class="heatmap-legend-swatches">
- <span class="swatch lvl-0" title="Kosong"></span>
- <span class="swatch lvl-1" title="1 tempahan"></span>
- <span class="swatch lvl-2" title="2 tempahan"></span>
- <span class="swatch lvl-3" title="3+ tempahan (Puncak)"></span>
- </div>
- <span class="hint" style="font-size:0.7rem;" data-i18n="ops_heatmap_peak">(Puncak: Paling Kerap Ditempah)</span>
- </div>
- </div>
- </div>
-
- <!-- 3. Real-Time Operations Activity Feed / Audit Ticker -->
- <div class="card desktop-telemetry-card" style="margin-bottom:1.25rem;">
- <div class="desktop-telemetry-header">
- <div class="desktop-telemetry-title">
- <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
- <span data-i18n="ops_audit_title">Log Audit & Telemetri Aktiviti Masa Nyata</span>
- </div>
- <span class="desktop-telemetry-tag live-badge" data-i18n="ops_audit_live">● AKTIF</span>
- </div>
- <div class="desktop-audit-feed" id="desktop-audit-feed">
- <div class="audit-feed-empty hint" data-i18n="ops_audit_empty">Menyemak log sistem dan aktiviti pelanggan...</div>
- </div>
- </div>
-
+ <span class="dashboard-collapse-chevron">▼</span>
+ </summary>
+ <div class="dashboard-collapse-body" style="padding:0;">
  <!-- 4. Direct-Action Desktop Command Panel (Live Inline Configuration Engine) -->
- <div class="card desktop-direct-action-panel" style="margin-bottom:1.5rem;">
+ <div class="desktop-direct-action-panel" style="margin-bottom:0; border:none; box-shadow:none;">
  <div class="desktop-direct-header">
  <div class="desktop-direct-title-group">
  <span class="desktop-direct-badge" data-i18n="ops_direct_badge">INLINE OPS</span>
@@ -659,8 +583,130 @@
  </div>
  </div>
  </div>
+ </details>
 
- <div class="card home-trend-card" style="margin-bottom:1.5rem;">
+ <details class="dashboard-collapse-card" id="details-studio-ops" style="margin-top:1.25rem;">
+ <summary class="dashboard-collapse-summary">
+ <div style="display:flex; align-items:center; gap:0.6rem;">
+ <span style="font-size:1.05rem;">📊</span>
+ <span style="font-weight:700;">Analitik &amp; Kepadatan Tempahan (Heatmap &amp; Invois)</span>
+ <span class="dashboard-collapse-badge">Analitik</span>
+ </div>
+ <span class="dashboard-collapse-chevron">▼</span>
+ </summary>
+ <div class="dashboard-collapse-body">
+ <div class="desktop-ops-cockpit" id="desktop-ops-cockpit">
+ <!-- 1. Ops Pulse & Telemetry Status Bar -->
+ <div class="desktop-ops-pulse-bar">
+ <div class="ops-pulse-group">
+ <span class="ops-pulse-indicator">
+ <span class="ops-pulse-dot"></span>
+ <span class="ops-pulse-label" data-i18n="ops_hud_title">STUDIO OPS HUD</span>
+ </span>
+ <span class="ops-pulse-divider">|</span>
+ <span class="ops-telemetry-item">
+ <span class="ops-telemetry-k" data-i18n="ops_collection_rate">Collection Rate:</span>
+ <span class="ops-telemetry-v" id="desktop-ops-collection-rate">0%</span>
+ </span>
+ <span class="ops-pulse-divider">|</span>
+ <span class="ops-telemetry-item">
+ <span class="ops-telemetry-k" data-i18n="ops_avg_ticket">Avg Ticket:</span>
+ <span class="ops-telemetry-v" id="desktop-ops-avg-ticket">RM0.00</span>
+ </span>
+ <span class="ops-pulse-divider">|</span>
+ <span class="ops-telemetry-item">
+ <span class="ops-telemetry-k" data-i18n="ops_active_links">Active Links:</span>
+ <span class="ops-telemetry-v" id="desktop-ops-active-links">0</span>
+ </span>
+ </div>
+ <div class="ops-command-shortcut-tip">
+ <kbd>Ctrl</kbd>+<kbd>K</kbd> <span data-i18n="ops_cmd_tip">Pintas Perintah</span>
+ </div>
+ </div>
+
+ <!-- 2. Dual-Column Technical Visualizers: Aging Matrix & Booking Heatmap -->
+ <div class="desktop-telemetry-grid">
+ <!-- Aging Receivables Matrix Widget -->
+ <div class="card desktop-telemetry-card">
+ <div class="desktop-telemetry-header">
+ <div class="desktop-telemetry-title">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+ <span data-i18n="ops_aging_title">Penuaan Invois & Pendedahan Tunai</span>
+ </div>
+ <span class="desktop-telemetry-tag" id="aging-total-unpaid-tag">RM0 Belum Dikutip</span>
+ </div>
+
+ <div class="aging-matrix-distribution">
+ <div class="aging-matrix-bar" id="aging-progress-bar">
+ <div class="aging-bar-seg seg-safe" style="width:0%;" title="Normal (< 7 hari)"></div>
+ <div class="aging-bar-seg seg-warning" style="width:0%;" title="Perhatian (7-14 hari)"></div>
+ <div class="aging-bar-seg seg-danger" style="width:0%;" title="Lewat (> 14 hari)"></div>
+ </div>
+ </div>
+
+ <div class="aging-matrix-grid">
+ <div class="aging-cell seg-safe">
+ <span class="aging-label" data-i18n="ops_aging_safe_label">0 - 7 HARI</span>
+ <span class="aging-val" id="aging-val-safe">RM0</span>
+ <span class="aging-count" id="aging-cnt-safe">0 pelanggan</span>
+ </div>
+ <div class="aging-cell seg-warning">
+ <span class="aging-label" data-i18n="ops_aging_warning_label">8 - 14 HARI</span>
+ <span class="aging-val" id="aging-val-warning">RM0</span>
+ <span class="aging-count" id="aging-cnt-warning">0 pelanggan</span>
+ </div>
+ <div class="aging-cell seg-danger">
+ <span class="aging-label" data-i18n="ops_aging_danger_label">> 14 HARI (OVERDUE)</span>
+ <span class="aging-val" id="aging-val-danger">RM0</span>
+ <span class="aging-count" id="aging-cnt-danger">0 pelanggan</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Booking Heatmap & Peak Hours Matrix -->
+ <div class="card desktop-telemetry-card">
+ <div class="desktop-telemetry-header">
+ <div class="desktop-telemetry-title">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+ <span data-i18n="ops_heatmap_title">Kepadatan Slot Mingguan (Heatmap)</span>
+ </div>
+ <span class="desktop-telemetry-tag" id="heatmap-total-slots-tag">0 slot tempahan</span>
+ </div>
+
+ <div class="heatmap-container" id="desktop-booking-heatmap">
+ <!-- Generated via JS: Days (Mon-Sun) vs Time Slots (Pagi, Tengahari, Petang, Malam) -->
+ </div>
+ <div class="heatmap-legend">
+ <span data-i18n="ops_heatmap_intensity">Intensiti Slot:</span>
+ <div class="heatmap-legend-swatches">
+ <span class="swatch lvl-0" title="Kosong"></span>
+ <span class="swatch lvl-1" title="1 tempahan"></span>
+ <span class="swatch lvl-2" title="2 tempahan"></span>
+ <span class="swatch lvl-3" title="3+ tempahan (Puncak)"></span>
+ </div>
+ <span class="hint" style="font-size:0.7rem;" data-i18n="ops_heatmap_peak">(Puncak: Paling Kerap Ditempah)</span>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </details>
+
+ <!-- 3. Real-Time Operations Activity Feed / Audit Ticker -->
+ <div class="card desktop-telemetry-card" style="margin-bottom:1.25rem;">
+ <div class="desktop-telemetry-header">
+ <div class="desktop-telemetry-title">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+ <span data-i18n="ops_audit_title">Log Audit & Telemetri Aktiviti Masa Nyata</span>
+ </div>
+ <span class="desktop-telemetry-tag live-badge" data-i18n="ops_audit_live">● AKTIF</span>
+ </div>
+ <div class="desktop-audit-feed" id="desktop-audit-feed">
+ <div class="audit-feed-empty hint" data-i18n="ops_audit_empty">Menyemak log sistem dan aktiviti pelanggan...</div>
+ </div>
+ </div>
+
+  <div class="card home-trend-card" style="margin-bottom:1.5rem;">
  <div class="section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
  <h2 style="margin:0; font-size:0.95rem; display:flex; align-items:center; gap:0.45rem;">
  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--stamp);"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
@@ -684,22 +730,7 @@
  <button type="button" class="secondary" id="home-next-action-btn" style="width:auto; padding:0.5rem 1rem; font-size:0.85rem;"></button>
  </div>
 
- <div class="card" id="home-recent-bookings-card" style="margin-bottom:1.5rem; display:none;">
- <div class="section-title"><h2 style="margin:0; font-size:0.95rem;" data-i18n="home_recent_bookings_title">Booking Terbaru</h2></div>
- <div style="overflow-x:auto; margin-top:0.6rem;">
- <table class="home-recent-table">
- <thead>
- <tr>
- <th data-i18n="home_recent_th_client">Pelanggan</th>
- <th data-i18n="home_recent_th_date">Tarikh Booking</th>
- <th data-i18n="home_recent_th_status">Status</th>
- <th style="text-align:right;" data-i18n="home_recent_th_amount">Amaun</th>
- </tr>
- </thead>
- <tbody id="home-recent-bookings-body"></tbody>
- </table>
- </div>
- </div>
+ 
 
  <div class="card home-booking-link-card" id="home-booking-link-card" style="display:none;">
  <p class="hint" style="text-transform:uppercase; font-size:0.7rem; margin:0 0 0.4rem;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <span id="home-link-card-label" data-i18n="home_your_links_title">Link Booking Anda</span></p>
@@ -2285,9 +2316,20 @@
   <div class="modal-overlay" id="event-type-modal" style="display:none;">
     <div class="modal-box" style="max-width:680px; max-height:90vh; overflow-y:auto; padding:1.5rem;">
  <div class="card" style="background:var(--paper); border:1px solid var(--paper-line); border-radius:14px; padding:1.25rem; margin-top:1.25rem;">
- <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid var(--paper-line); padding-bottom:0.6rem;">
- <h4 style="margin:0; font-size:0.95rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:0.4rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg> Tambah / Kemaskini Perkhidmatan</h4>
- <button type="button" id="et-cancel-edit-btn" class="secondary" style="font-size:0.75rem; padding:0.25rem 0.6rem; display:none;" data-i18n="bset_cancel_edit">✕ Batal Kemaskini</button>
+ <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid var(--paper-line); padding-bottom:0.75rem;">
+ <div style="display:flex; align-items:center; gap:0.5rem;">
+   <div style="width:32px; height:32px; border-radius:8px; background:rgba(79, 70, 229, 0.1); color:var(--stamp); display:flex; align-items:center; justify-content:center;">
+     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+   </div>
+   <div>
+     <h4 style="margin:0; font-size:1rem; font-weight:700; color:var(--ink);" id="et-modal-title-text">Tambah / Kemaskini Perkhidmatan</h4>
+     <p class="hint" style="margin:0.1rem 0 0; font-size:0.74rem;">Tetapkan nama servis, durasi masa &amp; ketersediaan jadual.</p>
+   </div>
+ </div>
+ <div style="display:flex; align-items:center; gap:0.4rem;">
+   <button type="button" id="et-cancel-edit-btn" class="secondary" style="font-size:0.75rem; padding:0.25rem 0.6rem; display:none;" data-i18n="bset_cancel_edit">✕ Batal</button>
+   <button type="button" id="et-modal-close-x" class="modal-close-btn" aria-label="Tutup Modal" style="font-size:0.85rem; width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer;" title="Tutup (Esc)">✕</button>
+ </div>
  </div>
 
  <div class="row">
@@ -2452,7 +2494,10 @@
  </div>
  </div>
 
- <button type="button" id="add-event-type-btn" style="margin-top:1rem; width:100%; padding:0.75rem; font-weight:700; border-radius:10px;" data-i18n="bset_add_service">+ Tambah Jenis Perkhidmatan</button>
+ <div style="display:flex; align-items:center; justify-content:flex-end; gap:0.75rem; margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--paper-line);">
+   <button type="button" id="et-modal-cancel-btn" class="secondary" style="padding:0.65rem 1.25rem; font-weight:600; border-radius:10px; cursor:pointer;">Batal</button>
+   <button type="button" id="add-event-type-btn" class="primary" style="padding:0.65rem 1.4rem; font-weight:700; border-radius:10px; cursor:pointer;" data-i18n="bset_add_service">+ Tambah Jenis Perkhidmatan</button>
+ </div>
  </div>
  </div>
  </div>
@@ -9866,11 +9911,11 @@ function parsePosters(val) {
  .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
  .slice(0, 6);
 
+ card.style.display = "block";
  if (recent.length === 0) {
- card.style.display = "none";
+ body.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:1.75rem 1rem; color:var(--ink-soft); font-size:0.85rem;"><span style="font-size:1.2rem; display:block; margin-bottom:0.35rem;">📅</span>Belum ada tempahan terkini. Sebarang tempahan baru dari pelanggan akan dipaparkan di sini secara automatik.</td></tr>';
  return;
  }
- card.style.display = "block";
 
  const customerByBookingCustomerId = new Map(allCustomers.map(c => [c.id, c]));
  body.innerHTML = recent.map(b => {
@@ -12753,10 +12798,26 @@ function parsePosters(val) {
     })();
     document.getElementById("top-create-event-type-btn")?.addEventListener("click", openCreateEventTypeModal);
     document.getElementById("open-create-pkg-btn")?.addEventListener("click", openCreateEventTypeModal);
-    document.getElementById("et-cancel-edit-btn")?.addEventListener("click", () => {
+    const closeEventTypeModal = () => {
       stopEditingEventType();
       const m = document.getElementById("event-type-modal");
       if (m) m.style.display = "none";
+    };
+    document.getElementById("et-modal-close-x")?.addEventListener("click", closeEventTypeModal);
+    document.getElementById("et-modal-cancel-btn")?.addEventListener("click", closeEventTypeModal);
+    document.getElementById("et-cancel-edit-btn")?.addEventListener("click", closeEventTypeModal);
+
+    // Close on backdrop click
+    document.getElementById("event-type-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "event-type-modal") closeEventTypeModal();
+    });
+
+    // Close on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const m = document.getElementById("event-type-modal");
+        if (m && m.style.display === "flex") closeEventTypeModal();
+      }
     });
 
     // 3. Manage Availability Modal

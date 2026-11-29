@@ -828,7 +828,7 @@
       </button>
       <button type="button" class="cal-btn-create-pkg" id="top-create-event-type-btn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        <span>+ Cipta Pakej</span>
+        <span>Cipta Pakej</span>
       </button>
     </div>
   </div>
@@ -4019,31 +4019,38 @@ function parsePosters(val) {
  }
  await supabase.from("availability_dates").insert(availRows);
 
- // 4. Update Profile
- const profilePayload = {
- business_name: bizName,
- contact_phone: phone,
- whatsapp_number: phone,
- bank_name: bankName,
- bank_account_number: bankAcc,
- about_text: preset.bio,
- tagline: preset.tagline
- };
- let profRes = await supabase.from("profiles").update(profilePayload).eq("id", user.id);
- if (profRes.error) {
- console.warn("Wizard full profile update failed, retrying minimal:", profRes.error);
- const minimal = { business_name: bizName, contact_phone: phone, bank_name: bankName, bank_account_number: bankAcc };
- profRes = await supabase.from("profiles").update(minimal).eq("id", user.id);
- }
- if (profRes.error) throw new Error("Gagal simpan profil: " + profRes.error.message);
- ["business-name-side", "home-biz-name", "mr-biz", "ws-hero-biz-name"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = bizName; });
- const pBizEl = document.getElementById("p-business-name"); if (pBizEl) pBizEl.value = bizName;
- const pPhoneEl = document.getElementById("p-phone"); if (pPhoneEl) pPhoneEl.value = phone;
+ // 4. Update Profile (Upsert to ensure record exists)
+  const profilePayload = {
+    business_name: bizName,
+    contact_phone: phone,
+    whatsapp_number: phone,
+    bank_name: bankName,
+    bank_account_number: bankAcc,
+    about_text: preset.bio,
+    tagline: preset.tagline
+  };
+  const { data: updatedProf, error: profErr } = await supabase.from("profiles").upsert({
+    id: user.id,
+    ...profilePayload
+  }).select().single();
 
- // Keep currentProfile in sync
- if (typeof currentProfile !== "undefined" && currentProfile) {
- Object.assign(currentProfile, profilePayload);
- }
+  if (!profErr && updatedProf) {
+    currentProfile = Object.assign(currentProfile || {}, updatedProf);
+  } else {
+    currentProfile = Object.assign(currentProfile || {}, profilePayload);
+  }
+
+  // Immediately synchronize all UI elements across the dashboard
+  const bizLabel = bizName || "Perniagaan Anda";
+  if (document.getElementById("business-name-side")) document.getElementById("business-name-side").textContent = bizLabel;
+  if (document.getElementById("home-biz-name")) document.getElementById("home-biz-name").textContent = bizLabel;
+  if (document.getElementById("mr-biz")) document.getElementById("mr-biz").textContent = bizLabel;
+  if (document.getElementById("ws-hero-biz-name")) document.getElementById("ws-hero-biz-name").textContent = bizLabel;
+  if (document.getElementById("p-business-name")) document.getElementById("p-business-name").value = bizName;
+  if (document.getElementById("p-phone")) document.getElementById("p-phone").value = phone;
+  if (document.getElementById("p-whatsapp")) document.getElementById("p-whatsapp").value = phone;
+  if (document.getElementById("p-bank-name")) document.getElementById("p-bank-name").value = bankName;
+  if (document.getElementById("p-bank-account")) document.getElementById("p-bank-account").value = bankAcc;
 
  // Set local storage flags
  localStorage.setItem("eqstudio_onboarding_completed", "1");
@@ -5264,19 +5271,24 @@ function parsePosters(val) {
 
 
  function renderTierBadge(el) {
- if (!el) return;
- const tier = (typeof currentProfile !== "undefined" && currentProfile?.tier) || (typeof profile !== "undefined" && profile?.tier);
- const isPro = tier === "pro";
- const isLite = tier === "lite";
- const isFree = !isPro && !isLite;
+  if (!el) return;
+  const tier = (typeof currentProfile !== "undefined" && currentProfile?.tier) || (typeof profile !== "undefined" && profile?.tier);
+  const isPro = tier === "pro";
+  const isLite = tier === "lite";
+  const isFree = !isPro && !isLite;
 
- el.className = "tier-badge " + (isPro ? "tier-pro" : isLite ? "tier-starter" : "tier-free");
- const label = isPro ? "Studio Pro" : isLite ? "Solo Lite" : "Pelan Percuma";
- const upgradeHint = !isPro ? ` <span class="tier-badge-upgrade">· Naik Taraf</span>` : "";
- el.innerHTML = `${label}${upgradeHint}`;
- el.style.display = "inline-flex";
- updateMonthlyQuotaMeter();
- }
+  el.className = "tier-badge " + (isPro ? "tier-pro" : isLite ? "tier-starter" : "tier-free");
+  if (el.id === "tier-badge") {
+    // Desktop sidebar brand row: single-word compact badge that fits cleanly without wrapping
+    el.innerHTML = isPro ? "PRO" : isLite ? "LITE" : "PERCUMA";
+  } else {
+    const label = isPro ? "Studio Pro" : isLite ? "Solo Lite" : "Pelan Percuma";
+    const upgradeHint = !isPro ? ` <span class="tier-badge-upgrade">· Naik Taraf</span>` : "";
+    el.innerHTML = `${label}${upgradeHint}`;
+  }
+  el.style.display = "inline-flex";
+  updateMonthlyQuotaMeter();
+}
  renderTierBadge(document.getElementById("tier-badge"));
  renderTierBadge(document.getElementById("tier-badge-mobile"));
  updateMonthlyQuotaMeter();
@@ -8578,7 +8590,7 @@ function parsePosters(val) {
                 ${fullPriceBadge}
                 <span class="cal-meta-pill" style="color:var(--stamp);">Deposit: ${priceLabel}</span>
                 ${t.capacity > 1 ? `<span class="cal-meta-pill">👥 Kapasiti: ${t.capacity}</span>` : ""}
-                <span class="cal-meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect></svg> ${schedBadge}</span>
+                <span class="cal-meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${schedBadge}</span>
               </div>
             </div>
           </div>
@@ -8636,6 +8648,37 @@ function parsePosters(val) {
       btn.addEventListener("click", () => {
         const t = allEventTypesCache.find(t => t.id === btn.dataset.etEditId);
         if (t) startEditingEventType(t);
+      });
+    });
+  }
+
+  // ── Package Specific Schedule & Custom Dates State ──
+  let currentEtCustomDates = [];
+  let currentEtDateTimes = {};
+  let pendingDateSessions = [];
+
+  function renderEtCustomDateChips() {
+    const container = document.getElementById("et-custom-dates-list");
+    if (!container) return;
+    if (currentEtCustomDates.length === 0) {
+      container.innerHTML = '<span class="hint" style="font-size:0.75rem; color:var(--warn); padding:0.2rem 0;">Belum ada tarikh ditambah. Sila pilih tarikh dan tekan + Tambah Tarikh.</span>';
+      return;
+    }
+    container.innerHTML = currentEtCustomDates.map((dateStr, idx) => {
+      const sessions = currentEtDateTimes[dateStr] || [];
+      const sessionText = sessions.length > 0 ? ' (' + sessions.length + ' sesi)' : '';
+      return '<span class="custom-date-chip" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--surface); border:1px solid var(--stamp); color:var(--stamp); font-weight:600; font-size:0.76rem; padding:0.25rem 0.55rem; border-radius:20px;">📅 ' + escapeHtml(dateStr) + sessionText + ' <button type="button" data-del-custom-date="' + idx + '" style="background:none; border:none; padding:0; cursor:pointer; color:var(--warn); font-size:0.85rem; line-height:1;" title="Padam tarikh ini">✕</button></span>';
+    }).join('');
+
+    container.querySelectorAll("[data-del-custom-date]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.delCustomDate, 10);
+        const removedDate = currentEtCustomDates.splice(idx, 1)[0];
+        if (removedDate && currentEtDateTimes[removedDate]) {
+          delete currentEtDateTimes[removedDate];
+        }
+        renderEtCustomDateChips();
+        updateEtSchedSummary();
       });
     });
   }
@@ -8808,10 +8851,9 @@ function parsePosters(val) {
     renderEtCustomDateChips();
     updateEtSchedSummary();
   });
+
   // ── Package Specific Time Slots (Custom Sessions) ──
   let currentEtCustomTimes = [];
-  let currentEtCustomDates = [];
-  let currentEtDateTimes = {};
 
   function renderEtCustomTimeChips() {
     const container = document.getElementById("et-custom-times-list");
@@ -8821,7 +8863,7 @@ function parsePosters(val) {
       return;
     }
     container.innerHTML = currentEtCustomTimes.map((item, idx) => {
-      const labelText = item.label ? ` (${item.label})` : "";
+      const labelText = item.label ? ' (' + item.label + ')' : '';
       return '<span class="custom-time-chip" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--surface); border:1px solid var(--stamp); color:var(--stamp); font-weight:600; font-size:0.76rem; padding:0.25rem 0.55rem; border-radius:20px;">⏰ ' + item.start_time + '–' + item.end_time + labelText + ' <button type="button" data-del-custom-time="' + idx + '" style="background:none; border:none; padding:0; cursor:pointer; color:var(--warn); font-size:0.85rem; line-height:1;" title="Padam sesi ini">✕</button></span>';
     }).join("");
 
@@ -8962,8 +9004,10 @@ function parsePosters(val) {
  currentEtPosters = parsePosters(t.poster_url);
  renderEtPosterThumbnails();
  document.getElementById("add-event-type-btn").textContent = `Kemaskini "${t.name}"`;
- document.getElementById("et-cancel-edit-btn").style.display = "block";
- document.getElementById("et-name").scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("et-cancel-edit-btn").style.display = "block";
+  const mEdit = document.getElementById("event-type-modal");
+  if (mEdit) mEdit.style.display = "flex";
+  document.getElementById("et-name")?.focus();
  }
  function stopEditingEventType() {
  editingEventTypeId = null;

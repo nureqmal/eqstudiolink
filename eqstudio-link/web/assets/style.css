@@ -14018,3 +14018,14 @@ button.cal-icon-btn.danger:hover { color: var(--warn); }
 .cipta-item:hover { background: var(--paper); transform: none; box-shadow: none; }
 .cipta-item-title { font-size: 0.86rem; font-weight: 700; }
 .cipta-item-desc { font-size: 0.74rem; font-weight: 400; color: var(--ink-soft); }
+
+/* Ensure desktop tier-badge is a single-word compact pill that never wraps */
+#tier-badge {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  font-size: 0.68rem !important;
+  padding: 0.2rem 0.5rem !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+}

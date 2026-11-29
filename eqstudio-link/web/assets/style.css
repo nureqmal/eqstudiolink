@@ -1725,7 +1725,7 @@ button.btn-success-morph { background: var(--ok) !important; transition: backgro
 .tier-badge:hover { transform: translateY(-1px); }
 .tier-badge.tier-trial { background: var(--pending-bg); color: var(--pending-text); }
 .tier-badge.tier-free { background: rgba(100, 116, 139, 0.12); color: #475569; border: 1px solid rgba(148, 163, 184, 0.35); }
-[data-theme="dark"] .tier-badge.tier-free { background: rgba(148, 163, 184, 0.18); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3); }
+[data-theme="dark"] [data-theme="dark"] .tier-badge.tier-free { background: rgba(148, 163, 184, 0.18); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.3); }
 .tier-badge.tier-starter { background: var(--paper); color: var(--ink-soft); border: 1px solid var(--paper-line); }
 .tier-badge.tier-pro { background: var(--stamp-soft); color: var(--stamp); }
 .tier-badge .tier-badge-upgrade { font-weight: 500; text-transform: none; opacity: 0.75; }
@@ -13992,3 +13992,29 @@ body.ws-modal-open {
     cursor: pointer;
   }
 }
+
+
+/* ── Fixes: blank icon buttons, tier badge, Cipta menu ── */
+button.cal-icon-btn, a.cal-icon-btn {
+  padding: 0; box-sizing: border-box; flex-shrink: 0; line-height: 0;
+  color: var(--ink-soft); background: var(--surface);
+}
+button.cal-icon-btn:hover { transform: none; box-shadow: none; background: var(--paper); color: var(--ink); }
+button.cal-icon-btn.danger:hover { color: var(--warn); }
+.cal-icon-btn svg { display: block; width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; }
+.tier-badge { white-space: nowrap; flex-shrink: 0; margin-top: 0; line-height: 1.2; }
+@media (max-width: 480px) { .tier-badge .tier-badge-upgrade { display: none; } }
+.cipta-menu {
+  position: fixed; z-index: 10050; display: none; flex-direction: column; gap: 2px;
+  background: var(--surface); border: 1px solid var(--paper-line); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); padding: 6px; box-sizing: border-box;
+}
+.cipta-menu.open { display: flex; }
+.cipta-item {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%;
+  background: transparent; color: var(--ink); border: none; border-radius: 8px;
+  padding: 0.55rem 0.7rem; text-align: left; transform: none; box-shadow: none;
+}
+.cipta-item:hover { background: var(--paper); transform: none; box-shadow: none; }
+.cipta-item-title { font-size: 0.86rem; font-weight: 700; }
+.cipta-item-desc { font-size: 0.74rem; font-weight: 400; color: var(--ink-soft); }

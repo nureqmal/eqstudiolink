@@ -1098,181 +1098,7 @@
 
  <!-- Form to add/edit service -->
   <!-- Form to add/edit service (Encapsulated in Clean Modal) -->
-  <div class="modal-overlay" id="event-type-modal" style="display:none;">
-    <div class="modal-box" style="max-width:680px; max-height:90vh; overflow-y:auto; padding:1.5rem;">
- <div class="card" style="background:var(--paper); border:1px solid var(--paper-line); border-radius:14px; padding:1.25rem; margin-top:1.25rem;">
- <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid var(--paper-line); padding-bottom:0.6rem;">
- <h4 style="margin:0; font-size:0.95rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:0.4rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg> Tambah / Kemaskini Perkhidmatan</h4>
- <button type="button" id="et-cancel-edit-btn" class="secondary" style="font-size:0.75rem; padding:0.25rem 0.6rem; display:none;" data-i18n="bset_cancel_edit">✕ Batal Kemaskini</button>
- </div>
-
- <div class="row">
- <div style="flex:1;">
- <label for="et-name">Nama Perkhidmatan <button type="button" class="info-icon-btn" data-info="Contoh: Potong &amp; Cuci Rambut, Sesi Fotografi Studio, Kelas Kek 1 Hari">i</button></label>
- <input type="text" id="et-name" placeholder="cth: Kelas Asas Fotografi" style="margin-top:0.25rem;" />
- </div>
- <div style="flex:1;">
- <label for="et-duration">Tempoh (Minit) <button type="button" class="info-icon-btn" data-info="Berapa lama sesi servis ini mengambil masa. Mengatasi nilai tempoh di tab Asas.">i</button></label>
- <input type="number" id="et-duration" value="60" min="5" style="margin-top:0.25rem;" />
- </div>
- </div>
-
- <div class="row" style="margin-top:0.8rem;">
- <div style="flex:1;">
- <label for="et-price">Harga Sebenar / Penuh (RM) <span style="font-size:0.75rem; color:var(--ink-muted);">(pilihan)</span> <button type="button" class="info-icon-btn" data-info="Harga penuh pakej servis anda (cth: RM150). Jika diisi, mini-website akan paparkan harga penuh dicoret, deposit lock slot, dan baki yang perlu dibayar pelanggan semasa hari kejadian.">i</button></label>
- <input type="number" id="et-price" step="0.01" min="0" placeholder="cth: 150.00" style="margin-top:0.25rem;" />
- </div>
- <div style="flex:1;">
- <label for="et-deposit">Deposit Tempahan (RM) <span style="font-size:0.75rem; color:var(--warn);">*Wajib</span> <button type="button" class="info-icon-btn" data-info="Bayaran pendahuluan untuk 'lock' tarikh &amp; slot tempahan. Taip 0 sekiranya sesi percuma tanpa bayaran pendahuluan.">i</button></label>
- <input type="number" id="et-deposit" step="0.01" min="0" placeholder="cth: 50.00" style="margin-top:0.25rem;" />
- </div>
- <div style="flex:1;">
- <label for="et-capacity">Kapasiti Pelanggan <button type="button" class="info-icon-btn" data-info="Berapa orang boleh book pada satu slot masa yang sama. 1 untuk sesi individu, lebih dari 1 untuk kelas atau bengkel berkumpulan.">i</button></label>
- <input type="number" id="et-capacity" value="1" min="1" style="margin-top:0.25rem;" />
- </div>
- </div>
-
- <div class="optional-section" style="margin-top:1rem;">
- <span class="optional-section-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg> Pilihan Tambahan</span>
-
- <label for="et-description-rte" style="display:block; margin-top:0.35rem;">Deskripsi Perkhidmatan <button type="button" class="info-icon-btn" data-info="Penerangan terperinci apa yang termasuk dalam pakej servis ini. Disyorkan guna senarai poin (bullet list) untuk susunan kemas.">i</button></label>
- <div class="rte-toolbar" style="margin-top:0.35rem;">
- <button type="button" class="rte-btn" data-rte-cmd="bold" title="Tebal" aria-label="Teks tebal">B</button>
- <button type="button" class="rte-btn" data-rte-cmd="italic" title="Condong" aria-label="Teks condong"><i>I</i></button>
- <button type="button" class="rte-btn" data-rte-cmd="underline" title="Garis Bawah" aria-label="Teks garis bawah"><u>U</u></button>
- <button type="button" class="rte-btn" data-rte-cmd="strikeThrough" title="Garis Batal" aria-label="Teks garis batal"><s>S</s></button>
- <button type="button" class="rte-btn" data-rte-cmd="insertUnorderedList" title="Senarai Poin (Bullet List)" aria-label="Senarai Poin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
-<button type="button" class="rte-btn" data-rte-cmd="insertOrderedList" title="Senarai Nombor (Numbered List)" aria-label="Senarai Nombor"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"></line><line x1="10" y1="12" x2="21" y2="12"></line><line x1="10" y1="18" x2="21" y2="18"></line><path d="M4 6h1v4"></path><path d="M4 10h2"></path><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></button>
- <button type="button" class="rte-btn" data-rte-cmd="removeFormat" title="Padam Format" aria-label="Padam format">✕</button>
- </div>
- <div id="et-description-rte" class="rte-editor" contenteditable="true" data-placeholder="Cth:&#10;• 3 hours coverage&#10;• Outdoor &amp; Studio&#10;• Softcopy via Google Drive&#10;• Selected edited photos"></div>
-
- <div id="et-poster-wrap" style="display:block; margin-top:0.9rem;">
-  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
-    <label for="et-poster-file" style="margin:0;">Poster / Gambar Pakej <button type="button" class="info-icon-btn" data-info="Format JPG/PNG, disyorkan nisbah 4:3 atau 16:9. Gambar boleh dipotong (crop) dan dipaparkan dalam bentuk carousel di mini-website.">i</button></label>
-    <span class="poster-quota-pill" id="et-poster-quota-badge">0/1 Gambar</span>
-  </div>
-  <div id="et-poster-list" class="poster-thumbnail-grid"></div>
-  <div class="poster-upload-zone" id="et-poster-zone" style="margin-top:0.35rem;">
-    <svg class="poster-upload-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-    <p class="hint" id="et-poster-zone-text" style="margin:0;" data-i18n="bset_drag_img">Klik atau seret gambar ke sini</p>
-    <input type="file" id="et-poster-file" accept="image/*" multiple style="display:none;" />
-  </div>
-  <div class="poster-upload-success" id="et-poster-success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Gambar berjaya dipilih</div>
- </div>
- <p class="hint" id="et-poster-locked" style="margin-top:0.4rem; color:var(--ink-muted);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Pelan Percuma membenarkan 1 gambar pakej. Pelan Pro boleh muat naik sehingga 3 gambar carousel!</p>
-
- <label for="et-video-link" style="display:block; margin-top:0.9rem;">Link Panggilan Video (pilihan) <button type="button" class="info-icon-btn" data-info="Untuk servis konsultasi/temujanji jarak jauh — link Google Meet atau Zoom ini akan dipaparkan kepada pelanggan selepas mereka berjaya menempah.">i</button></label>
- <input type="url" id="et-video-link" placeholder="cth: https://meet.google.com/xxx-xxxx-xxx" style="margin-top:0.35rem;" />
-
- <div style="display:flex; align-items:flex-start; gap:0.55rem; margin-top:0.95rem; padding:0.65rem 0.85rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:10px;">
- <input type="checkbox" id="et-popular" style="width:18px; height:18px; cursor:pointer; margin-top:2px;" />
- <label for="et-popular" style="margin:0; cursor:pointer; font-size:0.86rem; font-weight:600;">
- ★ Tandakan sebagai Pakej Paling Laris / Pilihan Ramai
- <span class="hint" style="display:block; font-weight:400; margin-top:0.15rem; font-size:0.78rem;">Ditandakan dengan lencana khas & border aksen di halaman tempahan pelanggan untuk memudahkan pilihan.</span>
- </label>
- </div>
-
- <!-- KAD JADUAL & TARIKH KHAS (PROGRESSIVE DISCLOSURE) -->
- <div class="card" style="margin-top:1rem; padding:0.95rem 1.05rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:12px; transition:border-color 0.2s;">
- <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer;" id="et-custom-sched-header">
- <div style="flex:1;">
- <div style="display:flex; align-items:center; gap:0.45rem;">
- <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--stamp); flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
- <strong style="font-size:0.88rem; color:var(--ink);">Ketetapan Tarikh &amp; Waktu Khas Pakej</strong>
- <span class="hint" id="et-custom-sched-status-badge" style="font-size:0.72rem; padding:0.15rem 0.55rem; background:var(--paper); border-radius:999px; border:1px solid var(--paper-line); font-weight:600; color:var(--ink-soft);">Ikut Waktu Am Studio</span>
- </div>
- <p class="hint" style="margin:0.25rem 0 0 0; font-size:0.77rem; line-height:1.4;">Secara lalai, pakej dibuka mengikut jadual operasi studio. Aktifkan jika pakej ini <strong>HANYA</strong> dibuka pada hari tertentu (cth: Sabtu/Ahad) atau tarikh khas majlis (cth: nikah/sanding).</p>
- </div>
- <label class="switch" style="margin:0; flex-shrink:0; cursor:pointer;" title="Aktifkan jadual khas untuk pakej ini">
- <input type="checkbox" id="et-custom-sched-toggle" style="width:20px; height:20px; cursor:pointer;" />
- </label>
- </div>
-
- <!-- Container yang disorok secara automatik jika tidak aktif -->
- <div id="et-advanced-sched-container" style="display:none; margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed var(--paper-line);">
- <!-- JADUAL & TARIKH BUKA PAKEJ (Tarikh Khas / Hari Pilihan) -->
- <div style="margin-top:0.95rem; padding:0.85rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:10px;">
- <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.4rem; flex-wrap:wrap; gap:0.4rem;">
- <label style="margin:0; font-weight:700; font-size:0.88rem; color:var(--ink); display:flex; align-items:center; gap:0.4rem;">
- <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
- Jadual &amp; Tarikh Buka Pakej
- <button type="button" class="info-icon-btn" data-info="Tetapkan sama ada pakej ini dibuka mengikut jadual am studio, hari-hari tertentu setiap minggu, atau HANYA pada tarikh-tarikh khusus (contohnya tarikh majlis nikah / sanding yang anda buka slot).">i</button>
- </label>
- <span class="hint" id="et-sched-summary-badge" style="font-size:0.75rem; font-weight:600; color:var(--stamp);">Ikut Jadual Am</span>
- </div>
-
- <div class="et-sched-segmented-bar" style="grid-template-columns: repeat(2, 1fr);">
-<label class="et-sched-tab active" data-mode="dates" title="Buka pakej ini pada tarikh-tarikh khusus sahaja (cth: pakej nikah/sanding tarikh khas)">
-<input type="radio" name="et-sched-mode" value="dates" checked style="position:absolute; opacity:0; pointer-events:none;" />
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-<span>🎯 Buka Tarikh Khas Sahaja</span>
-</label>
-<label class="et-sched-tab" data-mode="days" title="Buka servis ini pada hari-hari tertentu setiap minggu (cth: Sabtu & Ahad sahaja)">
-<input type="radio" name="et-sched-mode" value="days" style="position:absolute; opacity:0; pointer-events:none;" />
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-<span>📆 Buka Hari Tertentu Sahaja</span>
-</label>
-<input type="radio" name="et-sched-mode" value="all" id="et-sched-mode-all-hidden" style="display:none;" />
-</div>
-
- <!-- PANEL HARI TERTENTU (days) -->
- <div id="et-sched-days-wrap" style="display:none; margin-top:0.75rem; padding:0.65rem 0.8rem; background:var(--paper); border:1px dashed var(--paper-line); border-radius:8px;">
- <p class="hint" style="margin:0 0 0.45rem 0; font-size:0.78rem;">Tandakan hari yang dibuka untuk servis ini:</p>
- <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
- <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="1" /> Isn</label>
- <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="2" /> Sel</label>
- <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="3" /> Rab</label>
- <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="4" /> Kha</label>
- <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="5" /> Jum</label>
- <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer; font-weight:600; color:var(--stamp);"><input type="checkbox" class="et-day-cb" value="6" /> Sab</label>
- <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer; font-weight:600; color:var(--stamp);"><input type="checkbox" class="et-day-cb" value="0" /> Ahd</label>
- </div>
- </div>
-
- <!-- PANEL TARIKH KHAS (dates) -->
- <div id="et-sched-dates-wrap" style="display:none; margin-top:0.75rem; padding:0.65rem 0.8rem; background:var(--paper); border:1px dashed var(--paper-line); border-radius:8px;">
- <p class="hint" style="margin:0 0 0.5rem 0; font-size:0.78rem;">
- Pilih tarikh-tarikh khusus di bawah (contoh: 1 Dis, 5 Dis, 25 Dis). Bakal pelanggan hanya boleh klik tarikh ini sahaja di kalendar mini-website.
- </p>
- <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
- <input type="date" id="et-custom-date-picker" style="font-size:0.85rem; padding:0.4rem 0.55rem; flex:1; min-width:140px;" />
- <button type="button" id="et-add-custom-date-btn" class="secondary" style="font-size:0.78rem; padding:0.45rem 0.85rem; font-weight:600; flex-shrink:0;">+ Tambah Tarikh</button>
- </div>
-
- <!-- Pilihan Sesi Khusus untuk Tarikh Dipilih -->
- <div style="margin-top:0.45rem; display:flex; align-items:center; gap:0.3rem; flex-wrap:wrap;">
- <span class="hint" style="font-size:0.72rem; margin-right:0.15rem;">Sesi tarikh ini:</span>
- <button type="button" class="et-date-session-tag" data-start="09:00" data-end="13:00" data-label="Pagi" style="border:1px solid var(--paper-line); background:var(--surface); border-radius:14px; font-size:0.72rem; padding:0.18rem 0.5rem; cursor:pointer; color:var(--ink); transition:all 0.15s;">🌅 Pagi (09:00–13:00)</button>
- <button type="button" class="et-date-session-tag" data-start="14:00" data-end="18:00" data-label="Petang" style="border:1px solid var(--paper-line); background:var(--surface); border-radius:14px; font-size:0.72rem; padding:0.18rem 0.5rem; cursor:pointer; color:var(--ink); transition:all 0.15s;">🌇 Petang (14:00–18:00)</button>
- <button type="button" class="et-date-session-tag" data-start="20:00" data-end="23:00" data-label="Malam" style="border:1px solid var(--paper-line); background:var(--surface); border-radius:14px; font-size:0.72rem; padding:0.18rem 0.5rem; cursor:pointer; color:var(--ink); transition:all 0.15s;">🌙 Malam (20:00–23:00)</button>
- <button type="button" class="et-date-session-tag" data-start="09:00" data-end="17:00" data-label="Seharian" style="border:1px solid var(--paper-line); background:var(--surface); border-radius:14px; font-size:0.72rem; padding:0.18rem 0.5rem; cursor:pointer; color:var(--ink); transition:all 0.15s;">☀️ Seharian (09:00–17:00)</button>
- <button type="button" id="et-date-custom-toggle-btn" style="background:none; border:none; color:var(--stamp); font-size:0.72rem; text-decoration:underline; cursor:pointer; padding:0.18rem 0.3rem;">Masa Lain...</button>
- </div>
-
- <!-- Input Manual Masa Khas Tarikh (Optional) -->
- <div id="et-date-manual-time-wrap" style="display:none; margin-top:0.35rem; align-items:center; gap:0.3rem; flex-wrap:wrap; background:rgba(0,0,0,0.02); padding:0.35rem 0.5rem; border-radius:6px; border:1px solid var(--paper-line);">
- <span class="hint" style="font-size:0.72rem;">Waktu Khas:</span>
- <input type="time" id="et-date-manual-start" value="10:00" style="font-size:0.75rem; padding:0.2rem 0.35rem;" />
- <span class="hint" style="font-size:0.72rem;">–</span>
- <input type="time" id="et-date-manual-end" value="14:00" style="font-size:0.75rem; padding:0.2rem 0.35rem;" />
- <input type="text" id="et-date-manual-label" placeholder="Nama Sesi (cth: Sanding)" style="font-size:0.75rem; padding:0.2rem 0.4rem; width:120px;" />
- <button type="button" id="et-date-add-manual-btn" class="secondary" style="font-size:0.72rem; padding:0.2rem 0.5rem;">+ Tambah Sesi Ini</button>
- </div>
-
- <div id="et-custom-dates-list" style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.55rem; min-height:26px;">
- <!-- Chips injected here -->
- </div>
- </div>
- </div>
- </div>
- </div>
-
- <button type="button" id="add-event-type-btn" style="margin-top:1rem; width:100%; padding:0.75rem; font-weight:700; border-radius:10px;" data-i18n="bset_add_service">+ Tambah Jenis Perkhidmatan</button>
- </div>
- </div>
- </div>
- </div>
+  
     </div>
   </div>
 
@@ -2456,7 +2282,183 @@
   <!-- ══════════════════════════════════════════════════════════════
        MANAGE AVAILABILITY MODAL (Calendly Architecture)
        ══════════════════════════════════════════════════════════════ -->
-  <div class="modal-overlay" id="manage-availability-modal" style="display:none; z-index:9999;">
+  <div class="modal-overlay" id="event-type-modal" style="display:none;">
+    <div class="modal-box" style="max-width:680px; max-height:90vh; overflow-y:auto; padding:1.5rem;">
+ <div class="card" style="background:var(--paper); border:1px solid var(--paper-line); border-radius:14px; padding:1.25rem; margin-top:1.25rem;">
+ <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid var(--paper-line); padding-bottom:0.6rem;">
+ <h4 style="margin:0; font-size:0.95rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:0.4rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg> Tambah / Kemaskini Perkhidmatan</h4>
+ <button type="button" id="et-cancel-edit-btn" class="secondary" style="font-size:0.75rem; padding:0.25rem 0.6rem; display:none;" data-i18n="bset_cancel_edit">✕ Batal Kemaskini</button>
+ </div>
+
+ <div class="row">
+ <div style="flex:1;">
+ <label for="et-name">Nama Perkhidmatan <button type="button" class="info-icon-btn" data-info="Contoh: Potong &amp; Cuci Rambut, Sesi Fotografi Studio, Kelas Kek 1 Hari">i</button></label>
+ <input type="text" id="et-name" placeholder="cth: Kelas Asas Fotografi" style="margin-top:0.25rem;" />
+ </div>
+ <div style="flex:1;">
+ <label for="et-duration">Tempoh (Minit) <button type="button" class="info-icon-btn" data-info="Berapa lama sesi servis ini mengambil masa. Mengatasi nilai tempoh di tab Asas.">i</button></label>
+ <input type="number" id="et-duration" value="60" min="5" style="margin-top:0.25rem;" />
+ </div>
+ </div>
+
+ <div class="row" style="margin-top:0.8rem;">
+ <div style="flex:1;">
+ <label for="et-price">Harga Sebenar / Penuh (RM) <span style="font-size:0.75rem; color:var(--ink-muted);">(pilihan)</span> <button type="button" class="info-icon-btn" data-info="Harga penuh pakej servis anda (cth: RM150). Jika diisi, mini-website akan paparkan harga penuh dicoret, deposit lock slot, dan baki yang perlu dibayar pelanggan semasa hari kejadian.">i</button></label>
+ <input type="number" id="et-price" step="0.01" min="0" placeholder="cth: 150.00" style="margin-top:0.25rem;" />
+ </div>
+ <div style="flex:1;">
+ <label for="et-deposit">Deposit Tempahan (RM) <span style="font-size:0.75rem; color:var(--warn);">*Wajib</span> <button type="button" class="info-icon-btn" data-info="Bayaran pendahuluan untuk 'lock' tarikh &amp; slot tempahan. Taip 0 sekiranya sesi percuma tanpa bayaran pendahuluan.">i</button></label>
+ <input type="number" id="et-deposit" step="0.01" min="0" placeholder="cth: 50.00" style="margin-top:0.25rem;" />
+ </div>
+ <div style="flex:1;">
+ <label for="et-capacity">Kapasiti Pelanggan <button type="button" class="info-icon-btn" data-info="Berapa orang boleh book pada satu slot masa yang sama. 1 untuk sesi individu, lebih dari 1 untuk kelas atau bengkel berkumpulan.">i</button></label>
+ <input type="number" id="et-capacity" value="1" min="1" style="margin-top:0.25rem;" />
+ </div>
+ </div>
+
+ <div class="optional-section" style="margin-top:1rem;">
+ <span class="optional-section-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg> Pilihan Tambahan</span>
+
+ <label for="et-description-rte" style="display:block; margin-top:0.35rem;">Deskripsi Perkhidmatan <button type="button" class="info-icon-btn" data-info="Penerangan terperinci apa yang termasuk dalam pakej servis ini. Disyorkan guna senarai poin (bullet list) untuk susunan kemas.">i</button></label>
+ <div class="rte-toolbar" style="margin-top:0.35rem;">
+ <button type="button" class="rte-btn" data-rte-cmd="bold" title="Tebal" aria-label="Teks tebal">B</button>
+ <button type="button" class="rte-btn" data-rte-cmd="italic" title="Condong" aria-label="Teks condong"><i>I</i></button>
+ <button type="button" class="rte-btn" data-rte-cmd="underline" title="Garis Bawah" aria-label="Teks garis bawah"><u>U</u></button>
+ <button type="button" class="rte-btn" data-rte-cmd="strikeThrough" title="Garis Batal" aria-label="Teks garis batal"><s>S</s></button>
+ <button type="button" class="rte-btn" data-rte-cmd="insertUnorderedList" title="Senarai Poin (Bullet List)" aria-label="Senarai Poin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
+<button type="button" class="rte-btn" data-rte-cmd="insertOrderedList" title="Senarai Nombor (Numbered List)" aria-label="Senarai Nombor"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"></line><line x1="10" y1="12" x2="21" y2="12"></line><line x1="10" y1="18" x2="21" y2="18"></line><path d="M4 6h1v4"></path><path d="M4 10h2"></path><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></button>
+ <button type="button" class="rte-btn" data-rte-cmd="removeFormat" title="Padam Format" aria-label="Padam format">✕</button>
+ </div>
+ <div id="et-description-rte" class="rte-editor" contenteditable="true" data-placeholder="Cth:&#10;• 3 hours coverage&#10;• Outdoor &amp; Studio&#10;• Softcopy via Google Drive&#10;• Selected edited photos"></div>
+
+ <div id="et-poster-wrap" style="display:block; margin-top:0.9rem;">
+  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
+    <label for="et-poster-file" style="margin:0;">Poster / Gambar Pakej <button type="button" class="info-icon-btn" data-info="Format JPG/PNG, disyorkan nisbah 4:3 atau 16:9. Gambar boleh dipotong (crop) dan dipaparkan dalam bentuk carousel di mini-website.">i</button></label>
+    <span class="poster-quota-pill" id="et-poster-quota-badge">0/1 Gambar</span>
+  </div>
+  <div id="et-poster-list" class="poster-thumbnail-grid"></div>
+  <div class="poster-upload-zone" id="et-poster-zone" style="margin-top:0.35rem;">
+    <svg class="poster-upload-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    <p class="hint" id="et-poster-zone-text" style="margin:0;" data-i18n="bset_drag_img">Klik atau seret gambar ke sini</p>
+    <input type="file" id="et-poster-file" accept="image/*" multiple style="display:none;" />
+  </div>
+  <div class="poster-upload-success" id="et-poster-success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Gambar berjaya dipilih</div>
+ </div>
+ <p class="hint" id="et-poster-locked" style="margin-top:0.4rem; color:var(--ink-muted);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Pelan Percuma membenarkan 1 gambar pakej. Pelan Pro boleh muat naik sehingga 3 gambar carousel!</p>
+
+ <label for="et-video-link" style="display:block; margin-top:0.9rem;">Link Panggilan Video (pilihan) <button type="button" class="info-icon-btn" data-info="Untuk servis konsultasi/temujanji jarak jauh — link Google Meet atau Zoom ini akan dipaparkan kepada pelanggan selepas mereka berjaya menempah.">i</button></label>
+ <input type="url" id="et-video-link" placeholder="cth: https://meet.google.com/xxx-xxxx-xxx" style="margin-top:0.35rem;" />
+
+ <div style="display:flex; align-items:flex-start; gap:0.55rem; margin-top:0.95rem; padding:0.65rem 0.85rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:10px;">
+ <input type="checkbox" id="et-popular" style="width:18px; height:18px; cursor:pointer; margin-top:2px;" />
+ <label for="et-popular" style="margin:0; cursor:pointer; font-size:0.86rem; font-weight:600;">
+ ★ Tandakan sebagai Pakej Paling Laris / Pilihan Ramai
+ <span class="hint" style="display:block; font-weight:400; margin-top:0.15rem; font-size:0.78rem;">Ditandakan dengan lencana khas & border aksen di halaman tempahan pelanggan untuk memudahkan pilihan.</span>
+ </label>
+ </div>
+
+ <!-- KAD JADUAL & TARIKH KHAS (PROGRESSIVE DISCLOSURE) -->
+ <div class="card" style="margin-top:1rem; padding:0.95rem 1.05rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:12px; transition:border-color 0.2s;">
+ <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer;" id="et-custom-sched-header">
+ <div style="flex:1;">
+ <div style="display:flex; align-items:center; gap:0.45rem;">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--stamp); flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+ <strong style="font-size:0.88rem; color:var(--ink);">Ketetapan Tarikh &amp; Waktu Khas Pakej</strong>
+ <span class="hint" id="et-custom-sched-status-badge" style="font-size:0.72rem; padding:0.15rem 0.55rem; background:var(--paper); border-radius:999px; border:1px solid var(--paper-line); font-weight:600; color:var(--ink-soft);">Ikut Waktu Am Studio</span>
+ </div>
+ <p class="hint" style="margin:0.25rem 0 0 0; font-size:0.77rem; line-height:1.4;">Secara lalai, pakej dibuka mengikut jadual operasi studio. Aktifkan jika pakej ini <strong>HANYA</strong> dibuka pada hari tertentu (cth: Sabtu/Ahad) atau tarikh khas majlis (cth: nikah/sanding).</p>
+ </div>
+ <label class="switch" style="margin:0; flex-shrink:0; cursor:pointer;" title="Aktifkan jadual khas untuk pakej ini">
+ <input type="checkbox" id="et-custom-sched-toggle" style="width:20px; height:20px; cursor:pointer;" />
+ </label>
+ </div>
+
+ <!-- Container yang disorok secara automatik jika tidak aktif -->
+ <div id="et-advanced-sched-container" style="display:none; margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed var(--paper-line);">
+ <!-- JADUAL & TARIKH BUKA PAKEJ (Tarikh Khas / Hari Pilihan) -->
+ <div style="margin-top:0.95rem; padding:0.85rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:10px;">
+ <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.4rem; flex-wrap:wrap; gap:0.4rem;">
+ <label style="margin:0; font-weight:700; font-size:0.88rem; color:var(--ink); display:flex; align-items:center; gap:0.4rem;">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+ Jadual &amp; Tarikh Buka Pakej
+ <button type="button" class="info-icon-btn" data-info="Tetapkan sama ada pakej ini dibuka mengikut jadual am studio, hari-hari tertentu setiap minggu, atau HANYA pada tarikh-tarikh khusus (contohnya tarikh majlis nikah / sanding yang anda buka slot).">i</button>
+ </label>
+ <span class="hint" id="et-sched-summary-badge" style="font-size:0.75rem; font-weight:600; color:var(--stamp);">Ikut Jadual Am</span>
+ </div>
+
+ <div class="et-sched-segmented-bar" style="grid-template-columns: repeat(2, 1fr);">
+<label class="et-sched-tab active" data-mode="dates" title="Buka pakej ini pada tarikh-tarikh khusus sahaja (cth: pakej nikah/sanding tarikh khas)">
+<input type="radio" name="et-sched-mode" value="dates" checked style="position:absolute; opacity:0; pointer-events:none;" />
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+<span>🎯 Buka Tarikh Khas Sahaja</span>
+</label>
+<label class="et-sched-tab" data-mode="days" title="Buka servis ini pada hari-hari tertentu setiap minggu (cth: Sabtu & Ahad sahaja)">
+<input type="radio" name="et-sched-mode" value="days" style="position:absolute; opacity:0; pointer-events:none;" />
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+<span>📆 Buka Hari Tertentu Sahaja</span>
+</label>
+<input type="radio" name="et-sched-mode" value="all" id="et-sched-mode-all-hidden" style="display:none;" />
+</div>
+
+ <!-- PANEL HARI TERTENTU (days) -->
+ <div id="et-sched-days-wrap" style="display:none; margin-top:0.75rem; padding:0.65rem 0.8rem; background:var(--paper); border:1px dashed var(--paper-line); border-radius:8px;">
+ <p class="hint" style="margin:0 0 0.45rem 0; font-size:0.78rem;">Tandakan hari yang dibuka untuk servis ini:</p>
+ <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+ <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="1" /> Isn</label>
+ <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="2" /> Sel</label>
+ <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="3" /> Rab</label>
+ <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="4" /> Kha</label>
+ <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;"><input type="checkbox" class="et-day-cb" value="5" /> Jum</label>
+ <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer; font-weight:600; color:var(--stamp);"><input type="checkbox" class="et-day-cb" value="6" /> Sab</label>
+ <label style="font-size:0.78rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer; font-weight:600; color:var(--stamp);"><input type="checkbox" class="et-day-cb" value="0" /> Ahd</label>
+ </div>
+ </div>
+
+ <!-- PANEL TARIKH KHAS (dates) -->
+ <div id="et-sched-dates-wrap" style="display:none; margin-top:0.75rem; padding:0.65rem 0.8rem; background:var(--paper); border:1px dashed var(--paper-line); border-radius:8px;">
+ <p class="hint" style="margin:0 0 0.5rem 0; font-size:0.78rem;">
+ Pilih tarikh-tarikh khusus di bawah (contoh: 1 Dis, 5 Dis, 25 Dis). Bakal pelanggan hanya boleh klik tarikh ini sahaja di kalendar mini-website.
+ </p>
+ <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+ <input type="date" id="et-custom-date-picker" style="font-size:0.85rem; padding:0.4rem 0.55rem; flex:1; min-width:140px;" />
+ <button type="button" id="et-add-custom-date-btn" class="secondary" style="font-size:0.78rem; padding:0.45rem 0.85rem; font-weight:600; flex-shrink:0;">+ Tambah Tarikh</button>
+ </div>
+
+ <!-- Pilihan Sesi Khusus untuk Tarikh Dipilih -->
+ <div style="margin-top:0.45rem; display:flex; align-items:center; gap:0.3rem; flex-wrap:wrap;">
+ <span class="hint" style="font-size:0.72rem; margin-right:0.15rem;">Sesi tarikh ini:</span>
+ <button type="button" class="et-date-session-tag" data-start="09:00" data-end="13:00" data-label="Pagi" style="border:1px solid var(--paper-line); background:var(--surface); border-radius:14px; font-size:0.72rem; padding:0.18rem 0.5rem; cursor:pointer; color:var(--ink); transition:all 0.15s;">🌅 Pagi (09:00–13:00)</button>
+ <button type="button" class="et-date-session-tag" data-start="14:00" data-end="18:00" data-label="Petang" style="border:1px solid var(--paper-line); background:var(--surface); border-radius:14px; font-size:0.72rem; padding:0.18rem 0.5rem; cursor:pointer; color:var(--ink); transition:all 0.15s;">🌇 Petang (14:00–18:00)</button>
+ <button type="button" class="et-date-session-tag" data-start="20:00" data-end="23:00" data-label="Malam" style="border:1px solid var(--paper-line); background:var(--surface); border-radius:14px; font-size:0.72rem; padding:0.18rem 0.5rem; cursor:pointer; color:var(--ink); transition:all 0.15s;">🌙 Malam (20:00–23:00)</button>
+ <button type="button" class="et-date-session-tag" data-start="09:00" data-end="17:00" data-label="Seharian" style="border:1px solid var(--paper-line); background:var(--surface); border-radius:14px; font-size:0.72rem; padding:0.18rem 0.5rem; cursor:pointer; color:var(--ink); transition:all 0.15s;">☀️ Seharian (09:00–17:00)</button>
+ <button type="button" id="et-date-custom-toggle-btn" style="background:none; border:none; color:var(--stamp); font-size:0.72rem; text-decoration:underline; cursor:pointer; padding:0.18rem 0.3rem;">Masa Lain...</button>
+ </div>
+
+ <!-- Input Manual Masa Khas Tarikh (Optional) -->
+ <div id="et-date-manual-time-wrap" style="display:none; margin-top:0.35rem; align-items:center; gap:0.3rem; flex-wrap:wrap; background:rgba(0,0,0,0.02); padding:0.35rem 0.5rem; border-radius:6px; border:1px solid var(--paper-line);">
+ <span class="hint" style="font-size:0.72rem;">Waktu Khas:</span>
+ <input type="time" id="et-date-manual-start" value="10:00" style="font-size:0.75rem; padding:0.2rem 0.35rem;" />
+ <span class="hint" style="font-size:0.72rem;">–</span>
+ <input type="time" id="et-date-manual-end" value="14:00" style="font-size:0.75rem; padding:0.2rem 0.35rem;" />
+ <input type="text" id="et-date-manual-label" placeholder="Nama Sesi (cth: Sanding)" style="font-size:0.75rem; padding:0.2rem 0.4rem; width:120px;" />
+ <button type="button" id="et-date-add-manual-btn" class="secondary" style="font-size:0.72rem; padding:0.2rem 0.5rem;">+ Tambah Sesi Ini</button>
+ </div>
+
+ <div id="et-custom-dates-list" style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.55rem; min-height:26px;">
+ <!-- Chips injected here -->
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <button type="button" id="add-event-type-btn" style="margin-top:1rem; width:100%; padding:0.75rem; font-weight:700; border-radius:10px;" data-i18n="bset_add_service">+ Tambah Jenis Perkhidmatan</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+<div class="modal-overlay" id="manage-availability-modal" style="display:none; z-index:9999;">
     <div class="modal-box avail-modal-box">
       <!-- Modal Header -->
       <div class="avail-modal-header">
@@ -4027,7 +4029,16 @@ function parsePosters(val) {
  about_text: preset.bio,
  tagline: preset.tagline
  };
- await supabase.from("profiles").update(profilePayload).eq("id", user.id);
+ let profRes = await supabase.from("profiles").update(profilePayload).eq("id", user.id);
+ if (profRes.error) {
+ console.warn("Wizard full profile update failed, retrying minimal:", profRes.error);
+ const minimal = { business_name: bizName, contact_phone: phone, bank_name: bankName, bank_account_number: bankAcc };
+ profRes = await supabase.from("profiles").update(minimal).eq("id", user.id);
+ }
+ if (profRes.error) throw new Error("Gagal simpan profil: " + profRes.error.message);
+ ["business-name-side", "home-biz-name", "mr-biz", "ws-hero-biz-name"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = bizName; });
+ const pBizEl = document.getElementById("p-business-name"); if (pBizEl) pBizEl.value = bizName;
+ const pPhoneEl = document.getElementById("p-phone"); if (pPhoneEl) pPhoneEl.value = phone;
 
  // Keep currentProfile in sync
  if (typeof currentProfile !== "undefined" && currentProfile) {
@@ -12657,7 +12668,45 @@ function parsePosters(val) {
       if (m) m.style.display = "flex";
     }
     window.openCreateEventTypeModal = openCreateEventTypeModal;
-    document.getElementById("sidebar-quick-create-btn")?.addEventListener("click", openCreateEventTypeModal);
+    (function setupCiptaMenu() {
+      const btn = document.getElementById("sidebar-quick-create-btn");
+      if (!btn) return;
+      const menu = document.createElement("div");
+      menu.id = "cipta-menu";
+      menu.className = "cipta-menu";
+      menu.setAttribute("role", "menu");
+      menu.innerHTML = [
+        ["pakej", "Pakej / Servis Baharu", "Tambah perkhidmatan yang pelanggan boleh tempah"],
+        ["manual", "Booking Manual", "Rekod tempahan walk-in atau WhatsApp"],
+        ["pelanggan", "Pelanggan Baharu", "Simpan pelanggan dan jejak bayaran"]
+      ].map(a => '<button type="button" class="cipta-item" role="menuitem" data-cipta="' + a[0] + '"><span class="cipta-item-title">' + a[1] + '</span><span class="cipta-item-desc">' + a[2] + '</span></button>').join("");
+      document.body.appendChild(menu);
+      const close = () => { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+      btn.setAttribute("aria-haspopup", "true");
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !menu.classList.contains("open");
+        if (!willOpen) return close();
+        const r = btn.getBoundingClientRect();
+        menu.style.left = r.left + "px";
+        menu.style.top = (r.bottom + 6) + "px";
+        menu.style.width = Math.max(r.width, 250) + "px";
+        menu.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      });
+      document.addEventListener("click", (e) => { if (!menu.contains(e.target)) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+      menu.addEventListener("click", (e) => {
+        const item = e.target.closest("[data-cipta]");
+        if (!item) return;
+        close();
+        const act = item.dataset.cipta;
+        if (act === "pakej") { goToPage("booking-settings"); openCreateEventTypeModal(); }
+        else if (act === "manual") { const m = document.getElementById("open-manual-booking-btn"); if (m) m.click(); else showToast("Butang booking manual tidak ditemui.", "error"); }
+        else if (act === "pelanggan") { goToPage("pelanggan-add"); }
+      });
+    })();
     document.getElementById("top-create-event-type-btn")?.addEventListener("click", openCreateEventTypeModal);
     document.getElementById("open-create-pkg-btn")?.addEventListener("click", openCreateEventTypeModal);
     document.getElementById("et-cancel-edit-btn")?.addEventListener("click", () => {
@@ -12969,7 +13018,7 @@ function parsePosters(val) {
  }
  function startPageGuide(pageKey) {
  const steps = PAGE_GUIDES[pageKey];
- if (!steps || steps.length === 0) return;
+ if (!steps || steps.length === 0) { if (typeof startTour === "function") startTour(); return; }
  isMainTour = false;
  activeTourSteps = steps;
  tourStepIndex = 0;
@@ -12989,7 +13038,7 @@ function parsePosters(val) {
  });
  document.getElementById("tour-back-btn").addEventListener("click", () => goToTourStep(tourStepIndex - 1));
  document.getElementById("tour-skip-btn").addEventListener("click", endTour);
- document.getElementById("restart-tour-btn").addEventListener("click", startTour);
+ document.getElementById("restart-tour-btn")?.addEventListener("click", startTour);
   document.getElementById("restart-tour-btn-mobile")?.addEventListener("click", startTour);
 
   // Document-level event delegation for all Guide buttons across every page

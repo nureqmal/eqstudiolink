@@ -14554,3 +14554,366 @@ button.cal-icon-btn.danger:hover { color: var(--warn); }
     font-size: 1.2rem !important;
   }
 }
+
+
+/* ═════════════════════════════════════════════════════════════════════
+   MOBILE TOP-NOTCH MINIMALIST OVERHAUL, DOCK CONTRAST & IMAGE-FIT FIXES
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* 1. Strict Uploaded Image Fitting (Fixes oversized images breaking Tetapan Booking & Modals) */
+.poster-thumbnail-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important;
+  gap: 0.65rem !important;
+  margin-top: 0.6rem !important;
+  margin-bottom: 0.75rem !important;
+  max-width: 100% !important;
+}
+
+.poster-thumb-card,
+.poster-thumb-item {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  max-height: 140px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--paper-line) !important;
+  background: var(--paper) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+.poster-thumb-card img,
+.poster-thumb-item img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 140px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.poster-delete-btn,
+.poster-thumb-remove {
+  position: absolute !important;
+  top: 5px !important;
+  right: 5px !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(15, 23, 42, 0.78) !important;
+  color: #ffffff !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  z-index: 3 !important;
+}
+
+.poster-delete-btn:hover,
+.poster-thumb-remove:hover {
+  background: #dc2626 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+#p-link-poster-preview {
+  display: none !important;
+}
+
+#page-booking-settings img:not(#booking-qr-img):not(.cal-event-card-thumb),
+#event-type-modal img,
+.rte-editor img,
+.ws-cover-preview img,
+.ws-gallery-grid img {
+  max-width: 100% !important;
+  max-height: 220px !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+}
+
+.ws-gallery-grid img {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 2. Sleek Minimalist Dropdowns (INLINE OPS, Analitik, Log Audit, Laporan Lanjutan) */
+.dashboard-collapse-card {
+  margin-bottom: 0.75rem !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+.dashboard-collapse-summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  padding: 0.68rem 0.95rem !important;
+  min-height: 44px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  list-style: none !important;
+}
+
+.dashboard-collapse-summary:hover {
+  background: color-mix(in srgb, var(--paper) 50%, var(--surface)) !important;
+}
+
+.collapse-title-text {
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  line-height: 1.3 !important;
+}
+
+.dashboard-collapse-chevron {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--ink-soft) !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.18s ease !important;
+}
+
+.dashboard-collapse-card[open] .dashboard-collapse-chevron {
+  transform: rotate(180deg) !important;
+}
+
+.dashboard-collapse-body {
+  padding: 0.9rem !important;
+  border-top: 1px solid var(--paper-line) !important;
+  background: var(--surface) !important;
+}
+
+/* 3. Fix Bottom Dock Active / Focus / Hover Contrast Bug (Kills solid dark-purple override) */
+button.mobile-dock-item,
+button.mobile-dock-item:hover,
+button.mobile-dock-item:focus,
+button.mobile-dock-item:focus-visible,
+button.mobile-dock-item:active {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  outline: none !important;
+  border: none !important;
+  color: var(--ink-soft) !important;
+  padding: 0.35rem 0.45rem !important;
+  border-radius: 12px !important;
+}
+
+button.mobile-dock-item.active,
+button.mobile-dock-item.active:hover,
+button.mobile-dock-item.active:focus {
+  background: var(--stamp-soft) !important;
+  color: var(--stamp) !important;
+}
+
+button.mobile-dock-item.active .mobile-dock-label,
+button.mobile-dock-item.active .mobile-dock-icon {
+  color: var(--stamp) !important;
+}
+
+button.mobile-dock-item.mobile-dock-center-action,
+button.mobile-dock-item.mobile-dock-center-action:hover,
+button.mobile-dock-item.mobile-dock-center-action:focus,
+button.mobile-dock-item.mobile-dock-center-action.active {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+
+/* 4. Mobile-First Polish (<= 768px) */
+@media (max-width: 768px) {
+  /* Hide redundant overflowing bottom stat strip on Home */
+  .mobile-stat-strip {
+    display: none !important;
+  }
+
+  /* Prevent Setup Pantas "→ pergi" from wrapping to 2 lines */
+  .setup-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+  .setup-item a {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Fix Mobile Menu Drawer 340px cap & double scrollbar */
+  #quick-nav-menu-mobile.kebab-menu,
+  .kebab-menu {
+    max-height: 82vh !important;
+    height: auto !important;
+  }
+  #quick-nav-menu-mobile .kebab-menu-item {
+    padding: 0.62rem 0.85rem !important;
+    font-size: 0.88rem !important;
+  }
+
+  /* Compact 5th odd stat card on Home (no giant lonely tall box) */
+  #home-stat-grid {
+    gap: 0.6rem !important;
+  }
+  #home-stat-grid .home-stat-box {
+    padding: 0.78rem 0.88rem !important;
+    min-height: auto !important;
+  }
+  #home-stat-grid .home-stat-box:last-child:nth-child(odd) {
+    grid-column: span 2 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.75rem !important;
+    padding: 0.65rem 0.9rem !important;
+  }
+  #home-stat-grid .home-stat-box:last-child:nth-child(odd) .home-stat-value {
+    font-size: 1.15rem !important;
+    margin: 0 !important;
+  }
+  #home-stat-grid .home-stat-box:last-child:nth-child(odd) .home-stat-label {
+    margin: 0 !important;
+  }
+
+  /* Keep floating chat FAB slim & unobtrusive */
+  .chat-widget-launcher {
+    width: 40px !important;
+    height: 40px !important;
+    right: 12px !important;
+    bottom: calc(82px + env(safe-area-inset-bottom, 8px)) !important;
+    box-shadow: 0 3px 10px rgba(74, 9, 143, 0.25) !important;
+  }
+
+  /* Fix Quick Add modal viewport fit & close visibility */
+  #quick-add-modal .modal-box {
+    max-height: 86vh !important;
+    overflow-y: auto !important;
+    padding: 1.2rem !important;
+    width: calc(100vw - 24px) !important;
+  }
+
+  /* Hide duplicate "+ Cipta Pakej" CTA in Booking Settings header on mobile */
+  #top-create-event-type-btn {
+    display: none !important;
+  }
+
+  /* Fix crushed "Slug Pautan Tempahan" input on mobile */
+  .bset-slug-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+  }
+  .bset-slug-prefix {
+    width: 100% !important;
+    font-size: 0.75rem !important;
+    padding: 0.45rem 0.75rem !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--paper-line) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .bset-slug-wrapper input,
+  #p-booking-slug {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0.6rem 0.75rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Fix Senarai Tempahan & Laporan crowded section headers */
+  #page-booking-list .section-title,
+  #page-laporan .section-title {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.55rem !important;
+  }
+  #page-laporan .section-title > div {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.4rem !important;
+  }
+  #page-laporan .section-title button,
+  #page-booking-list .section-title button {
+    font-size: 0.78rem !important;
+    padding: 0.42rem 0.78rem !important;
+  }
+
+  /* Fix Website Saya squished 01-05 accordion headers on mobile */
+  .ws-accordion-header {
+    padding: 0.85rem 0.95rem !important;
+    gap: 0.6rem !important;
+    align-items: center !important;
+  }
+  .ws-accordion-header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .ws-section-num {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    font-size: 0.72rem !important;
+  }
+  .ws-accordion-meta {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .ws-accordion-title-line {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.3rem !important;
+  }
+  .ws-section-title {
+    font-size: 0.9rem !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+  .ws-section-sub {
+    display: none !important;
+  }
+  .ws-status-badge {
+    font-size: 0.68rem !important;
+    padding: 0.15rem 0.5rem !important;
+  }
+
+  /* Keep primary/secondary buttons compact & minimalist across mobile (without touching tabs, RTE toolbar, or icon buttons) */
+  .db-page button.primary,
+  .db-page button.secondary:not(.guide-btn):not(.home-back-btn),
+  .db-page button[type="submit"] {
+    font-size: 0.84rem !important;
+    padding: 0.52rem 0.95rem !important;
+  }
+
+  /* Prevent info tooltips from clipping/overlapping awkwardly on narrow screens */
+  .info-popover,
+  .info-tooltip {
+    max-width: min(260px, calc(100vw - 32px)) !important;
+    z-index: 95 !important;
+  }
+}

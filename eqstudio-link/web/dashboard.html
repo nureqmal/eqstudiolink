@@ -3550,6 +3550,37 @@
  }
  const user = sessionData.session.user;
 
+ // Lifetime Referral Attribution Sync (locks first referrer once, never overwrites)
+ (async function syncLifetimeReferral() {
+   try {
+     const rawLocal = (localStorage.getItem("eqstudio_ref_code") || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+     const metaRef = (user.user_metadata?.referred_by || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+     const candidateRef = metaRef || rawLocal;
+     if (!candidateRef) return;
+     const refAt = user.user_metadata?.referred_at || localStorage.getItem("eqstudio_ref_at") || new Date().toISOString();
+
+     // Only lock if user account was created recently (within 7 days) OR already has metaRef
+     const createdMs = user.created_at ? new Date(user.created_at).getTime() : Date.now();
+     const isFreshAccount = (Date.now() - createdMs) < (7 * 24 * 60 * 60 * 1000);
+     if (!metaRef && !isFreshAccount) {
+       localStorage.removeItem("eqstudio_ref_code");
+       localStorage.removeItem("eqstudio_ref_at");
+       return;
+     }
+
+     if (!metaRef && rawLocal) {
+       await supabase.auth.updateUser({ data: { referred_by: rawLocal, referred_at: refAt } }).catch(() => {});
+     }
+
+     const { data: existingProf } = await supabase.from("profiles").select("referred_by").eq("id", user.id).maybeSingle();
+     if (existingProf && !existingProf.referred_by) {
+       await supabase.from("profiles").update({ referred_by: candidateRef, referred_at: refAt }).eq("id", user.id);
+     }
+     localStorage.removeItem("eqstudio_ref_code");
+     localStorage.removeItem("eqstudio_ref_at");
+   } catch (_) {}
+ })();
+
  // Global application data state (initialized early to prevent TDZ ReferenceError)
  let allCustomers = [];
  let allBookings = [];

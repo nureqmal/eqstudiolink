@@ -115,13 +115,33 @@
       </div>
 
       <div id="admin-page-owners" class="admin-page" style="display:none;">
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div class="section-title">
+            <h2 style="margin:0;">Program Rujukan (Referral Tracker)</h2>
+            <span class="hint" id="ref-total-summary">0 rujukan direkod</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1rem; padding:0.75rem; background:var(--paper); border:1px solid var(--paper-line); border-radius:10px;">
+            <input type="text" id="ref-gen-input" placeholder="Taip kod rakan (cth: ali, amir)" style="flex:1; min-width:170px; margin:0;" />
+            <button type="button" id="ref-copy-kenali" style="width:auto; padding:0.5rem 0.9rem; font-size:0.82rem; white-space:nowrap;">Salin Link /kenali</button>
+            <button type="button" class="secondary" id="ref-copy-home" style="width:auto; padding:0.5rem 0.9rem; font-size:0.82rem; white-space:nowrap;">Salin Link Utama</button>
+          </div>
+          <p class="hint mono" id="ref-gen-preview" style="margin:-0.5rem 0 0.9rem; font-size:0.78rem; display:none;"></p>
+          <table>
+            <thead>
+              <tr><th>Perujuk</th><th>Daftar</th><th>User Aktif</th><th>Berbayar</th><th>Tier Komisen</th><th>Anggaran / Bln</th></tr>
+            </thead>
+            <tbody id="ref-leaderboard-tbody"></tbody>
+          </table>
+          <p class="hint" id="ref-leaderboard-empty" style="display:none;">Belum ada pendaftaran melalui link ?ref= lagi. Kongsi link di atas untuk mula menjejak.</p>
+        </div>
+
         <div class="card">
           <div class="section-title">
             <h2 style="margin:0;">Business Owner</h2>
             <span class="hint" id="owner-count"></span>
           </div>
           <div class="db-search-row" style="align-items:center; gap:0.6rem;">
-            <input type="search" id="owner-search" placeholder="Cari nama bisnes atau emel..." style="flex:1;" />
+            <input type="search" id="owner-search" placeholder="Cari nama bisnes, emel, atau kod @ref..." style="flex:1;" />
             <button type="button" class="secondary" id="owner-export-csv" style="width:auto; padding:0.5rem 1rem; font-size:0.85rem; white-space:nowrap;">Export CSV</button>
           </div>
           <table>
@@ -432,8 +452,105 @@
         return;
       }
       allOwners = data.owners;
+      renderReferralLeaderboard(allOwners);
       renderOwners(allOwners);
     }
+
+    function renderReferralLeaderboard(owners) {
+      const tbody = document.getElementById("ref-leaderboard-tbody");
+      const emptyEl = document.getElementById("ref-leaderboard-empty");
+      const sumEl = document.getElementById("ref-total-summary");
+      if (!tbody) return;
+
+      const byRef = new Map();
+      let totalReferred = 0;
+      for (const o of owners) {
+        if (!o.referred_by) continue;
+        totalReferred++;
+        const code = String(o.referred_by).toLowerCase();
+        if (!byRef.has(code)) {
+          byRef.set(code, { code, signups: 0, active: 0, paidLite: 0, paidPro: 0 });
+        }
+        const rec = byRef.get(code);
+        rec.signups++;
+        const isActivated = o.business_name && o.business_name !== "(belum diisi)" && !!o.booking_slug;
+        if (isActivated) rec.active++;
+        if (o.subscription_status === "active" && o.tier === "pro") rec.paidPro++;
+        else if (o.subscription_status === "active" && o.tier === "lite") rec.paidLite++;
+      }
+
+      if (sumEl) sumEl.textContent = `${totalReferred} rujukan (${byRef.size} perujuk)`;
+      const rows = [...byRef.values()].sort((a, b) => (b.paidPro + b.paidLite) - (a.paidPro + a.paidLite) || b.active - a.active || b.signups - a.signups);
+
+      tbody.innerHTML = "";
+      if (emptyEl) emptyEl.style.display = rows.length ? "none" : "block";
+
+      for (const r of rows) {
+        const rate = r.active >= 25 ? 0.40 : r.active >= 10 ? 0.35 : 0.30;
+        const tierBadge = r.active >= 25
+          ? `<span class="badge dah_bayar">40% Founding</span>`
+          : r.active >= 10
+            ? `<span class="badge pending">35% (+Pro Free)</span>`
+            : `<span class="badge">30% Asas</span>`;
+        const estRM = ((r.paidLite * 39) + (r.paidPro * 59)) * rate;
+        const paidTotal = r.paidLite + r.paidPro;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td data-label="Perujuk"><strong class="mono" style="color:var(--stamp);">@${escapeHtml(r.code)}</strong></td>
+          <td data-label="Daftar">${r.signups}</td>
+          <td data-label="User Aktif"><strong>${r.active}</strong> <span class="hint" style="font-size:0.74rem;">/ ${r.active >= 25 ? "Max" : r.active >= 10 ? "25" : "10"}</span></td>
+          <td data-label="Berbayar">${paidTotal > 0 ? `<span class="badge dah_bayar">${paidTotal} (${r.paidPro} Pro, ${r.paidLite} Lite)</span>` : '<span class="hint">0</span>'}</td>
+          <td data-label="Tier Komisen">${tierBadge}</td>
+          <td data-label="Anggaran / Bln"><strong class="mono">RM ${estRM.toFixed(2)}</strong></td>
+        `;
+        tr.style.cursor = "pointer";
+        tr.title = "Klik untuk tapis senarai owner dari @" + r.code;
+        tr.addEventListener("click", () => {
+          const searchEl = document.getElementById("owner-search");
+          if (searchEl) {
+            searchEl.value = r.code;
+            searchEl.dispatchEvent(new Event("input"));
+          }
+        });
+        tbody.appendChild(tr);
+      }
+    }
+
+    // Referral Link Generator helpers
+    function getCleanRefInput() {
+      const el = document.getElementById("ref-gen-input");
+      return (el ? el.value : "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+    }
+    function updateRefPreview() {
+      const code = getCleanRefInput();
+      const prev = document.getElementById("ref-gen-preview");
+      if (!prev) return;
+      if (code) {
+        prev.textContent = `${window.location.origin}/kenali?ref=${code}`;
+        prev.style.display = "block";
+      } else {
+        prev.style.display = "none";
+      }
+    }
+    document.getElementById("ref-gen-input")?.addEventListener("input", updateRefPreview);
+    async function copyRefUrl(path) {
+      const code = getCleanRefInput();
+      if (!code) { alert("Taip nama kod rakan dahulu (cth: ali)."); return; }
+      const url = `${window.location.origin}${path}?ref=${encodeURIComponent(code)}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        const prev = document.getElementById("ref-gen-preview");
+        if (prev) {
+          prev.textContent = "Disalin: " + url;
+          prev.style.display = "block";
+        }
+      } catch (_) {
+        prompt("Salin link rujukan ini:", url);
+      }
+    }
+    document.getElementById("ref-copy-kenali")?.addEventListener("click", () => copyRefUrl("/kenali"));
+    document.getElementById("ref-copy-home")?.addEventListener("click", () => copyRefUrl("/"));
 
     const STATUS_LABEL = { trialing: "Pelan Percuma", active: "Aktif", past_due: "Tertunggak" };
 
@@ -451,7 +568,7 @@
         const subBadgeClass = o.subscription_status === "active" ? "dah_bayar" : o.subscription_status === "past_due" ? "belum_bayar" : "pending";
         const tierTrialMismatch = o.subscription_status === "trialing" && o.tier === "pro";
         tr.innerHTML = `
-          <td data-label="Bisnes">${escapeHtml(o.business_name)}</td>
+          <td data-label="Bisnes">${escapeHtml(o.business_name)}${o.referred_by ? `<div style="margin-top:0.2rem;"><span class="badge" style="font-size:0.68rem; font-family:var(--font-mono); color:var(--stamp); background:var(--stamp-soft, #f5f0fa);">ref: @${escapeHtml(o.referred_by)}</span></div>` : ""}</td>
           <td data-label="Emel">${escapeHtml(o.email)}</td>
           <td data-label="Daftar">${new Date(o.created_at).toLocaleDateString("ms-MY")}</td>
           <td data-label="Plan"><span class="badge ${o.tier === "pro" ? "dah_bayar" : o.tier === "lite" ? "pending" : ""}">${o.tier === "pro" ? "Studio Pro" : o.tier === "lite" ? "Solo Lite" : "Percuma"}</span></td>
@@ -683,9 +800,11 @@
     });
 
     document.getElementById("owner-search").addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
+      const q = e.target.value.trim().toLowerCase().replace(/^@/, "");
       const filtered = !q ? allOwners : allOwners.filter(o =>
-        o.business_name.toLowerCase().includes(q) || o.email.toLowerCase().includes(q)
+        o.business_name.toLowerCase().includes(q) ||
+        o.email.toLowerCase().includes(q) ||
+        (o.referred_by && String(o.referred_by).toLowerCase().includes(q))
       );
       renderOwners(filtered);
     });

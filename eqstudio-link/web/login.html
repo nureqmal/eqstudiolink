@@ -17,6 +17,7 @@
     if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
   })();
 </script>
+<script src="/assets/referral.js"></script>
 </head>
 <body>
   <div class="wrap-narrow">
@@ -28,6 +29,7 @@
     <div class="card login-card">
       <h2 id="form-title" style="margin-top:0;">Log Masuk</h2>
       <p class="hint" id="form-sub">Belum ada akaun? <a href="#" data-toggle>Daftar percuma</a></p>
+      <div id="ref-badge-bar" style="display:none; margin:0 0 0.9rem; padding:0.42rem 0.7rem; border-radius:8px; background:var(--stamp-soft, #f5f0fa); border:1px solid var(--paper-line); font-size:0.78rem; color:var(--stamp, #4a098f); font-weight:600;"></div>
 
       <form id="auth-form">
         <label for="email">Emel</label>
@@ -93,6 +95,20 @@
       }
     });
 
+    // Show subtle referral badge & default to signup if arriving from a referral link
+    const initialRef = window.eqstudioReferral?.get ? window.eqstudioReferral.get() : null;
+    if (initialRef && initialRef.code) {
+      const badgeEl = document.getElementById("ref-badge-bar");
+      if (badgeEl) {
+        badgeEl.textContent = "Dirujuk oleh rakan rasmi: @" + initialRef.code;
+        badgeEl.style.display = "block";
+      }
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("ref") || params.get("r") || params.get("mode") === "signup") {
+        setMode("signup");
+      }
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       errorMsg.style.display = "none";
@@ -105,11 +121,31 @@
       try {
         if (mode === "signup") {
           const business_name = document.getElementById("business_name").value.trim();
-          const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/login.html" } });
+          const refInfo = window.eqstudioReferral?.get ? window.eqstudioReferral.get() : null;
+          const userMeta = refInfo ? { referred_by: refInfo.code, referred_at: refInfo.at } : undefined;
+          const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: window.location.origin + "/login.html",
+              data: userMeta,
+            },
+          });
           if (error) throw error;
-          if (data.user && business_name) {
-            // profile row is auto-created by DB trigger; just fill in the name
-            await supabase.from("profiles").update({ business_name }).eq("id", data.user.id);
+          if (data.user) {
+            const profPatch = {};
+            if (business_name) profPatch.business_name = business_name;
+            if (refInfo) {
+              profPatch.referred_by = refInfo.code;
+              profPatch.referred_at = refInfo.at;
+            }
+            if (Object.keys(profPatch).length > 0) {
+              // Attempt full update; fallback to business_name only if migration not yet run
+              const { error: pErr } = await supabase.from("profiles").update(profPatch).eq("id", data.user.id);
+              if (pErr && business_name) {
+                await supabase.from("profiles").update({ business_name }).eq("id", data.user.id);
+              }
+            }
           }
           if (data.session) {
             window.location.href = "/dashboard.html";

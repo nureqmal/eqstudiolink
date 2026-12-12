@@ -23,7 +23,7 @@ export async function onRequestGet(context) {
 
   try {
     const [profiles, customers, bookings, bookingLinks, authUsersRes] = await Promise.all([
-      sbAdmin(env, "/profiles?select=id,business_name,subscription_status,subscription_end_date,is_suspended,created_at,tier,forum_banned,payment_claimed_at"),
+      sbAdmin(env, "/profiles?select=*"),
       sbAdmin(env, "/customers?select=owner_id"),
       sbAdmin(env, "/bookings?select=owner_id,status"),
       sbAdmin(env, "/booking_links?select=owner_id,slug"),
@@ -33,6 +33,7 @@ export async function onRequestGet(context) {
     ]);
 
     const emailById = new Map((authUsersRes.users || []).map(u => [u.id, u.email]));
+    const metaById = new Map((authUsersRes.users || []).map(u => [u.id, u.user_metadata || {}]));
     const customerCountByOwner = new Map();
     for (const c of customers) {
       customerCountByOwner.set(c.owner_id, (customerCountByOwner.get(c.owner_id) || 0) + 1);
@@ -48,22 +49,27 @@ export async function onRequestGet(context) {
       linksByOwner.get(l.owner_id).push(l.slug);
     }
 
-    const owners = profiles.map(p => ({
-      id: p.id,
-      email: emailById.get(p.id) || "—",
-      business_name: p.business_name || "(belum diisi)",
-      forum_banned: p.forum_banned || false,
-      payment_claimed_at: p.payment_claimed_at || null,
-      tier: p.tier || "starter",
-      subscription_status: p.subscription_status,
-      subscription_end_date: p.subscription_end_date,
-      is_suspended: p.is_suspended,
-      created_at: p.created_at,
-      customer_count: customerCountByOwner.get(p.id) || 0,
-      booking_slug: (linksByOwner.get(p.id) || [])[0] || null,
-      booking_link_count: (linksByOwner.get(p.id) || []).length,
-      booking_count: bookingCountByOwner.get(p.id) || 0,
-    })).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    const owners = profiles.map(p => {
+      const meta = metaById.get(p.id) || {};
+      return {
+        id: p.id,
+        email: emailById.get(p.id) || "—",
+        business_name: p.business_name || "(belum diisi)",
+        forum_banned: p.forum_banned || false,
+        payment_claimed_at: p.payment_claimed_at || null,
+        tier: p.tier || "starter",
+        subscription_status: p.subscription_status,
+        subscription_end_date: p.subscription_end_date,
+        is_suspended: p.is_suspended,
+        created_at: p.created_at,
+        referred_by: p.referred_by || meta.referred_by || null,
+        referred_at: p.referred_at || meta.referred_at || null,
+        customer_count: customerCountByOwner.get(p.id) || 0,
+        booking_slug: (linksByOwner.get(p.id) || [])[0] || null,
+        booking_link_count: (linksByOwner.get(p.id) || []).length,
+        booking_count: bookingCountByOwner.get(p.id) || 0,
+      };
+    }).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
     return json({ owners });
   } catch (err) {

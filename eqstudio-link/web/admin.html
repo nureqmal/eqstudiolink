@@ -124,11 +124,12 @@
             <input type="text" id="ref-gen-input" placeholder="Taip kod rakan (cth: ali, amir)" style="flex:1; min-width:170px; margin:0;" />
             <button type="button" id="ref-copy-kenali" style="width:auto; padding:0.5rem 0.9rem; font-size:0.82rem; white-space:nowrap;">Salin Link /kenali</button>
             <button type="button" class="secondary" id="ref-copy-home" style="width:auto; padding:0.5rem 0.9rem; font-size:0.82rem; white-space:nowrap;">Salin Link Utama</button>
+            <button type="button" class="secondary" id="ref-copy-dashboard" style="width:auto; padding:0.5rem 0.9rem; font-size:0.82rem; white-space:nowrap;">Salin Dashboard Rakan</button>
           </div>
-          <p class="hint mono" id="ref-gen-preview" style="margin:-0.5rem 0 0.9rem; font-size:0.78rem; display:none;"></p>
+          <p class="hint mono" id="ref-gen-preview" style="margin:-0.5rem 0 0.9rem; font-size:0.78rem; display:none; word-break:break-all;"></p>
           <table>
             <thead>
-              <tr><th>Perujuk</th><th>Daftar</th><th>User Aktif</th><th>Berbayar</th><th>Tier Komisen</th><th>Anggaran / Bln</th></tr>
+              <tr><th>Perujuk</th><th>Daftar</th><th>User Aktif</th><th>Berbayar</th><th>Tier Komisen</th><th>Anggaran / Bln</th><th></th></tr>
             </thead>
             <tbody id="ref-leaderboard-tbody"></tbody>
           </table>
@@ -503,7 +504,12 @@
           <td data-label="Berbayar">${paidTotal > 0 ? `<span class="badge dah_bayar">${paidTotal} (${r.paidPro} Pro, ${r.paidLite} Lite)</span>` : '<span class="hint">0</span>'}</td>
           <td data-label="Tier Komisen">${tierBadge}</td>
           <td data-label="Anggaran / Bln"><strong class="mono">RM ${estRM.toFixed(2)}</strong></td>
+          <td data-label="" style="white-space:nowrap;"><button type="button" class="secondary ref-row-dash-btn" style="padding:0.32rem 0.65rem; font-size:0.76rem;">Salin Dashboard</button></td>
         `;
+        tr.querySelector(".ref-row-dash-btn")?.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          copyPartnerDashboardLink(r.code);
+        });
         tr.style.cursor = "pointer";
         tr.title = "Klik untuk tapis senarai owner dari @" + r.code;
         tr.addEventListener("click", () => {
@@ -514,6 +520,32 @@
           }
         });
         tbody.appendChild(tr);
+      }
+    }
+
+    async function copyPartnerDashboardLink(codeOverride) {
+      const code = codeOverride || getCleanRefInput();
+      if (!code) { alert("Taip nama kod rakan dahulu (cth: ali)."); return; }
+      const key = sessionStorage.getItem("eqstudio_admin_key");
+      try {
+        const res = await fetch(`/api/partner-stats?sign=1&code=${encodeURIComponent(code)}`, {
+          headers: { "x-admin-key": key },
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal jana link dashboard rakan.");
+        const url = data.dashboard_url;
+        const prev = document.getElementById("ref-gen-preview");
+        try {
+          await navigator.clipboard.writeText(url);
+          if (prev) {
+            prev.textContent = "Link Dashboard Rakan disalin: " + url;
+            prev.style.display = "block";
+          }
+        } catch (_) {
+          prompt("Salin link Dashboard Rakan (peribadi) ini:", url);
+        }
+      } catch (err) {
+        alert(err.message || "Gagal jana link dashboard rakan.");
       }
     }
 
@@ -551,6 +583,7 @@
     }
     document.getElementById("ref-copy-kenali")?.addEventListener("click", () => copyRefUrl("/kenali"));
     document.getElementById("ref-copy-home")?.addEventListener("click", () => copyRefUrl("/"));
+    document.getElementById("ref-copy-dashboard")?.addEventListener("click", () => copyPartnerDashboardLink());
 
     const STATUS_LABEL = { trialing: "Pelan Percuma", active: "Aktif", past_due: "Tertunggak" };
 

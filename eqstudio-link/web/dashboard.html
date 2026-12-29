@@ -9802,11 +9802,10 @@ function parsePosters(val) {
  const pelangganEl = document.getElementById("home-stat-pelanggan");
  const laporanEl = document.getElementById("home-stat-laporan");
  const kalendarEl = document.getElementById("home-stat-kalendar");
- if (!bookingEl) return;
 
  const now = new Date();
  const upcoming = allBookings.filter(b => b.status === "confirmed" && new Date(b.slot_datetime) >= now).sort((a, b) => new Date(a.slot_datetime) - new Date(b.slot_datetime));
- bookingEl.textContent = `${upcoming.length} ${t("home_stat_upcoming_suffix", "akan datang")}`;
+ if (bookingEl) bookingEl.textContent = `${upcoming.length} ${t("home_stat_upcoming_suffix", "akan datang")}`;
 
  // ── Streak: consecutive weeks (ending this week) with at least 1 confirmed booking ──
  const streakEl = document.getElementById("home-streak");
@@ -9843,13 +9842,16 @@ function parsePosters(val) {
  }
  }
 
- pelangganEl.textContent = `${allCustomers.length} ${t("home_stat_clients_suffix", "pelanggan")}`;
- document.getElementById("pill-stat-booking").textContent = upcoming.length;
- document.getElementById("pill-stat-customers").textContent = allCustomers.length;
+ if (pelangganEl) pelangganEl.textContent = `${allCustomers.length} ${t("home_stat_clients_suffix", "pelanggan")}`;
+ const pillBook = document.getElementById("pill-stat-booking");
+ if (pillBook) pillBook.textContent = upcoming.length;
+ const pillCust = document.getElementById("pill-stat-customers");
+ if (pillCust) pillCust.textContent = allCustomers.length;
 
  const outstanding = allCustomers.filter(c => c.status !== "dah_bayar").reduce((sum, c) => sum + Number(c.amount), 0);
- laporanEl.textContent = `RM ${outstanding.toFixed(2)} ${t("home_stat_unpaid_suffix", "belum diterima")}`;
- document.getElementById("pill-stat-outstanding").textContent = `RM${outstanding.toFixed(0)}`;
+ if (laporanEl) laporanEl.textContent = `RM ${outstanding.toFixed(2)} ${t("home_stat_unpaid_suffix", "belum diterima")}`;
+ const pillOut = document.getElementById("pill-stat-outstanding");
+ if (pillOut) pillOut.textContent = `RM${outstanding.toFixed(0)}`;
 
  // Mini sparkline — last 5 months' paid income
  const sparkEl = document.getElementById("home-sparkline");
@@ -9894,7 +9896,7 @@ function parsePosters(val) {
  const weekAhead = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
  const todayStr = now.toISOString().slice(0, 10);
  const dueThisWeek = allCustomers.filter(c => c.status !== "dah_bayar" && c.due_date >= todayStr && c.due_date <= weekAhead).length;
- kalendarEl.textContent = `${dueThisWeek} ${t("home_stat_due_this_week", "due minggu ini")}`;
+ if (kalendarEl) kalendarEl.textContent = `${dueThisWeek} ${t("home_stat_due_this_week", "due minggu ini")}`;
  }
 
  function renderHomeNextAction() {

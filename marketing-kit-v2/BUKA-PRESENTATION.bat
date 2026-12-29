@@ -1,0 +1,6 @@
+@echo off
+title eqstudio.link — Partner Briefing Deck
+cd /d "%~dp0"
+echo Membuka pembentangan eqstudio.link di pelayar...
+start "" "http://127.0.0.1:8787/partner-briefing-deck.html"
+node -e "const http=require('http'),fs=require('fs'),path=require('path');const m={'.html':'text/html; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4'};http.createServer((req,res)=>{const u=decodeURIComponent((req.url||'/').split('?')[0]);const f=path.join(process.cwd(),u==='/'?'partner-briefing-deck.html':u);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end('Not found');}const ext=path.extname(f).toLowerCase(),stat=fs.statSync(f),ct=m[ext]||'application/octet-stream';if(req.headers.range){const p=req.headers.range.replace(/bytes=/,'').split('-'),s=parseInt(p[0],10),e=p[1]?parseInt(p[1],10):stat.size-1;res.writeHead(206,{'Content-Range':'bytes '+s+'-'+e+'/'+stat.size,'Accept-Ranges':'bytes','Content-Length':(e-s)+1,'Content-Type':ct});fs.createReadStream(f,{start:s,end:e}).pipe(res);}else{res.writeHead(200,{'Content-Length':stat.size,'Content-Type':ct,'Accept-Ranges':'bytes'});fs.createReadStream(f).pipe(res);}}).listen(8787,'127.0.0.1',()=>console.log('Server aktif di http://127.0.0.1:8787/partner-briefing-deck.html (Tutup tetingkap ini selepas selesai present)'));"

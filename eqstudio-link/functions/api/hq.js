@@ -156,12 +156,19 @@ function publicMember(m) {
 }
 
 async function computeLiveReferralStats(env, members) {
-  const [profiles, bookingLinks] = await Promise.all([
-    sbRest(env, "/profiles?select=id,business_name,referred_by,referred_at,subscription_tier,subscription_status,created_at"),
-    sbRest(env, "/booking_links?select=owner_id"),
+  const [profiles, bookingLinks, authUsersRes] = await Promise.all([
+    sbRest(env, "/profiles?select=*"),
+    sbRest(env, "/booking_links?select=owner_id,slug"),
+    fetch(`${env.SUPABASE_URL}/auth/v1/admin/users?per_page=1000`, {
+      headers: {
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+      },
+    }).then((r) => r.json()).catch(() => ({ users: [] })),
   ]);
 
-  const activeOwnerIds = new Set((bookingLinks || []).map((b) => b.owner_id));
+  const metaById = new Map(((authUsersRes && authUsersRes.users) || []).map((u) => [u.id, u.user_metadata || {}]));
+  const activeOwnerIds = new Set((bookingLinks || []).filter((b) => b.slug).map((b) => b.owner_id));
   const byCode = {};
   for (const m of members) {
     if (m.ref_code) {
@@ -174,10 +181,13 @@ async function computeLiveReferralStats(env, members) {
   let teamPaidUsers = 0;
 
   for (const p of profiles || []) {
-    const code = sanitizeUsername(p.referred_by);
+    const meta = metaById.get(p.id) || {};
+    const code = sanitizeUsername(p.referred_by || meta.referred_by);
     if (!code || !byCode[code]) continue;
-    const isActive = Boolean((p.business_name && String(p.business_name).trim()) || activeOwnerIds.has(p.id));
-    const isPaid = p.subscription_status === "active" && (p.subscription_tier === "pro" || p.subscription_tier === "lite");
+    const biz = String(p.business_name || "").trim();
+    const isActive = Boolean(biz && activeOwnerIds.has(p.id));
+    const tier = p.tier || "free";
+    const isPaid = p.subscription_status === "active" && (tier === "pro" || tier === "lite");
     byCode[code].total_signups += 1;
     if (isActive) byCode[code].active_users += 1;
     if (isPaid) byCode[code].paid_users += 1;

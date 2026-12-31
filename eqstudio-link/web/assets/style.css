@@ -16886,3 +16886,191 @@ button.mobile-dock-item.mobile-dock-center-action.active {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FASA 61: SYSTEMIC MINIMALIST BUTTON ARCHITECTURE ACROSS ALL PAGES & MODALS
+   Kills oversized bubbly 999px balloon buttons + fixes blank crushed SVG icons
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Crisp, calm, sleek default button geometry across ENTIRE Dashboard */
+body.db-body button:not(.chip):not(.db-tab):not(.bset-tab):not(.info-icon-btn):not(.tier-badge):not(.mobile-dock-item):not(.mobile-dock-fab):not(.mobile-topbar-icon-btn):not(.chat-fab-btn):not(.modal-close-x-btn):not(.wk-chip):not(.bset-preset-chip):not(.et-date-session-tag):not(.sf-q-pill):not(.sf-readiness-toggle-btn):not(.ws-cta-btn):not(.et-wiz-step-pill):not(.et-wiz-choice-card):not(.rem-preset-card):not(.sidebar-nav-item):not(.cipta-item):not(.home-back-btn):not(.avail-cal-nav-btn):not(.avail-tab-btn):not(.avail-view-btn):not(.rte-btn),
+body.db-body .btn:not(.ws-cta-btn) {
+  border-radius: 9px !important;
+  padding: 0.46rem 0.92rem !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  line-height: 1.28 !important;
+  min-height: 34px !important;
+  box-shadow: none !important;
+}
+body.db-body button:not(.chip):not(.db-tab):not(.bset-tab):not(.info-icon-btn):not(.mobile-dock-fab):not(.chat-fab-btn):hover,
+body.db-body .btn:hover {
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Keep top sidebar +Cipta and Home +Tambah Pelanggan Pantas clean & compact */
+body.db-body #sidebar-quick-create-btn {
+  padding: 0.54rem 0.95rem !important;
+  border-radius: 10px !important;
+  font-size: 0.84rem !important;
+}
+body.db-body #home-quick-add-btn {
+  padding: 0.48rem 0.95rem !important;
+  border-radius: 9px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+}
+
+/* 2. FIX ALL BLANK / CRUSHED ICON-ONLY DELETE & ACTION BUTTONS */
+body.db-body .milestone-modal-remove-btn,
+body.db-body .mb-leg-remove-btn,
+body.db-body .wk-block-remove,
+body.db-body .avail-custom-remove,
+body.db-body .cal-icon-btn,
+body.db-body .modal-close-btn,
+body.db-body #booking-questions-list .row button[data-qid],
+body.db-body .equip-remove-btn {
+  padding: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  min-height: 34px !important;
+  flex: 0 0 34px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 0 !important;
+  box-sizing: border-box !important;
+}
+body.db-body .milestone-modal-remove-btn,
+body.db-body .mb-leg-remove-btn,
+body.db-body .avail-custom-remove,
+body.db-body .equip-remove-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--paper-line) !important;
+  color: #DC2626 !important;
+}
+body.db-body .milestone-modal-remove-btn:hover,
+body.db-body .mb-leg-remove-btn:hover,
+body.db-body .avail-custom-remove:hover,
+body.db-body .equip-remove-btn:hover {
+  background: #FEF2F2 !important;
+  border-color: #FCA5A5 !important;
+  color: #B91C1C !important;
+}
+body.db-body .milestone-modal-remove-btn svg,
+body.db-body .mb-leg-remove-btn svg,
+body.db-body .wk-block-remove svg,
+body.db-body .avail-custom-remove svg,
+body.db-body .equip-remove-btn svg {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+  stroke: currentColor !important;
+}
+
+/* 3. JADUAL BAYARAN ANSURAN MODAL: Crisp Grid, Unclipped Inputs & Minimalist Footer */
+body.db-body .milestone-modal-row {
+  grid-template-columns: 1.35fr 0.85fr 1.25fr 34px !important;
+  gap: 0.5rem !important;
+  padding: 0.65rem 0.7rem !important;
+  background: var(--paper) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: 10px !important;
+  margin-bottom: 0.5rem !important;
+}
+body.db-body .milestone-modal-row input {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0.42rem 0.55rem !important;
+  font-size: 0.82rem !important;
+  border-radius: 8px !important;
+  margin: 0 !important;
+}
+body.db-body .milestone-add-inline-btn {
+  width: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  border: 1px dashed var(--paper-line) !important;
+  background: transparent !important;
+  color: var(--stamp) !important;
+  padding: 0.38rem 0.78rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+body.db-body .milestone-add-inline-btn:hover {
+  background: var(--stamp-soft) !important;
+  border-color: var(--stamp) !important;
+}
+body.db-body .milestone-modal-total-bar {
+  padding: 0.58rem 0.85rem !important;
+  border-radius: 9px !important;
+  font-size: 0.86rem !important;
+  margin-top: 0.65rem !important;
+}
+body.db-body .modal-actions-compact {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0.5rem !important;
+  padding-top: 0.85rem !important;
+  border-top: 1px solid var(--paper-line) !important;
+}
+body.db-body .modal-actions-compact button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 0.48rem 1rem !important;
+  font-size: 0.82rem !important;
+}
+
+/* 4. ALL OTHER MODALS: Clean Compact Footers & Non-Stretched Buttons */
+body.db-body .modal-box .row {
+  gap: 0.55rem !important;
+}
+body.db-body .modal-box .row > button {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+}
+body.db-body #reschedule-modal .row,
+body.db-body #edit-modal .row:last-of-type {
+  justify-content: flex-end !important;
+}
+body.db-body .modal-box button[type="submit"],
+body.db-body .modal-box button.secondary[style*="width:100%"] {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.83rem !important;
+  border-radius: 9px !important;
+}
+body.db-body #mb-add-leg-btn,
+body.db-body #avail-add-custom-btn {
+  width: auto !important;
+  border-style: dashed !important;
+  font-size: 0.78rem !important;
+  padding: 0.38rem 0.78rem !important;
+  color: var(--stamp) !important;
+}
+body.db-body .mb-leg-row-grid {
+  grid-template-columns: 1.25fr 1fr 82px !important;
+}
+body.db-body .mb-leg-row-grid input {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0.42rem 0.5rem !important;
+  font-size: 0.82rem !important;
+}
+
+@media (max-width: 560px) {
+  body.db-body .milestone-modal-row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  body.db-body .milestone-modal-remove-btn {
+    justify-self: end !important;
+  }
+}

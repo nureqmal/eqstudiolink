@@ -12,7 +12,7 @@
 <title>Dashboard | eqstudio.link</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=86" />
+<link rel="stylesheet" href="/assets/style.css?v=87" />
 <link rel="stylesheet" href="/assets/cropper.min.css" />
 <script src="/assets/cropper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -66,7 +66,7 @@
  };
 </script>
 </head>
-<body>
+<body class="db-body">
 
  <div class="db-shell">
 
@@ -1012,7 +1012,9 @@
 </div>
   </div>
 
- <button type="button" id="save-booking-btn" style="width:100%; padding:0.85rem; font-size:1rem; font-weight:700; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:0.5rem; box-shadow:0 4px 14px rgba(74,9,143,0.25);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Simpan Tetapan Booking</button>
+ <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+ <button type="button" id="save-booking-btn" style="padding:0.56rem 1.2rem; font-size:0.85rem; font-weight:700; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; gap:0.45rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Simpan Tetapan Booking</button>
+ </div>
  </div>
 
  <!-- PANEL 2: WAKTU AVAILABLE -->
@@ -2749,19 +2751,21 @@
 
 
  <div class="modal-overlay" id="milestone-modal-backdrop" style="display:none;">
- <div class="modal-box" style="max-width:460px;">
- <div class="section-title"><h2 style="margin:0; font-size:1.1rem;" data-i18n="milestone_title">Jadual Bayaran Ansuran</h2></div>
- <p class="hint" style="margin-top:-0.3rem;">Untuk <strong id="milestone-modal-customer-name"></strong> — pecahkan jumlah kepada beberapa bayaran (cth: Deposit, Bayaran 2, Baki).</p>
+ <div class="modal-box" style="max-width:540px;">
+ <div class="section-title"><h2 style="margin:0; font-size:1.05rem;" data-i18n="milestone_title">Jadual Bayaran Ansuran</h2></div>
+ <p class="hint" style="margin-top:-0.25rem; font-size:0.82rem;">Untuk <strong id="milestone-modal-customer-name"></strong> — pecahkan jumlah kepada beberapa bayaran (cth: Deposit, Bayaran 2, Baki).</p>
  <input type="hidden" id="milestone-modal-booking-id" />
- <div id="milestone-modal-rows" style="margin-top:0.8rem;"></div>
- <button type="button" class="secondary" id="milestone-modal-add-row-btn" style="width:100%;" data-i18n="milestone_add_row">+ Tambah Baris Bayaran</button>
+ <div id="milestone-modal-rows" style="margin-top:0.75rem;"></div>
+ <div style="margin-top:0.45rem;">
+   <button type="button" class="secondary milestone-add-inline-btn" id="milestone-modal-add-row-btn" data-i18n="milestone_add_row">+ Tambah Baris Bayaran</button>
+ </div>
  <div class="milestone-modal-total-bar">
  <span data-i18n="milestone_total">Jumlah Keseluruhan</span>
  <span id="milestone-modal-total">RM 0.00</span>
  </div>
- <div class="row" style="margin-top:1.25rem;">
- <button type="button" class="secondary" id="milestone-modal-close-btn" style="flex:1;" data-i18n="cancel">Batal</button>
- <button type="button" id="milestone-modal-save-btn" style="flex:1;" data-i18n="milestone_save">Simpan Jadual Bayaran</button>
+ <div class="modal-actions-compact" style="margin-top:1rem;">
+ <button type="button" class="secondary" id="milestone-modal-close-btn" data-i18n="cancel">Batal</button>
+ <button type="button" id="milestone-modal-save-btn" data-i18n="milestone_save">Simpan Jadual</button>
  </div>
  </div>
  </div>

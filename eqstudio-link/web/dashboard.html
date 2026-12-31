@@ -12,7 +12,7 @@
 <title>Dashboard | eqstudio.link</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=85" />
+<link rel="stylesheet" href="/assets/style.css?v=86" />
 <link rel="stylesheet" href="/assets/cropper.min.css" />
 <script src="/assets/cropper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -2345,22 +2345,30 @@
    <div class="chip-row rem-timeline-grid" id="chip-row"></div>
  </div>
 
- <!-- Live Concrete Example + Mini Email Preview -->
+ <!-- Live Active Summary + Minimized Example & Email Preview Drawer -->
  <p class="schedule-summary" id="schedule-summary"></p>
- <div class="rem-example-box" id="rem-example-box">
-   <div class="rem-example-col">
-     <div class="rem-example-label">Simulasi Contoh (Tarikh Akhir: 15 Mei)</div>
-     <div class="rem-example-dates" id="rem-example-dates">–</div>
-   </div>
-   <div class="rem-email-mini">
-     <div class="rem-email-mini-top">
-       <span class="rem-email-dot"></span>
-       <span>Pratonton Emel Pelanggan</span>
+ <details class="dashboard-collapse-card rem-preview-drawer" id="details-rem-preview">
+   <summary class="dashboard-collapse-summary">
+     <span class="collapse-title-text">Lihat simulasi tarikh &amp; pratonton emel pelanggan</span>
+     <svg class="dashboard-collapse-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+   </summary>
+   <div class="dashboard-collapse-body" style="padding:0.85rem;">
+     <div class="rem-example-box" id="rem-example-box" style="margin-top:0; border:none; padding:0; background:transparent;">
+       <div class="rem-example-col">
+         <div class="rem-example-label">Simulasi Contoh (Tarikh Akhir: 15 Mei)</div>
+         <div class="rem-example-dates" id="rem-example-dates">–</div>
+       </div>
+       <div class="rem-email-mini">
+         <div class="rem-email-mini-top">
+           <span class="rem-email-dot"></span>
+           <span>Pratonton Emel Pelanggan</span>
+         </div>
+         <div class="rem-email-subj">Subjek: Peringatan Bayaran — RM 150.00 (Tarikh Akhir: 15 Mei)</div>
+         <div class="rem-email-body">"Hai Aisyah, ini peringatan mesra untuk baki bayaran tempahan anda. Klik butang di bawah untuk muat naik resit atau buat bayaran..."</div>
+       </div>
      </div>
-     <div class="rem-email-subj">Subjek: Peringatan Bayaran — RM 150.00 (Tarikh Akhir: 15 Mei)</div>
-     <div class="rem-email-body">"Hai Aisyah, ini peringatan mesra untuk baki bayaran tempahan anda. Klik butang di bawah untuk muat naik resit atau buat bayaran..."</div>
    </div>
- </div>
+ </details>
 
  <div class="row rem-actions-row" style="margin-top:1.15rem;">
  <button id="save-schedule-btn" data-i18n="btn_save">Simpan Jadual</button>

@@ -15757,3 +15757,376 @@ button.mobile-dock-item.mobile-dock-center-action.active {
     margin: 0 0 0.15rem !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FASA 58: PHASE 2A & 2B — ALL MENU PAGES COLOR ZONES + 3-STEP PACKAGE WIZARD
+   Zero-Logic-Touch Scoped Visual Hierarchy
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. LAPORAN & ANALITIK (#page-laporan): Unified 5-KPI Strip + Color Zones ── */
+#page-laporan #report-stats.db-stats {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 0 !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: 14px !important;
+  padding: 0.85rem 0.25rem !important;
+  margin-bottom: 1rem !important;
+  box-shadow: 0 2px 10px rgba(11, 27, 52, 0.03) !important;
+}
+#page-laporan #report-stats .db-stat-card {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid var(--paper-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0.25rem 0.9rem !important;
+  min-height: 0 !important;
+  text-align: left !important;
+  transform: none !important;
+}
+#page-laporan #report-stats .db-stat-card:last-child {
+  border-right: none !important;
+}
+#page-laporan #report-stats .db-stat-card .label {
+  font-size: 0.67rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--ink-soft) !important;
+  margin-bottom: 0.25rem !important;
+}
+#page-laporan #report-stats .db-stat-card .num {
+  font-size: 1.32rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+}
+#rpt-income-month { color: #047857 !important; }
+#rpt-outstanding { color: #B45309 !important; }
+#rpt-total-lifetime { color: var(--ink) !important; }
+#rpt-booked-ahead { color: #1D4ED8 !important; }
+#rpt-avg-per-client { color: #6D28D9 !important; }
+[data-theme="dark"] #rpt-income-month { color: #34D399 !important; }
+[data-theme="dark"] #rpt-outstanding { color: #FBBF24 !important; }
+[data-theme="dark"] #rpt-booked-ahead { color: #60A5FA !important; }
+[data-theme="dark"] #rpt-avg-per-client { color: #C084FC !important; }
+
+#details-report-advanced.dashboard-collapse-card {
+  background: #F8FBFF !important;
+  border: 1px solid #BFDBFE !important;
+  border-radius: 12px !important;
+}
+#details-report-advanced > summary .collapse-title-text {
+  color: #1E40AF !important;
+  font-weight: 700 !important;
+}
+#details-report-advanced > summary .dashboard-collapse-chevron { color: #1D4ED8 !important; }
+[data-theme="dark"] #details-report-advanced.dashboard-collapse-card {
+  background: rgba(29, 78, 216, 0.12) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+}
+[data-theme="dark"] #details-report-advanced > summary .collapse-title-text { color: #BFDBFE !important; }
+
+#weekly-narrative-card {
+  background: #FFFDF5 !important;
+  border: 1px solid #FDE68A !important;
+  color: #78350F !important;
+}
+#milestone-card {
+  background: #ECFDF5 !important;
+  border: 1px solid #A7F3D0 !important;
+}
+
+/* ── 2. LAMAN BIO STUDIO (#page-website): Dark Obsidian Hero Card ── */
+#page-website .ws-storefront-hero-card {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1038 58%, #31105F 100%) !important;
+  border: 1px solid rgba(192, 132, 252, 0.25) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16) !important;
+}
+#page-website .ws-hero-biz-name { color: #FFFFFF !important; }
+#page-website .ws-hero-biz-tagline { color: #CBD5E1 !important; }
+#page-website .ws-live-status-badge {
+  background: rgba(16, 185, 129, 0.2) !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+  color: #6EE7B7 !important;
+}
+#page-website .ws-slug-pill-box {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #E2E8F0 !important;
+}
+#page-website .ws-slug-host { color: #94A3B8 !important; }
+#page-website .ws-slug-val { color: #FDE68A !important; }
+#page-website .ws-slug-copy-badge {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #FDE68A !important;
+}
+#page-website .ws-cta-primary {
+  background: #F59E0B !important;
+  border-color: #F59E0B !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+#page-website .ws-cta-primary:hover {
+  background: #D97706 !important;
+  color: #FFFFFF !important;
+}
+#page-website .ws-cta-secondary {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  color: #F1F5F9 !important;
+}
+#page-website .ws-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+}
+
+/* ── 3. KALENDAR (#page-kalendar): Crisp White Grid + Sky-Blue Agenda Panel ── */
+#page-kalendar .cal-side-card {
+  background: #F8FBFF !important;
+  border: 1px solid #BFDBFE !important;
+}
+[data-theme="dark"] #page-kalendar .cal-side-card {
+  background: rgba(29, 78, 216, 0.12) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+}
+
+/* ── 4. TEMPAHAN & PELANGGAN: High-Contrast Active Tab Pill ── */
+#page-booking-list .db-tab.active,
+#page-pelanggan-list .db-tab.active,
+#page-booking-settings .bset-tab.active {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #0F172A !important;
+}
+[data-theme="dark"] #page-booking-list .db-tab.active,
+[data-theme="dark"] #page-pelanggan-list .db-tab.active,
+[data-theme="dark"] #page-booking-settings .bset-tab.active {
+  background: #F59E0B !important;
+  color: #111827 !important;
+  border-color: #F59E0B !important;
+}
+
+/* ── 5. JADUAL PERINGATAN (#page-tetapan-reminder): Emerald Summary Accent ── */
+#page-tetapan-reminder .schedule-summary {
+  background: #ECFDF5 !important;
+  border: 1px solid #A7F3D0 !important;
+  color: #065F46 !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+[data-theme="dark"] #page-tetapan-reminder .schedule-summary {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #A7F3D0 !important;
+}
+
+/* ── 6. PROFIL PERNIAGAAN (#page-tetapan-profil): Dark Identity Header ── */
+#page-tetapan-profil .profile-card-header {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1038 65%, #31105F 100%) !important;
+  color: #FFFFFF !important;
+  padding: 1.15rem 1.25rem !important;
+  border-radius: 12px !important;
+  margin-bottom: 1.25rem !important;
+}
+#page-tetapan-profil .profile-card-header h2 { color: #FFFFFF !important; }
+#page-tetapan-profil .profile-card-header .profile-header-desc { color: #CBD5E1 !important; }
+#page-tetapan-profil .profile-header-icon {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FCD34D !important;
+}
+#page-tetapan-profil .profile-sync-badge {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.4) !important;
+}
+
+/* ── 7. JADUAL & PERKHIDMATAN (#page-booking-settings): Clear Color-Coded Schedule ── */
+#bset-panel-waktu .wk-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+  max-width: 780px !important;
+}
+#bset-panel-waktu #weekly-card.wk-card {
+  background: #F6FEF9 !important;
+  border: 1.5px solid #A7F3D0 !important;
+  border-radius: 14px !important;
+}
+#bset-panel-waktu #weekly-card .bset-header-icon {
+  background: #D1FAE5 !important;
+  color: #047857 !important;
+}
+#bset-panel-waktu #weekly-card .bset-section-title {
+  color: #064E3B !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+.wk-step-badge {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #047857;
+  color: #FFFFFF;
+}
+#details-avail-exceptions.bset-exception-drawer {
+  background: #FFFDF5 !important;
+  border: 1.5px solid #FDE68A !important;
+  border-radius: 14px !important;
+  margin-top: 0 !important;
+}
+#details-avail-exceptions > summary .collapse-title-text {
+  color: #92400E !important;
+  font-weight: 700 !important;
+}
+#details-avail-exceptions > summary .dashboard-collapse-chevron { color: #B45309 !important; }
+[data-theme="dark"] #bset-panel-waktu #weekly-card.wk-card {
+  background: rgba(16, 185, 129, 0.09) !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+}
+[data-theme="dark"] #bset-panel-waktu #weekly-card .bset-section-title { color: #A7F3D0 !important; }
+[data-theme="dark"] #details-avail-exceptions.bset-exception-drawer {
+  background: rgba(180, 83, 9, 0.12) !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+}
+[data-theme="dark"] #details-avail-exceptions > summary .collapse-title-text { color: #FDE68A !important; }
+
+/* ── 8. 3-STEP PACKAGE WIZARD (#event-type-modal) ── */
+#event-type-modal .modal-box {
+  overflow-x: hidden !important;
+}
+.et-wiz-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 1.1rem;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--paper-line);
+  border-radius: 12px;
+}
+.et-wiz-step-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.et-wiz-step-pill .wiz-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.et-wiz-step-pill.active[data-wiz-go="1"] { background: #EFF6FF; color: #1D4ED8; }
+.et-wiz-step-pill.active[data-wiz-go="1"] .wiz-num { background: #1D4ED8; color: #FFFFFF; }
+.et-wiz-step-pill.active[data-wiz-go="2"] { background: #ECFDF5; color: #047857; }
+.et-wiz-step-pill.active[data-wiz-go="2"] .wiz-num { background: #047857; color: #FFFFFF; }
+.et-wiz-step-pill.active[data-wiz-go="3"] { background: #FFFBEB; color: #B45309; }
+.et-wiz-step-pill.active[data-wiz-go="3"] .wiz-num { background: #D97706; color: #FFFFFF; }
+.et-wiz-step-pill.done .wiz-num { background: #047857; color: #FFFFFF; }
+
+.et-wiz-pane { display: none; }
+.et-wiz-pane.active { display: block; }
+
+.et-wiz-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 0.9rem;
+}
+.et-wiz-choice-card {
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--paper-line);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.et-wiz-choice-card strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.et-wiz-choice-card span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  line-height: 1.38;
+}
+.et-wiz-choice-card.selected-std {
+  background: #ECFDF5 !important;
+  border-color: #10B981 !important;
+}
+.et-wiz-choice-card.selected-std strong { color: #065F46 !important; }
+.et-wiz-choice-card.selected-custom {
+  background: #FFFBEB !important;
+  border-color: #F59E0B !important;
+}
+.et-wiz-choice-card.selected-custom strong { color: #92400E !important; }
+
+.et-wiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--paper-line);
+}
+
+@media (max-width: 900px) {
+  #page-laporan #report-stats.db-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: 0.5rem 0.25rem !important;
+  }
+  #page-laporan #report-stats .db-stat-card {
+    border-right: none !important;
+    border-bottom: 1px solid var(--paper-line) !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+  #page-laporan #report-stats .db-stat-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+    border-bottom: none !important;
+  }
+}
+@media (max-width: 640px) {
+  .et-wiz-choice-grid { grid-template-columns: 1fr; }
+  .et-wiz-step-pill { font-size: 0.7rem; padding: 7px 4px; }
+}

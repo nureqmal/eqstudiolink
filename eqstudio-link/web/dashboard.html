@@ -12,7 +12,7 @@
 <title>Dashboard | eqstudio.link</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=81" />
+<link rel="stylesheet" href="/assets/style.css?v=82" />
 <link rel="stylesheet" href="/assets/cropper.min.css" />
 <script src="/assets/cropper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -1024,8 +1024,8 @@
  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 23l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
  </div>
  <div>
- <h3 class="bset-section-title">Jadual Mingguan Tetap <button type="button" class="info-icon-btn" data-info="Tetapkan waktu buka anda sekali sahaja dan ia berulang setiap minggu, tanpa perlu klik tarikh satu-satu. Untuk cuti atau waktu khas pada satu tarikh, guna kalendar di bawah.">i</button></h3>
- <p class="bset-section-sub" data-i18n="bset_weekly_sub">Jadual mingguan berulang.</p>
+ <h3 class="bset-section-title"><span class="wk-step-badge">1 · WAJIB</span> Jadual Mingguan Tetap <button type="button" class="info-icon-btn" data-info="Tetapkan waktu buka anda sekali sahaja dan ia berulang setiap minggu, tanpa perlu klik tarikh satu-satu. Untuk cuti atau waktu khas pada satu tarikh, guna ruangan Cuti &amp; Tarikh Khas di bawah.">i</button></h3>
+ <p class="bset-section-sub">Waktu buka biasa anda setiap minggu (cth: Selasa–Ahad, 10 pagi – 6 petang).</p>
  </div>
  </div>
 
@@ -1051,7 +1051,13 @@
 </div>
  </div>
 
- <div class="card bset-section-card">
+ <details class="dashboard-collapse-card bset-exception-drawer" id="details-avail-exceptions">
+ <summary class="dashboard-collapse-summary">
+   <span class="collapse-title-text">Cuti &amp; Tarikh Khas (Pilihan — guna hanya bila nak tutup atau ubah waktu pada tarikh tertentu)</span>
+   <svg class="dashboard-collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+ </summary>
+ <div class="dashboard-collapse-body" style="padding:0;">
+ <div class="card bset-section-card" style="border:none; box-shadow:none; margin:0; background:transparent;">
  <div class="bset-section-heading" style="justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
  <div style="display:flex; gap:0.75rem; align-items:flex-start; flex:1; min-width:240px;">
  <div class="bset-header-icon" style="width:40px; height:40px;">
@@ -1059,7 +1065,7 @@
  </div>
  <div>
  <h3 class="bset-section-title">Kalendar &amp; Pengecualian <button type="button" class="info-icon-btn" data-info="Kalendar menunjukkan waktu buka sebenar setiap tarikh. Klik mana-mana tarikh untuk menukar waktunya, atau menutupnya, untuk hari itu sahaja. Tarikh lain terus ikut jadual mingguan.">i</button></h3>
- <p class="bset-section-sub" data-i18n="bset_dates_sub">Pilih tarikh untuk tutup atau ubah waktu.</p>
+ <p class="bset-section-sub" data-i18n="bset_dates_sub">Klik tarikh untuk cuti sehari atau ubah waktu khas.</p>
  </div>
  </div>
  <button type="button" id="avail-reset-all-btn" class="secondary" style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 0.85rem; border:1px solid var(--paper-line); border-radius:8px; background:var(--surface); color:var(--warn); font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.15s; margin-top:2px;" title="Padam semua pengecualian tarikh &amp; cuti khas supaya semua hari kembali mengikut jadual mingguan">
@@ -1096,6 +1102,8 @@
  </div>
  </details>
  </div>
+ </div>
+ </details>
  </div>
  </div>
 
@@ -2345,6 +2353,15 @@
  </div>
  </div>
 
+ <!-- 3-Step Guided Wizard Stepper -->
+ <div class="et-wiz-stepper" id="et-wiz-stepper">
+   <button type="button" class="et-wiz-step-pill active" data-wiz-go="1"><span class="wiz-num">1</span> Asas &amp; Harga</button>
+   <button type="button" class="et-wiz-step-pill" data-wiz-go="2"><span class="wiz-num">2</span> Gambar &amp; Info</button>
+   <button type="button" class="et-wiz-step-pill" data-wiz-go="3"><span class="wiz-num">3</span> Waktu Pakej</button>
+ </div>
+
+ <!-- STEP 1: ASAS & HARGA -->
+ <div class="et-wiz-pane active" data-wiz-step="1">
  <div class="row">
  <div style="flex:1;">
  <label for="et-name">Nama Perkhidmatan <button type="button" class="info-icon-btn" data-info="Contoh: Potong &amp; Cuci Rambut, Sesi Fotografi Studio, Kelas Kek 1 Hari">i</button></label>
@@ -2370,9 +2387,12 @@
  <input type="number" id="et-capacity" value="1" min="1" style="margin-top:0.25rem;" />
  </div>
  </div>
+ </div>
 
- <div class="optional-section" style="margin-top:1rem;">
- <span class="optional-section-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg> Pilihan Tambahan</span>
+ <!-- STEP 2: GAMBAR & INFO (PILIHAN) -->
+ <div class="et-wiz-pane" data-wiz-step="2">
+ <div class="optional-section" style="margin-top:0.25rem;">
+ <span class="optional-section-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg> Pilihan Tambahan (Boleh Langkau)</span>
 
  <label for="et-description-rte" style="display:block; margin-top:0.35rem;">Deskripsi Perkhidmatan <button type="button" class="info-icon-btn" data-info="Penerangan terperinci apa yang termasuk dalam pakej servis ini. Disyorkan guna senarai poin (bullet list) untuk susunan kemas.">i</button></label>
  <div class="rte-toolbar" style="margin-top:0.35rem;">
@@ -2411,10 +2431,26 @@
  <span class="hint" style="display:block; font-weight:400; margin-top:0.15rem; font-size:0.78rem;">Pakej akan ditonjolkan di halaman tempahan.</span>
  </label>
  </div>
+ </div>
+ </div>
 
- <!-- KAD JADUAL & TARIKH KHAS (PROGRESSIVE DISCLOSURE) -->
- <div class="card" style="margin-top:1rem; padding:0.95rem 1.05rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:12px; transition:border-color 0.2s;">
- <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer;" id="et-custom-sched-header">
+ <!-- STEP 3: WAKTU PAKEJ -->
+ <div class="et-wiz-pane" data-wiz-step="3">
+ <p style="margin:0 0 0.65rem; font-size:0.84rem; font-weight:700; color:var(--ink);">Bila pelanggan boleh tempah pakej ini?</p>
+ <div class="et-wiz-choice-grid">
+   <button type="button" class="et-wiz-choice-card selected-std" id="et-wiz-choice-std">
+     <strong>Ikut Waktu Buka Biasa Studio</strong>
+     <span>Disyorkan — guna jadual mingguan tetap studio anda secara automatik.</span>
+   </button>
+   <button type="button" class="et-wiz-choice-card" id="et-wiz-choice-custom">
+     <strong>Buka Hari / Tarikh Khas Sahaja</strong>
+     <span>Untuk pakej khas hujung minggu, kelas bengkel, atau tarikh majlis tertentu.</span>
+   </button>
+ </div>
+
+ <!-- KAD JADUAL & TARIKH KHAS (SYNCED WITH CHOICE CARDS ABOVE) -->
+ <div class="card" id="et-custom-sched-card-wrap" style="margin-top:0.25rem; padding:0.75rem 0.9rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:12px; transition:border-color 0.2s;">
+ <div style="display:none; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer;" id="et-custom-sched-header">
  <div style="flex:1;">
  <div style="display:flex; align-items:center; gap:0.45rem;">
  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--stamp); flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -2428,10 +2464,14 @@
  </label>
  </div>
 
+ <div id="et-wiz-std-note" style="font-size:0.8rem; color:#065F46; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:9px; padding:0.65rem 0.85rem; line-height:1.45;">
+   <strong>Sedia untuk disimpan!</strong> Pakej ini akan mengikut <em>Jadual Mingguan Tetap</em> studio anda secara automatik.
+ </div>
+
  <!-- Container yang disorok secara automatik jika tidak aktif -->
- <div id="et-advanced-sched-container" style="display:none; margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed var(--paper-line);">
+ <div id="et-advanced-sched-container" style="display:none; margin-top:0.25rem;">
  <!-- JADUAL & TARIKH BUKA PAKEJ (Tarikh Khas / Hari Pilihan) -->
- <div style="margin-top:0.95rem; padding:0.85rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:10px;">
+ <div style="padding:0.75rem; background:var(--surface); border:1px solid var(--paper-line); border-radius:10px;">
  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.4rem; flex-wrap:wrap; gap:0.4rem;">
  <label style="margin:0; font-weight:700; font-size:0.88rem; color:var(--ink); display:flex; align-items:center; gap:0.4rem;">
  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -2506,11 +2546,15 @@
  </div>
  </div>
  </div>
+ </div><!-- /et-wiz-pane 3 -->
 
- <div style="display:flex; align-items:center; justify-content:flex-end; gap:0.75rem; margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--paper-line);">
-   <button type="button" id="et-modal-cancel-btn" class="secondary" style="padding:0.65rem 1.25rem; font-weight:600; border-radius:10px; cursor:pointer;">Batal</button>
-   <button type="button" id="add-event-type-btn" class="primary" style="padding:0.65rem 1.4rem; font-weight:700; border-radius:10px; cursor:pointer;" data-i18n="bset_add_service">+ Tambah Jenis Perkhidmatan</button>
- </div>
+ <div class="et-wiz-footer">
+   <button type="button" id="et-modal-cancel-btn" class="secondary" style="padding:0.62rem 1.05rem; font-weight:600; border-radius:10px; cursor:pointer;">Batal</button>
+   <div style="display:flex; align-items:center; gap:0.55rem;">
+     <button type="button" id="et-wiz-prev-btn" class="secondary" style="display:none; padding:0.62rem 1.1rem; font-weight:600; border-radius:10px; cursor:pointer;">← Kembali</button>
+     <button type="button" id="et-wiz-next-btn" class="primary" style="padding:0.62rem 1.35rem; font-weight:700; border-radius:10px; cursor:pointer;">Seterusnya →</button>
+     <button type="button" id="add-event-type-btn" class="primary" style="display:none; padding:0.62rem 1.35rem; font-weight:700; border-radius:10px; cursor:pointer;" data-i18n="bset_add_service">+ Tambah Jenis Perkhidmatan</button>
+   </div>
  </div>
  </div>
  </div>
@@ -12876,7 +12920,106 @@ function parsePosters(val) {
       }
     });
 
-    // 3. Manage Availability Modal
+    // 2B. 3-Step Guided Package Wizard Controller (Zero-Logic-Touch wrapper around existing inputs)
+    (function initEtWizard() {
+      const modal = document.getElementById("event-type-modal");
+      const panes = Array.from(document.querySelectorAll(".et-wiz-pane[data-wiz-step]"));
+      const pills = Array.from(document.querySelectorAll(".et-wiz-step-pill[data-wiz-go]"));
+      const prevBtn = document.getElementById("et-wiz-prev-btn");
+      const nextBtn = document.getElementById("et-wiz-next-btn");
+      const saveBtn = document.getElementById("add-event-type-btn");
+      const choiceStd = document.getElementById("et-wiz-choice-std");
+      const choiceCustom = document.getElementById("et-wiz-choice-custom");
+      const stdNote = document.getElementById("et-wiz-std-note");
+      const customToggle = document.getElementById("et-custom-sched-toggle");
+      if (!modal || !panes.length) return;
+
+      let currentStep = 1;
+
+      function syncChoiceCards() {
+        const isCustom = Boolean(customToggle?.checked);
+        if (choiceStd) choiceStd.classList.toggle("selected-std", !isCustom);
+        if (choiceCustom) choiceCustom.classList.toggle("selected-custom", isCustom);
+        if (stdNote) stdNote.style.display = isCustom ? "none" : "block";
+      }
+
+      function validateStep1() {
+        const nameEl = document.getElementById("et-name");
+        const depEl = document.getElementById("et-deposit");
+        if (nameEl && !nameEl.value.trim()) {
+          if (typeof showToast === "function") showToast("Sila isi Nama Perkhidmatan terlebih dahulu.", "warning");
+          nameEl.focus();
+          return false;
+        }
+        if (depEl && (depEl.value === "" || isNaN(parseFloat(depEl.value)) || parseFloat(depEl.value) < 0)) {
+          if (typeof showToast === "function") showToast("Sila isi Deposit Tempahan (taip 0 jika percuma).", "warning");
+          depEl.focus();
+          return false;
+        }
+        return true;
+      }
+
+      function goEtWizStep(step, skipValidation) {
+        const target = Math.max(1, Math.min(3, Number(step) || 1));
+        if (!skipValidation && target > 1 && currentStep === 1 && !validateStep1()) return;
+        currentStep = target;
+        panes.forEach(p => p.classList.toggle("active", Number(p.dataset.wizStep) === currentStep));
+        pills.forEach(pill => {
+          const n = Number(pill.dataset.wizGo);
+          pill.classList.toggle("active", n === currentStep);
+          pill.classList.toggle("done", n < currentStep);
+        });
+        if (prevBtn) prevBtn.style.display = currentStep > 1 ? "inline-flex" : "none";
+        if (nextBtn) nextBtn.style.display = currentStep < 3 ? "inline-flex" : "none";
+        if (saveBtn) saveBtn.style.display = currentStep === 3 ? "inline-flex" : "none";
+        if (currentStep === 3) syncChoiceCards();
+        const box = modal.querySelector(".modal-box");
+        if (box) box.scrollTop = 0;
+      }
+
+      window.resetEtWizard = (step = 1) => {
+        goEtWizStep(step, true);
+        syncChoiceCards();
+      };
+
+      pills.forEach(pill => {
+        pill.addEventListener("click", () => goEtWizStep(Number(pill.dataset.wizGo), false));
+      });
+      prevBtn?.addEventListener("click", () => goEtWizStep(currentStep - 1, true));
+      nextBtn?.addEventListener("click", () => goEtWizStep(currentStep + 1, false));
+
+      choiceStd?.addEventListener("click", () => {
+        if (customToggle) {
+          customToggle.checked = false;
+          customToggle.dispatchEvent(new Event("change"));
+        }
+        syncChoiceCards();
+      });
+      choiceCustom?.addEventListener("click", () => {
+        if (customToggle) {
+          customToggle.checked = true;
+          customToggle.dispatchEvent(new Event("change"));
+        }
+        syncChoiceCards();
+      });
+      customToggle?.addEventListener("change", syncChoiceCards);
+
+      // Auto-reset to Step 1 & sync choice cards whenever modal opens (Create OR Edit!)
+      let wasVisible = modal.style.display === "flex";
+      const obs = new MutationObserver(() => {
+        const isVisible = modal.style.display === "flex";
+        if (isVisible && !wasVisible) {
+          setTimeout(() => {
+            goEtWizStep(1, true);
+            syncChoiceCards();
+          }, 0);
+        }
+        wasVisible = isVisible;
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ["style"] });
+    })();
+
+    // 3. Manage Availability Modal (preserved in code; button routes directly to unified Waktu Buka tab)
     function openManageAvailabilityModal() {
       const m = document.getElementById("manage-availability-modal");
       if (!m) return;
@@ -12910,7 +13053,15 @@ function parsePosters(val) {
       renderDateOverridesList();
     }
     window.openManageAvailabilityModal = openManageAvailabilityModal;
-    document.getElementById("open-manage-avail-btn")?.addEventListener("click", openManageAvailabilityModal);
+    document.getElementById("open-manage-avail-btn")?.addEventListener("click", () => {
+      const waktuTab = document.querySelector('.bset-tab[data-bset-tab="waktu"]');
+      if (waktuTab) {
+        waktuTab.click();
+        document.getElementById("weekly-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        openManageAvailabilityModal();
+      }
+    });
     document.getElementById("close-avail-modal-btn")?.addEventListener("click", () => {
       document.getElementById("manage-availability-modal").style.display = "none";
     });

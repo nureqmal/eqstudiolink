@@ -16893,9 +16893,18 @@ button.mobile-dock-item.mobile-dock-center-action.active {
    Kills oversized bubbly 999px balloon buttons + fixes blank crushed SVG icons
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* 1. Crisp, calm, sleek default button geometry across ENTIRE Dashboard */
-body.db-body button:not(.chip):not(.db-tab):not(.bset-tab):not(.info-icon-btn):not(.tier-badge):not(.mobile-dock-item):not(.mobile-dock-fab):not(.mobile-topbar-icon-btn):not(.chat-fab-btn):not(.modal-close-x-btn):not(.wk-chip):not(.bset-preset-chip):not(.et-date-session-tag):not(.sf-q-pill):not(.sf-readiness-toggle-btn):not(.ws-cta-btn):not(.et-wiz-step-pill):not(.et-wiz-choice-card):not(.rem-preset-card):not(.sidebar-nav-item):not(.cipta-item):not(.home-back-btn):not(.avail-cal-nav-btn):not(.avail-tab-btn):not(.avail-view-btn):not(.rte-btn),
-body.db-body .btn:not(.ws-cta-btn) {
+/* 1. Crisp, calm, sleek button geometry ONLY for standard text/action/form buttons (NEVER touches icon buttons!) */
+body.db-body button.primary,
+body.db-body button.secondary:not(.icon-btn):not(.avail-custom-remove):not([data-qid]):not(.cal-icon-btn),
+body.db-body button[type="submit"],
+body.db-body .btn:not(.ws-cta-btn):not(.icon-btn),
+body.db-body #milestone-modal-save-btn,
+body.db-body #reschedule-save-btn,
+body.db-body #avail-save-date-btn,
+body.db-body #save-booking-btn,
+body.db-body #weekly-save-btn,
+body.db-body #save-schedule-btn,
+body.db-body #home-quick-add-btn {
   border-radius: 9px !important;
   padding: 0.46rem 0.92rem !important;
   font-size: 0.82rem !important;
@@ -16904,7 +16913,9 @@ body.db-body .btn:not(.ws-cta-btn) {
   min-height: 34px !important;
   box-shadow: none !important;
 }
-body.db-body button:not(.chip):not(.db-tab):not(.bset-tab):not(.info-icon-btn):not(.mobile-dock-fab):not(.chat-fab-btn):hover,
+body.db-body button.primary:hover,
+body.db-body button.secondary:hover,
+body.db-body button[type="submit"]:hover,
 body.db-body .btn:hover {
   transform: none !important;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
@@ -16923,7 +16934,49 @@ body.db-body #home-quick-add-btn {
   font-weight: 600 !important;
 }
 
-/* 2. FIX ALL BLANK / CRUSHED ICON-ONLY DELETE & ACTION BUTTONS */
+/* 2. PROTECT & FIX ALL ICON-ONLY BUTTONS ACROSS ENTIRE APP (NEVER CRUSHED / NEVER BLANK!) */
+body.db-body .icon-btn {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  line-height: 0 !important;
+}
+body.db-body .icon-btn svg {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+  stroke: currentColor !important;
+}
+
+body.db-body .pay-schedule-item-toggle {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  line-height: 0 !important;
+}
+body.db-body .pay-schedule-item-toggle svg {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+  stroke: currentColor !important;
+}
+
 body.db-body .milestone-modal-remove-btn,
 body.db-body .mb-leg-remove-btn,
 body.db-body .wk-block-remove,

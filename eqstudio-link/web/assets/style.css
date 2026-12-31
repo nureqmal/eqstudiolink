@@ -15402,3 +15402,358 @@ button.mobile-dock-item.mobile-dock-center-action.active {
     opacity: 0.8 !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FASA 57: HOME DASHBOARD PHASE 1 — COLOR ZONES & UNIFIED KPI STRIP
+   Zero-Logic-Touch CSS Upgrade (Scoped strictly to Home Dashboard elements)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Slim Soft Sky-Blue Quota Strip */
+#home-monthly-quota-card.db-quota-card {
+  background: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
+  border-radius: 12px !important;
+  padding: 0.72rem 1rem !important;
+  margin-bottom: 0.95rem !important;
+  box-shadow: none !important;
+}
+#home-monthly-quota-card .db-quota-label,
+#home-monthly-quota-card .db-quota-val {
+  color: #1E3A8A !important;
+}
+#home-monthly-quota-card .db-quota-bar-bg {
+  background: rgba(29, 78, 216, 0.14) !important;
+}
+#home-monthly-quota-card .db-quota-bar-fill {
+  background: #1D4ED8 !important;
+}
+[data-theme="dark"] #home-monthly-quota-card.db-quota-card {
+  background: rgba(29, 78, 216, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+[data-theme="dark"] #home-monthly-quota-card .db-quota-label,
+[data-theme="dark"] #home-monthly-quota-card .db-quota-val {
+  color: #DBEAFE !important;
+}
+
+/* 2. ZONE 1 — DARK OBSIDIAN HERO BIO STOREFRONT CARD */
+#home-storefront-cockpit.storefront-live-card {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1038 58%, #31105F 100%) !important;
+  border: 1px solid rgba(192, 132, 252, 0.25) !important;
+  border-radius: 16px !important;
+  padding: 1.15rem 1.25rem !important;
+  margin-bottom: 1rem !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16) !important;
+  color: #FFFFFF !important;
+  position: relative;
+  overflow: hidden;
+}
+#home-storefront-cockpit.storefront-live-card::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.20), transparent 70%);
+  pointer-events: none;
+}
+#home-storefront-cockpit .sf-live-header,
+#home-storefront-cockpit .sf-links-list {
+  position: relative;
+  z-index: 2;
+}
+#home-storefront-cockpit .sf-live-icon-badge {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #FCD34D !important;
+}
+#home-storefront-cockpit .sf-live-title {
+  color: #FFFFFF !important;
+}
+#home-storefront-cockpit .sf-live-desc {
+  color: #CBD5E1 !important;
+}
+#home-storefront-cockpit .sf-live-status-pill {
+  background: rgba(16, 185, 129, 0.20) !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+  color: #6EE7B7 !important;
+}
+#home-storefront-cockpit .sf-status-dot {
+  background: #34D399 !important;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8) !important;
+}
+#home-storefront-cockpit .sf-readiness-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+}
+#home-storefront-cockpit .sf-readiness-label {
+  color: #CBD5E1 !important;
+}
+#home-storefront-cockpit .sf-readiness-pct {
+  color: #6EE7B7 !important;
+}
+#home-storefront-cockpit .sf-readiness-toggle-btn {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #FDE68A !important;
+  border: 1px solid rgba(251, 191, 36, 0.30) !important;
+  border-radius: 6px !important;
+  padding: 0.16rem 0.48rem !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+#home-storefront-cockpit .sf-readiness-track {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+#home-storefront-cockpit .sf-readiness-bar {
+  background: linear-gradient(90deg, #10B981, #34D399) !important;
+}
+#home-storefront-cockpit .sf-quick-pills {
+  border-top-color: rgba(255, 255, 255, 0.16) !important;
+}
+#home-storefront-cockpit .sf-q-pill {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #E2E8F0 !important;
+}
+#home-storefront-cockpit .sf-q-pill.completed {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(52, 211, 153, 0.4) !important;
+  color: #A7F3D0 !important;
+}
+#home-storefront-cockpit .sf-link-row-card {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+}
+#home-storefront-cockpit .sf-link-label {
+  color: #FFFFFF !important;
+}
+#home-storefront-cockpit .sf-primary-badge {
+  background: rgba(192, 132, 252, 0.25) !important;
+  color: #F3E8FF !important;
+  border: 1px solid rgba(192, 132, 252, 0.4) !important;
+}
+#home-storefront-cockpit .sf-deposit-tag {
+  background: rgba(245, 158, 11, 0.20) !important;
+  color: #FDE68A !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+}
+#home-storefront-cockpit .sf-link-url-code {
+  color: #CBD5E1 !important;
+}
+#home-storefront-cockpit .sf-btn-copy-main {
+  background: #F59E0B !important;
+  border: 1px solid #F59E0B !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3) !important;
+}
+#home-storefront-cockpit .sf-btn-copy-main:hover {
+  background: #D97706 !important;
+  border-color: #D97706 !important;
+  color: #FFFFFF !important;
+}
+#home-storefront-cockpit .sf-btn-icon-action {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #F1F5F9 !important;
+}
+#home-storefront-cockpit .sf-btn-icon-action:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: #FFFFFF !important;
+}
+
+/* 3. ZONE 2 — UNIFIED COMPACT 5-KPI METRIC STRIP (Semantic Color Coding!) */
+#home-stat-grid.home-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 0 !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: 14px !important;
+  padding: 0.85rem 0.25rem !important;
+  margin-bottom: 1rem !important;
+  box-shadow: 0 2px 10px rgba(11, 27, 52, 0.03) !important;
+}
+#home-stat-grid .home-stat-box {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid var(--paper-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0.25rem 0.95rem !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  transform: none !important;
+}
+#home-stat-grid .home-stat-box:last-child {
+  border-right: none !important;
+}
+#home-stat-grid .home-stat-icon-chip {
+  display: none !important;
+}
+#home-stat-grid .home-stat-value {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace) !important;
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+  margin: 0 0 0.2rem !important;
+  order: 2 !important;
+}
+#home-stat-grid .home-stat-label {
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--ink-soft) !important;
+  margin: 0 0 0.25rem !important;
+  order: 1 !important;
+}
+/* Distinct Semantic Colors per KPI Metric */
+#hs-upcoming { color: #1D4ED8 !important; }        /* Blue: Upcoming Bookings */
+#hs-outstanding { color: #B45309 !important; }     /* Amber: Pending Payment */
+#hs-income-month { color: #047857 !important; }    /* Emerald: Monthly Revenue */
+#hs-customers { color: var(--ink) !important; }    /* Deep Ink: Total Clients */
+#hs-completed-month { color: #6D28D9 !important; } /* Plum: Completed */
+
+[data-theme="dark"] #hs-upcoming { color: #60A5FA !important; }
+[data-theme="dark"] #hs-outstanding { color: #FBBF24 !important; }
+[data-theme="dark"] #hs-income-month { color: #34D399 !important; }
+[data-theme="dark"] #hs-completed-month { color: #C084FC !important; }
+
+/* 4. ZONE 3 — CLEAN COMPACT RECENT BOOKINGS & TREND CARDS */
+#home-recent-bookings-card {
+  border-radius: 14px !important;
+  padding: 1rem 1.15rem !important;
+  margin-bottom: 1rem !important;
+}
+#home-recent-bookings-card .home-recent-table th {
+  font-size: 0.68rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--ink-soft) !important;
+  background: var(--paper) !important;
+}
+.home-trend-card {
+  border-radius: 14px !important;
+  padding: 1rem 1.15rem !important;
+  margin-bottom: 1rem !important;
+}
+
+/* 5. ZONE 4 — SEMANTIC COLOR-CODED COLLAPSIBLE DRAWERS */
+#details-inline-ops.dashboard-collapse-card {
+  background: #FFFDF5 !important;
+  border: 1px solid #FDE68A !important;
+  border-radius: 12px !important;
+  margin-bottom: 0.75rem !important;
+}
+#details-inline-ops > summary .collapse-title-text {
+  color: #92400E !important;
+  font-weight: 700 !important;
+}
+#details-inline-ops > summary .dashboard-collapse-chevron {
+  color: #B45309 !important;
+}
+
+#details-studio-ops.dashboard-collapse-card {
+  background: #F8FBFF !important;
+  border: 1px solid #BFDBFE !important;
+  border-radius: 12px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.75rem !important;
+}
+#details-studio-ops > summary .collapse-title-text {
+  color: #1E40AF !important;
+  font-weight: 700 !important;
+}
+#details-studio-ops > summary .dashboard-collapse-chevron {
+  color: #1D4ED8 !important;
+}
+
+#details-audit-log.dashboard-collapse-card {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 12px !important;
+  margin-top: 0 !important;
+  margin-bottom: 1rem !important;
+}
+
+[data-theme="dark"] #details-inline-ops.dashboard-collapse-card {
+  background: rgba(180, 83, 9, 0.12) !important;
+  border-color: rgba(251, 191, 36, 0.3) !important;
+}
+[data-theme="dark"] #details-inline-ops > summary .collapse-title-text { color: #FDE68A !important; }
+
+[data-theme="dark"] #details-studio-ops.dashboard-collapse-card {
+  background: rgba(29, 78, 216, 0.12) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+}
+[data-theme="dark"] #details-studio-ops > summary .collapse-title-text { color: #BFDBFE !important; }
+
+[data-theme="dark"] #details-audit-log.dashboard-collapse-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Responsive Tablet & Mobile Adaptation for Unified Metric Strip + Dark Hero */
+@media (max-width: 960px) {
+  #home-stat-grid.home-stat-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    padding: 0.65rem 0.25rem !important;
+  }
+  #home-stat-grid .home-stat-box {
+    border-right: none !important;
+    border-bottom: 1px solid var(--paper-line) !important;
+    padding: 0.55rem 0.85rem !important;
+  }
+  #home-stat-grid .home-stat-box:nth-last-child(-n+2) {
+    border-bottom: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #home-storefront-cockpit.storefront-live-card {
+    padding: 0.9rem !important;
+    border-radius: 14px !important;
+  }
+  #home-stat-grid.home-stat-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: 0.45rem 0.25rem !important;
+  }
+  #home-stat-grid .home-stat-box {
+    border-right: none !important;
+    border-bottom: 1px solid var(--paper-line) !important;
+    padding: 0.5rem 0.7rem !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  #home-stat-grid .home-stat-box:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+    border-bottom: none !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0.55rem 0.7rem !important;
+  }
+  #home-stat-grid .home-stat-box:last-child:nth-child(odd) .home-stat-label {
+    margin: 0 !important;
+  }
+  #home-stat-grid .home-stat-value {
+    font-size: 1.2rem !important;
+    margin: 0 !important;
+  }
+  #home-stat-grid .home-stat-label {
+    font-size: 0.64rem !important;
+    margin: 0 0 0.15rem !important;
+  }
+}

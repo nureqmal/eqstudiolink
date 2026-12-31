@@ -12,7 +12,7 @@
 <title>Dashboard | eqstudio.link</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=84" />
+<link rel="stylesheet" href="/assets/style.css?v=85" />
 <link rel="stylesheet" href="/assets/cropper.min.css" />
 <script src="/assets/cropper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -2309,11 +2309,60 @@
  <button type="button" class="secondary guide-btn" data-guide="tetapan-reminder" style="font-size:0.78rem; padding:0.35rem 0.7rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> <span data-i18n="btn_guide">Panduan</span></button>
  </div>
 
- <div class="card">
- <div class="section-title"><h2 style="margin:0;"><span data-i18n="rem_title">Jadual Peringatan</span><button type="button" class="info-icon-btn" data-info="Klik hari bila sistem patut hantar reminder emel, relatif kepada tarikh due. Sistem menyemak jadual ini sekali sehari (kira-kira 9 pagi), bukan secara masa nyata.">i</button></h2></div>
- <div class="chip-row" id="chip-row"></div>
+ <div class="card rem-studio-card">
+ <div class="section-title rem-hero-header">
+   <div>
+     <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+       <h2 style="margin:0;"><span data-i18n="rem_title">Peringatan Bayaran Automatik</span><button type="button" class="info-icon-btn" data-info="Sistem menyemak senarai pelanggan belum bayar sekali sehari (jam 9:00 pagi) dan menghantar emel peringatan secara automatik mengikut hari yang anda pilih di bawah.">i</button></h2>
+       <span class="rem-channel-pill">Emel Automatik · 9:00 PG</span>
+     </div>
+     <p class="rem-hero-sub">Sistem hantar emel secara automatik kepada pelanggan sebelum &amp; selepas tarikh akhir bayaran — supaya anda tak perlu malu nak kejar bayaran satu-satu.</p>
+   </div>
+ </div>
+
+ <!-- 1-Click Presets so new users understand instantly -->
+ <div class="rem-presets-wrap">
+   <span class="rem-section-kicker">1 · Pilih Gaya Peringatan (1-Klik)</span>
+   <div class="rem-preset-grid" id="rem-preset-grid">
+     <button type="button" class="rem-preset-card" data-rem-preset="3,0">
+       <strong>Lembut</strong>
+       <span>3 hari sebelum &amp; Hari Akhir</span>
+     </button>
+     <button type="button" class="rem-preset-card" data-rem-preset="3,1,0">
+       <strong>Standard <em class="rem-rec-tag">Disyorkan</em></strong>
+       <span>3 hari &amp; 1 hari sebelum + Hari Akhir</span>
+     </button>
+     <button type="button" class="rem-preset-card" data-rem-preset="3,1,0,-1,-3">
+       <strong>Tegas · Anti-Lupa</strong>
+       <span>Sebelum, Hari Akhir &amp; Susulan Lewat</span>
+     </button>
+   </div>
+ </div>
+
+ <!-- 3-Zone Human Timeline (same #chip-row ID, grouped by Before / On Due / Overdue) -->
+ <div class="rem-timeline-wrap">
+   <span class="rem-section-kicker">2 · Atau Pilih Sendiri Hari Penghantaran</span>
+   <div class="chip-row rem-timeline-grid" id="chip-row"></div>
+ </div>
+
+ <!-- Live Concrete Example + Mini Email Preview -->
  <p class="schedule-summary" id="schedule-summary"></p>
- <div class="row" style="margin-top:1rem;">
+ <div class="rem-example-box" id="rem-example-box">
+   <div class="rem-example-col">
+     <div class="rem-example-label">Simulasi Contoh (Tarikh Akhir: 15 Mei)</div>
+     <div class="rem-example-dates" id="rem-example-dates">–</div>
+   </div>
+   <div class="rem-email-mini">
+     <div class="rem-email-mini-top">
+       <span class="rem-email-dot"></span>
+       <span>Pratonton Emel Pelanggan</span>
+     </div>
+     <div class="rem-email-subj">Subjek: Peringatan Bayaran — RM 150.00 (Tarikh Akhir: 15 Mei)</div>
+     <div class="rem-email-body">"Hai Aisyah, ini peringatan mesra untuk baki bayaran tempahan anda. Klik butang di bawah untuk muat naik resit atau buat bayaran..."</div>
+   </div>
+ </div>
+
+ <div class="row rem-actions-row" style="margin-top:1.15rem;">
  <button id="save-schedule-btn" data-i18n="btn_save">Simpan Jadual</button>
  <button id="reset-schedule-btn" class="secondary" data-i18n="rem_reset_default">↻ Reset ke Default</button>
  </div>
@@ -7686,47 +7735,91 @@ function parsePosters(val) {
  }
  });
 
- // ── Reminder settings (interactive day-chip selector) ──
+ // ── Reminder settings (human-friendly timeline + 1-click presets) ──
  const SCHEDULE_OPTIONS = [
- { offset: 7, label: "H-7" }, { offset: 5, label: "H-5" }, { offset: 3, label: "H-3" },
- { offset: 2, label: "H-2" }, { offset: 1, label: "H-1" }, { offset: 0, label: "Hari-Ini" },
- { offset: -1, label: "H+1" }, { offset: -3, label: "H+3" },
+ { offset: 7, label: "H-7", human: "7 hari sebelum", group: "before" },
+ { offset: 5, label: "H-5", human: "5 hari sebelum", group: "before" },
+ { offset: 3, label: "H-3", human: "3 hari sebelum", group: "before" },
+ { offset: 2, label: "H-2", human: "2 hari sebelum", group: "before" },
+ { offset: 1, label: "H-1", human: "1 hari sebelum", group: "before" },
+ { offset: 0, label: "Hari-Ini", human: "Hari Akhir Bayaran", group: "due" },
+ { offset: -1, label: "H+1", human: "Lewat 1 hari", group: "after" },
+ { offset: -3, label: "H+3", human: "Lewat 3 hari", group: "after" },
  ];
  const DEFAULT_SCHEDULE = [3, 1, 0];
  let selectedOffsets = new Set(DEFAULT_SCHEDULE);
 
+ function syncReminderPresets() {
+   const currentKey = [...selectedOffsets].sort((a, b) => b - a).join(",");
+   document.querySelectorAll("#rem-preset-grid .rem-preset-card").forEach(btn => {
+     btn.classList.toggle("active", btn.dataset.remPreset === currentKey);
+   });
+ }
+
+ document.querySelectorAll("#rem-preset-grid .rem-preset-card").forEach(btn => {
+   btn.addEventListener("click", () => {
+     const nums = (btn.dataset.remPreset || "").split(",").map(Number).filter(n => !isNaN(n));
+     selectedOffsets = new Set(nums);
+     renderChips();
+   });
+ });
+
  function renderChips() {
  const row = document.getElementById("chip-row");
  row.innerHTML = "";
- for (const opt of SCHEDULE_OPTIONS) {
- const chip = document.createElement("button");
- chip.type = "button";
- chip.className = "chip" + (opt.offset === 0 ? " due" : "") + (selectedOffsets.has(opt.offset) ? " selected" : "");
- chip.textContent = opt.label;
- chip.addEventListener("click", () => {
- if (selectedOffsets.has(opt.offset)) selectedOffsets.delete(opt.offset);
- else selectedOffsets.add(opt.offset);
- renderChips();
- });
- row.appendChild(chip);
+ const groups = [
+   { key: "before", title: "Sebelum Tarikh Bayaran", sub: "Ingatkan awal supaya pelanggan sempat sedia", tone: "before" },
+   { key: "due", title: "Pada Hari Bayaran", sub: "Peringatan utama pada tarikh cukup tempoh", tone: "due" },
+   { key: "after", title: "Selepas Lewat Bayar", sub: "Susulan automatik jika masih belum dibayar", tone: "after" },
+ ];
+ for (const g of groups) {
+   const col = document.createElement("div");
+   col.className = "rem-zone-col rem-zone-" + g.tone;
+   col.innerHTML = `<div class="rem-zone-head"><strong>${g.title}</strong><span>${g.sub}</span></div><div class="rem-zone-chips"></div>`;
+   const wrap = col.querySelector(".rem-zone-chips");
+   for (const opt of SCHEDULE_OPTIONS.filter(o => o.group === g.key)) {
+     const chip = document.createElement("button");
+     chip.type = "button";
+     chip.className = "chip rem-human-chip" + (opt.offset === 0 ? " due" : "") + (selectedOffsets.has(opt.offset) ? " selected" : "");
+     chip.textContent = opt.human;
+     chip.title = opt.label;
+     chip.addEventListener("click", () => {
+       if (selectedOffsets.has(opt.offset)) selectedOffsets.delete(opt.offset);
+       else selectedOffsets.add(opt.offset);
+       renderChips();
+     });
+     wrap.appendChild(chip);
+   }
+   row.appendChild(col);
  }
+ syncReminderPresets();
  renderSummary();
  updateScheduleBadge();
  }
 
  function renderSummary() {
  const summaryEl = document.getElementById("schedule-summary");
+ const exampleEl = document.getElementById("rem-example-dates");
  if (selectedOffsets.size === 0) {
- summaryEl.innerHTML = `<span style="color:var(--warn);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Tiada hari dipilih. Peringatan <b>tidak akan dihantar</b> langsung.</span>`;
+ summaryEl.innerHTML = `<span style="color:var(--warn);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Tiada hari dipilih. Emel peringatan automatik <b>dimatikan</b>.</span>`;
+ if (exampleEl) exampleEl.innerHTML = `<span style="color:var(--ink-soft);">Tiada emel automatik akan dihantar.</span>`;
  return;
  }
  const sorted = [...selectedOffsets].sort((a, b) => b - a);
- const labels = sorted.map(o => SCHEDULE_OPTIONS.find(s => s.offset === o)?.label || o).join(", ");
+ const labels = sorted.map(o => SCHEDULE_OPTIONS.find(s => s.offset === o)?.human || o).join(" · ");
+ const exampleDates = sorted.map(o => {
+   const day = 15 - o;
+   const tag = o === 0 ? " (Hari Akhir)" : o < 0 ? " (Lewat)" : "";
+   return `<span class="rem-ex-pill${o === 0 ? " is-due" : o < 0 ? " is-late" : ""}">${day} Mei${tag}</span>`;
+ }).join("");
+ if (exampleEl) {
+   exampleEl.innerHTML = `Pelanggan akan terima <strong>${sorted.length} emel</strong> pada:<div class="rem-ex-pills-row">${exampleDates}</div>`;
+ }
  if (!selectedOffsets.has(0)) {
- summaryEl.innerHTML = `<span style="color:var(--warn);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> "Hari Ini" tidak dipilih. Pelanggan <b>tidak akan diberitahu pada tarikh cukup tempoh sebenar</b>.</span> Peringatan akan dihantar pada: <b>${labels}</b>`;
+ summaryEl.innerHTML = `<span style="color:var(--warn);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> "Hari Akhir Bayaran" tidak dipilih.</span> Jadual aktif: <b>${labels}</b>`;
  return;
  }
- summaryEl.innerHTML = `Reminder akan dihantar pada: <b>${labels}</b>`;
+ summaryEl.innerHTML = `Jadual aktif (${sorted.length} emel): <b>${labels}</b>`;
  }
 
  function updateScheduleBadge() {

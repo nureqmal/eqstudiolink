@@ -12,7 +12,7 @@
 <title>Dashboard | eqstudio.link</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=83" />
+<link rel="stylesheet" href="/assets/style.css?v=84" />
 <link rel="stylesheet" href="/assets/cropper.min.css" />
 <script src="/assets/cropper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -1152,7 +1152,7 @@
 
  <!-- List of active questions -->
  <!-- Soalan Asas Sistem (Sentiasa Wajib & Automatik) -->
- <div style="background:var(--paper); border:1px solid var(--paper-line); border-radius:10px; padding:0.85rem 1rem; margin-top:0.85rem; margin-bottom:0.95rem;">
+ <div class="bset-std-questions-box" style="background:var(--paper); border:1px solid var(--paper-line); border-radius:10px; padding:0.85rem 1rem; margin-top:0.85rem; margin-bottom:0.95rem;">
  <div style="font-size:0.82rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; display:flex; align-items:center; gap:0.4rem;">
  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
  Soalan Standard Sistem (Sentiasa Automatik)
@@ -1228,7 +1228,13 @@
 
  
 
- <div class="card bset-section-card">
+ <details class="dashboard-collapse-card bset-embed-drawer" id="details-bset-embed">
+ <summary class="dashboard-collapse-summary">
+   <span class="collapse-title-text">Embed Widget Booking ke Laman Web Anda (Pilihan — untuk WordPress, Wix, Carrd &amp; Shopify)</span>
+   <svg class="dashboard-collapse-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+ </summary>
+ <div class="dashboard-collapse-body" style="padding:0;">
+ <div class="card bset-section-card" style="border:none; box-shadow:none; margin:0; background:transparent;">
  <div class="bset-section-heading">
  <div class="bset-header-icon" style="width:40px; height:40px;">
  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
@@ -1262,6 +1268,8 @@
  </div>
  </div>
  </div>
+ </div>
+ </details>
  </div>
  </div>
 

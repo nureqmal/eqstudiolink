@@ -16130,3 +16130,362 @@ button.mobile-dock-item.mobile-dock-center-action.active {
   .et-wiz-choice-grid { grid-template-columns: 1fr; }
   .et-wiz-step-pill { font-size: 0.7rem; padding: 7px 4px; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FASA 59: COMPLETE COLOR ZONES & MINIMALIST POLISH FOR ALL REMAINING PAGES
+   (Pelanggan, Senarai Tempahan, Jadual Peringatan, Jadual & Servis All Tabs)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. PELANGGAN (#page-pelanggan-list): Unified 4-KPI Strip + Semantic Colors ── */
+#page-pelanggan-list #schedule-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #ECFDF5 !important;
+  border: 1px solid #A7F3D0 !important;
+  color: #065F46 !important;
+  padding: 0.32rem 0.78rem !important;
+  border-radius: 999px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.85rem !important;
+}
+#page-pelanggan-list #schedule-badge:empty { display: none !important; }
+[data-theme="dark"] #page-pelanggan-list #schedule-badge {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #6EE7B7 !important;
+}
+
+#page-pelanggan-list #stats-row.db-stats {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 0 !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: 14px !important;
+  padding: 0.85rem 0.25rem !important;
+  margin-bottom: 1.1rem !important;
+  box-shadow: 0 2px 10px rgba(11, 27, 52, 0.03) !important;
+}
+#page-pelanggan-list #stats-row .db-stat-card {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid var(--paper-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0.2rem 1rem !important;
+  min-height: 0 !important;
+  transform: none !important;
+}
+#page-pelanggan-list #stats-row .db-stat-card:last-child { border-right: none !important; }
+#page-pelanggan-list #stats-row .db-stat-card .icon { display: none !important; }
+#page-pelanggan-list #stats-row .db-stat-card .label {
+  font-size: 0.67rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--ink-soft) !important;
+  margin-bottom: 0.2rem !important;
+}
+#page-pelanggan-list #stats-row .db-stat-card .num {
+  font-size: 1.45rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+}
+#stat-total { color: var(--ink) !important; }
+#stat-belum { color: #B45309 !important; }
+#stat-reminder { color: #1D4ED8 !important; }
+#stat-paid { color: #047857 !important; }
+[data-theme="dark"] #stat-belum { color: #FBBF24 !important; }
+[data-theme="dark"] #stat-reminder { color: #60A5FA !important; }
+[data-theme="dark"] #stat-paid { color: #34D399 !important; }
+
+#bulk-remind-overdue-btn {
+  background: #FFFBEB !important;
+  border-color: #FCD34D !important;
+  color: #92400E !important;
+  font-weight: 700 !important;
+}
+#bulk-remind-overdue-btn:hover {
+  background: #FEF3C7 !important;
+  border-color: #F59E0B !important;
+}
+[data-theme="dark"] #bulk-remind-overdue-btn {
+  background: rgba(180, 83, 9, 0.2) !important;
+  border-color: rgba(251, 191, 36, 0.4) !important;
+  color: #FDE68A !important;
+}
+
+/* ── 2. SENARAI TEMPAHAN (#page-booking-list): Dark Obsidian Header + Crisp Blue Date Pills ── */
+#page-booking-list #db-tab-panel-tempahan > .card > .section-title {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1038 65%, #31105F 100%) !important;
+  color: #FFFFFF !important;
+  padding: 0.95rem 1.2rem !important;
+  border-radius: 12px !important;
+  margin-bottom: 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  flex-wrap: wrap !important;
+}
+#page-booking-list #db-tab-panel-tempahan > .card > .section-title h2 { color: #FFFFFF !important; }
+#page-booking-list #booking-list-count {
+  background: rgba(16, 185, 129, 0.2) !important;
+  border: 1px solid rgba(52, 211, 153, 0.4) !important;
+  color: #6EE7B7 !important;
+  padding: 0.2rem 0.65rem !important;
+  border-radius: 999px !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+}
+#page-booking-list #booking-list-count:empty { display: none !important; }
+#open-manual-booking-btn {
+  margin-left: auto !important;
+  background: #F59E0B !important;
+  border-color: #F59E0B !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+  border-radius: 9px !important;
+}
+#open-manual-booking-btn:hover {
+  background: #D97706 !important;
+  color: #FFFFFF !important;
+}
+
+#page-booking-list #db-tab-panel-leads > .card > .section-title {
+  background: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
+  padding: 0.85rem 1.1rem !important;
+  border-radius: 12px !important;
+  margin-bottom: 1rem !important;
+}
+#page-booking-list #db-tab-panel-leads > .card > .section-title h2 { color: #1E3A8A !important; }
+#lead-add-btn {
+  background: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: 9px !important;
+}
+
+#page-booking-list .booking-row {
+  background: var(--surface) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: 12px !important;
+  padding: 0.95rem 1.1rem !important;
+  margin-bottom: 0.7rem !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+#page-booking-list .booking-row:hover {
+  border-color: #C7D2FE !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+}
+#page-booking-list .booking-row-time {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
+  color: #1D4ED8 !important;
+  padding: 0.18rem 0.6rem !important;
+  border-radius: 999px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.45rem !important;
+}
+[data-theme="dark"] #page-booking-list .booking-row-time {
+  background: rgba(29, 78, 216, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #93C5FD !important;
+}
+#page-booking-list .booking-row-name {
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  margin-bottom: 0.3rem !important;
+}
+
+/* ── 3. JADUAL PERINGATAN (#page-tetapan-reminder): Dark Obsidian Header + Compact Actions ── */
+#page-tetapan-reminder > .card > .section-title {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1038 65%, #31105F 100%) !important;
+  color: #FFFFFF !important;
+  padding: 1rem 1.2rem !important;
+  border-radius: 12px !important;
+  margin-bottom: 1.15rem !important;
+}
+#page-tetapan-reminder > .card > .section-title h2 {
+  color: #FFFFFF !important;
+  font-size: 1.1rem !important;
+}
+#page-tetapan-reminder > .card > .section-title .info-icon-btn {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+#page-tetapan-reminder .row {
+  justify-content: flex-start !important;
+  gap: 0.65rem !important;
+}
+#page-tetapan-reminder #save-schedule-btn,
+#page-tetapan-reminder #reset-schedule-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 0.62rem 1.35rem !important;
+  border-radius: 10px !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+}
+
+/* ── 4. JADUAL & PERKHIDMATAN (#page-booking-settings): All Remaining Tabs Polish ── */
+/* Eliminate redundant "+ Tambah Pakej Baharu" on desktop (top "+ Cipta Pakej" is right above) */
+@media (min-width: 769px) {
+  #bset-panel-jenis #open-create-pkg-btn { display: none !important; }
+}
+/* Crisp semantic pills inside package cards */
+#bset-panel-jenis .cal-event-card {
+  border-radius: 13px !important;
+}
+#bset-panel-jenis .cal-event-card-meta .cal-meta-pill:nth-child(1) {
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+}
+#bset-panel-jenis .cal-event-card-meta .cal-meta-pill:nth-child(2) {
+  background: #ECFDF5 !important;
+  color: #047857 !important;
+}
+[data-theme="dark"] #bset-panel-jenis .cal-event-card-meta .cal-meta-pill:nth-child(1) {
+  background: rgba(29, 78, 216, 0.22) !important;
+  color: #93C5FD !important;
+}
+[data-theme="dark"] #bset-panel-jenis .cal-event-card-meta .cal-meta-pill:nth-child(2) {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6EE7B7 !important;
+}
+
+/* Tab Pautan & Umum (#bset-panel-asas): Sky-blue live summary + color-coded step badges */
+#bset-panel-asas .bset-summary {
+  background: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
+}
+#bset-panel-asas .bset-summary-icon {
+  background: #1D4ED8 !important;
+  color: #FFFFFF !important;
+}
+#bset-panel-asas .bset-summary-label { color: #1E40AF !important; }
+[data-theme="dark"] #bset-panel-asas .bset-summary {
+  background: rgba(29, 78, 216, 0.14) !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+#bset-panel-asas .bset-section-card:nth-of-type(2) .bset-section-num { background: #EFF6FF !important; color: #1D4ED8 !important; }
+#bset-panel-asas .bset-section-card:nth-of-type(3) .bset-section-num { background: #FFFBEB !important; color: #B45309 !important; }
+#bset-panel-asas .bset-section-card:nth-of-type(4) .bset-section-num { background: #ECFDF5 !important; color: #047857 !important; }
+
+/* Tab Soalan Intake (#bset-panel-soalan): Emerald standard box + crisp compact delete & add buttons */
+#bset-panel-soalan .bset-std-questions-box {
+  background: #ECFDF5 !important;
+  border: 1px solid #A7F3D0 !important;
+}
+#bset-panel-soalan .bset-std-questions-box > div:first-child { color: #065F46 !important; }
+[data-theme="dark"] #bset-panel-soalan .bset-std-questions-box {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+}
+#booking-questions-list .row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  padding: 0.65rem 0.85rem !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: 10px !important;
+  margin-bottom: 0.5rem !important;
+}
+#booking-questions-list .row button[data-qid] {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--paper-line) !important;
+  background: var(--paper) !important;
+}
+#booking-questions-list .row button[data-qid]:hover {
+  background: #FEF2F2 !important;
+  border-color: #FCA5A5 !important;
+}
+#bset-panel-soalan #add-question-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 0.58rem 1.2rem !important;
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #0F172A !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+}
+#bset-panel-soalan #add-question-btn:hover { background: #1E293B !important; }
+
+/* Tab Pautan & Embed (#bset-panel-embed): Dark Obsidian QR Stage + Minimized Blue Embed Drawer */
+#bset-panel-embed .bset-qr-container {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1038 60%, #31105F 100%) !important;
+  border: 1px solid rgba(192, 132, 252, 0.25) !important;
+  border-radius: 16px !important;
+  padding: 1.5rem 1.25rem !important;
+}
+#bset-panel-embed #booking-qr-download {
+  background: #F59E0B !important;
+  border-color: #F59E0B !important;
+  color: #111827 !important;
+  padding: 0.55rem 1rem !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+}
+#bset-panel-embed #booking-qr-download:hover { background: #D97706 !important; color: #FFFFFF !important; }
+#bset-panel-embed #booking-qr-print {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  padding: 0.55rem 1rem !important;
+  border-radius: 10px !important;
+}
+#bset-panel-embed #booking-qr-print:hover { background: rgba(255, 255, 255, 0.2) !important; }
+
+#details-bset-embed.bset-embed-drawer {
+  background: #F8FBFF !important;
+  border: 1.5px solid #BFDBFE !important;
+  border-radius: 14px !important;
+  margin-top: 1rem !important;
+}
+#details-bset-embed > summary .collapse-title-text {
+  color: #1E40AF !important;
+  font-weight: 700 !important;
+}
+#details-bset-embed > summary .dashboard-collapse-chevron { color: #1D4ED8 !important; }
+[data-theme="dark"] #details-bset-embed.bset-embed-drawer {
+  background: rgba(29, 78, 216, 0.12) !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+[data-theme="dark"] #details-bset-embed > summary .collapse-title-text { color: #BFDBFE !important; }
+
+/* Responsive mobile adaptation for Pelanggan 4-KPI strip */
+@media (max-width: 768px) {
+  #page-pelanggan-list #stats-row.db-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: 0.45rem 0.25rem !important;
+  }
+  #page-pelanggan-list #stats-row .db-stat-card {
+    border-right: none !important;
+    border-bottom: 1px solid var(--paper-line) !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+  #page-pelanggan-list #stats-row .db-stat-card:nth-last-child(-n+2) {
+    border-bottom: none !important;
+  }
+}

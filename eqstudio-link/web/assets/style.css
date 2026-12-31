@@ -845,7 +845,7 @@ th { color: var(--ink-soft); font-weight: 600; font-size: 0.78rem; text-transfor
 
 /* ── Toast notifications ──────────────────────────────────────────── */
 #toast-container {
-  position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 1000;
+  position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 10080 !important;
   display: flex; flex-direction: column; gap: 0.6rem; max-width: 340px;
 }
 @media (max-width: 640px) { #toast-container { left: 1rem; right: 1rem; max-width: none; } }
@@ -1851,7 +1851,7 @@ button.btn-success-morph { background: var(--ok) !important; transition: backgro
 }
 .info-icon-btn:hover, .info-icon-btn:focus { background: var(--stamp); color: #fff; transform: none; box-shadow: none; }
 .info-tooltip {
-  position: fixed; z-index: 300; max-width: 260px; background: var(--ink); color: var(--surface);
+  position: fixed; z-index: 10060 !important; max-width: 260px; background: var(--ink); color: var(--surface);
   padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.78rem; line-height: 1.4;
   box-shadow: 0 8px 20px rgba(0,0,0,0.25); pointer-events: none; display: none;
 }
@@ -14914,7 +14914,7 @@ button.mobile-dock-item.mobile-dock-center-action.active {
   .info-popover,
   .info-tooltip {
     max-width: min(260px, calc(100vw - 32px)) !important;
-    z-index: 95 !important;
+    z-index: 10060 !important;
   }
 }
 

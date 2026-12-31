@@ -13,11 +13,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #F8F9FB;
+    --bg: #F6F7FA;
     --surface: #FFFFFF;
-    --border: #E6E8EC;
+    --border: #E5E7EB;
     --border-strong: #CBD5E1;
-    --ink: #0B2545;
+    --ink: #0B1B34;
     --body: #334155;
     --soft: #64748B;
     --muted: #94A3B8;
@@ -29,6 +29,7 @@
     --emerald-bg: #ECFDF5;
     --amber: #B45309;
     --amber-bg: #FFFBEB;
+    --amber-border: #FDE68A;
     --rose: #BE123C;
     --rose-bg: #FFF1F2;
     --blue: #1D4ED8;
@@ -58,9 +59,9 @@
     justify-content: center;
     gap: 6px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
-    padding: 8px 14px;
+    padding: 8px 13px;
     border-radius: 9px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
@@ -71,15 +72,17 @@
     white-space: nowrap;
   }
   .btn:hover { background: var(--bg); border-color: #94A3B8; }
-  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
   .btn-primary { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
   .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: #FFFFFF; }
   .btn-soft { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand); }
   .btn-soft:hover { background: #EDE2FA; }
-  .btn-emerald { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+  .btn-amber { background: #F59E0B; border-color: #F59E0B; color: #111827; font-weight: 700; }
+  .btn-amber:hover { background: #D97706; border-color: #D97706; color: #FFFFFF; }
+  .btn-emerald { background: #10B981; border-color: #10B981; color: #052E16; font-weight: 700; }
   .btn-danger { color: var(--rose); border-color: #FECDD3; background: var(--rose-bg); }
   .btn-danger:hover { background: #FFE4E6; }
-  .btn-sm { font-size: 12px; padding: 6px 11px; border-radius: 8px; }
+  .btn-sm { font-size: 12px; padding: 5px 10px; border-radius: 8px; }
 
   input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
     width: 100%;
@@ -114,52 +117,52 @@
     align-items: center;
     justify-content: center;
     padding: 24px 16px;
-    background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.10), transparent 45%), var(--bg);
+    background: radial-gradient(circle at top right, rgba(74, 9, 143, 0.10), transparent 45%), var(--bg);
   }
   .login-card {
     width: 100%;
-    max-width: 390px;
+    max-width: 380px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 30px 28px;
-    box-shadow: 0 20px 50px rgba(11, 37, 69, 0.07);
+    padding: 28px 26px;
+    box-shadow: 0 20px 50px rgba(11, 27, 52, 0.08);
   }
   .brand-row {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14.5px;
     color: var(--ink);
     text-decoration: none;
   }
-  .brand-row img { width: 28px; height: 28px; border-radius: 7px; }
+  .brand-row img { width: 26px; height: 26px; border-radius: 7px; }
   .hq-chip {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
-    background: var(--brand-soft);
-    border: 1px solid var(--brand-border);
-    color: var(--brand);
+    background: #0F172A;
+    color: #F8FAFC;
+    letter-spacing: 0.04em;
   }
-  .login-title { margin: 18px 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
-  .login-sub { margin: 0 0 22px; font-size: 13px; color: var(--soft); }
-  .form-group { margin-bottom: 14px; }
+  .login-title { margin: 18px 0 4px; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; }
+  .login-sub { margin: 0 0 20px; font-size: 13px; color: var(--soft); }
+  .form-group { margin-bottom: 13px; }
   .err-banner {
     background: var(--rose-bg);
     border: 1px solid #FECDD3;
     color: var(--rose);
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: 9px;
     font-size: 12.5px;
     font-weight: 600;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
   }
 
-  /* App Topbar + Quick Links Dropdown */
+  /* Sticky Topbar */
   .topbar {
     position: sticky;
     top: 0;
@@ -169,27 +172,27 @@
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1120px;
+    max-width: 1060px;
     margin: 0 auto;
     padding: 0 18px;
-    height: 58px;
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
-  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .nav-right { display: flex; align-items: center; gap: 7px; }
   .dropdown-wrap { position: relative; }
   .dropdown-menu {
     position: absolute;
     right: 0;
     top: calc(100% + 8px);
-    width: 240px;
+    width: 230px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 6px;
-    box-shadow: 0 18px 46px rgba(11, 37, 69, 0.14);
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow: 0 18px 46px rgba(11, 27, 52, 0.14);
     z-index: 50;
   }
   .dd-item {
@@ -198,12 +201,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 9px 11px;
+    padding: 8px 10px;
     border: none;
     background: transparent;
     color: var(--ink);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     border-radius: 8px;
     text-decoration: none;
@@ -211,45 +214,44 @@
     text-align: left;
   }
   .dd-item:hover { background: var(--bg); color: var(--brand); }
-  .dd-sep { height: 1px; background: var(--border); margin: 5px 4px; }
+  .dd-sep { height: 1px; background: var(--border); margin: 4px; }
   .user-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     font-size: 12px;
     font-weight: 700;
     color: var(--ink);
     background: var(--bg);
     border: 1px solid var(--border);
-    padding: 5px 10px;
+    padding: 4px 9px;
     border-radius: 999px;
     white-space: nowrap;
   }
-  .streak-pill {
+  .streak-chip {
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
-    color: var(--amber);
-    background: var(--amber-bg);
-    border: 1px solid #FDE68A;
-    padding: 2px 7px;
+    color: #92400E;
+    background: #FEF3C7;
+    padding: 1px 6px;
     border-radius: 999px;
   }
 
-  /* Tabs Bar */
+  /* Compact Tabs */
   .tabs-bar {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     position: sticky;
-    top: 58px;
+    top: 54px;
     z-index: 25;
   }
   .tabs-inner {
-    max-width: 1120px;
+    max-width: 1060px;
     margin: 0 auto;
     padding: 0 18px;
     display: flex;
-    gap: 6px;
+    gap: 4px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -258,144 +260,316 @@
     border: none;
     background: transparent;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--soft);
-    padding: 12px 14px;
+    padding: 11px 13px;
     border-bottom: 2px solid transparent;
     cursor: pointer;
     white-space: nowrap;
-    transition: color 0.14s ease, border-color 0.14s ease;
   }
   .tab-btn:hover { color: var(--ink); }
   .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 700; }
 
-  /* Main Container */
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+  /* Main Shell */
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 18px 56px; }
+
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
   }
   .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
-  .card-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
-  .card-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--soft); }
+  .card-title { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--soft); }
 
-  /* Banners */
-  .notice-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 11px 16px;
-    border-radius: 12px;
-    margin-bottom: 16px;
-    font-size: 13px;
-  }
-  .notice-bar.brand { background: var(--brand-soft); border: 1px solid var(--brand-border); color: var(--ink); }
-  .notice-bar.amber { background: var(--amber-bg); border: 1px solid #FDE68A; color: #92400E; }
-
-  /* Grids */
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-
-  /* KPI & Sprint */
-  .kpi {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 14px 16px;
-  }
-  .kpi.hero { border-color: var(--brand-border); background: linear-gradient(180deg, #FAF7FE 0%, #FFFFFF 100%); }
-  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
-  .kpi-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 4px; line-height: 1.15; }
-  .kpi.hero .kpi-val { color: var(--brand); }
-  .kpi-sub { font-size: 12px; color: var(--soft); margin-top: 3px; }
-
-  .progress-track { width: 100%; height: 9px; border-radius: 999px; background: #ECEEF2; overflow: hidden; margin: 11px 0; }
-  .progress-fill { height: 100%; border-radius: 999px; background: var(--brand); transition: width 0.35s ease; }
-
-  .roadmap-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
-  .rm-step { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font-size: 12px; }
-  .rm-step.done { border-color: var(--brand-border); background: var(--brand-soft); }
-  .rm-step strong { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
-  .rm-step.done strong { color: var(--brand); }
-
-  /* Daily Momentum & Zero-Budget Rewards */
-  .momentum-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 18px; align-items: stretch; }
-  .checkin-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-  }
-  .week-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
-  .w-dot {
-    padding: 7px 4px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--soft);
-  }
-  .w-dot.done { background: var(--emerald-bg); border-color: #10B981; color: var(--emerald); }
-  .w-dot .dot-mark { display: block; font-size: 13px; margin-top: 2px; }
-
-  .perk-list { display: flex; flex-direction: column; gap: 8px; }
-  .perk-row {
+  /* Slim Focus Strip */
+  .focus-strip {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 10px 13px;
+    flex-wrap: wrap;
+    padding: 9px 14px;
     border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    margin-bottom: 14px;
     font-size: 12.5px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1E3A8A;
   }
-  .perk-row.unlocked { border-color: #10B981; background: var(--emerald-bg); }
-  .perk-pts { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--brand); white-space: nowrap; }
-  .perk-row.unlocked .perk-pts { color: var(--emerald); }
+  .focus-strip.warn { background: var(--amber-bg); border-color: var(--amber-border); color: #92400E; }
 
-  /* Mini Commission Estimator */
-  .est-range { width: 100%; accent-color: var(--brand); cursor: pointer; margin: 10px 0 6px; }
-  .est-val { font-family: var(--font-mono); font-size: 28px; font-weight: 800; color: var(--brand); line-height: 1.1; }
+  /* ── ZONE 1: DARK HERO DAILY MOMENTUM CARD (High-Contrast Focal Point!) ── */
+  .hero-momentum {
+    background: linear-gradient(135deg, #0F172A 0%, #1E1038 58%, #31105F 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-momentum::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FCD34D;
+    margin-bottom: 4px;
+  }
+  .hero-h {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+  .hero-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #CBD5E1;
+  }
+  .hero-bottom {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+  .dark-dots { display: flex; gap: 6px; }
+  .d-dot {
+    width: 36px;
+    padding: 5px 0;
+    border-radius: 8px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 10px;
+    font-weight: 700;
+    color: #94A3B8;
+  }
+  .d-dot.done {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.6);
+    color: #6EE7B7;
+  }
+  .d-dot span { display: block; font-size: 11px; margin-top: 1px; }
+
+  .hero-stats { display: flex; align-items: center; gap: 10px; }
+  .hero-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    color: #FDE68A;
+  }
+  .hero-pill.pts {
+    background: rgba(192, 132, 252, 0.16);
+    border-color: rgba(192, 132, 252, 0.35);
+    color: #E9D5FF;
+  }
+
+  /* ── ZONE 2: UNIFIED COMPACT SPRINT METRIC STRIP (White + Emerald Accent) ── */
+  .sprint-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .m-cell { padding-right: 10px; border-right: 1px solid var(--border); }
+  .m-cell:last-child { border-right: none; padding-right: 0; }
+  .m-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+  .m-val { font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.2; margin-top: 2px; }
+  .m-cell.green .m-val { color: var(--emerald); }
+  .m-cell.blue .m-val { color: var(--blue); }
+  .m-sub { font-size: 11.5px; color: var(--muted); }
+
+  .sprint-bar-row {
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .progress-track { width: 100%; height: 7px; border-radius: 999px; background: #ECEEF2; overflow: hidden; margin: 8px 0 6px; }
+  .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #059669 0%, #10B981 100%); transition: width 0.35s ease; }
+  .milestone-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ms-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--soft);
+  }
+  .ms-chip.done { background: var(--emerald-bg); border-color: #6EE7B7; color: var(--emerald); }
+
+  /* ── MINIMIZABLE COMPACT DRAWERS (<details>) ── */
+  details.mini-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  details.mini-drawer.amber-tint {
+    background: #FFFDF5;
+    border-color: var(--amber-border);
+  }
+  details.mini-drawer.blue-tint {
+    background: #F8FBFF;
+    border-color: #BFDBFE;
+  }
+  details.mini-drawer summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    user-select: none;
+  }
+  details.mini-drawer summary::-webkit-details-marker { display: none; }
+  details.mini-drawer .chev { font-size: 11px; color: var(--soft); transition: transform 0.18s ease; }
+  details.mini-drawer[open] .chev { transform: rotate(180deg); }
+  .drawer-body { padding: 0 16px 15px; border-top: 1px solid rgba(0, 0, 0, 0.05); padding-top: 12px; }
+
+  /* Perks inside warm amber drawer */
+  .perk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .perk-mini {
+    background: #FFFFFF;
+    border: 1px solid var(--amber-border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 12px;
+  }
+  .perk-mini.unlocked { background: var(--emerald-bg); border-color: #10B981; }
+  .perk-mini strong { display: block; font-size: 12.5px; color: var(--ink); margin-bottom: 2px; }
+  .perk-mini .p-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--amber); margin-top: 6px; display: inline-block; }
+  .perk-mini.unlocked .p-tag { color: var(--emerald); }
+
+  /* ── ZONE 3: COMPACT TEAM ROSTER + LIVE FEED ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  .team-compact-list { display: flex; flex-direction: column; }
+  .tc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tc-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .tc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .tc-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .tc-avatar.av-eqmal { background: #4A098F; }
+  .tc-avatar.av-marwan { background: #047857; }
+  .tc-avatar.av-hafiz { background: #1D4ED8; }
+  .tc-name { font-weight: 700; font-size: 13.5px; color: var(--ink); line-height: 1.2; }
+  .tc-cluster { font-size: 11.5px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+  .tc-stats { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .mini-stat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .mini-stat.green { background: var(--emerald-bg); color: var(--emerald); }
+  .mini-stat.amber { background: var(--amber-bg); color: var(--amber); }
 
   /* Activity Feed */
-  .feed-list { display: flex; flex-direction: column; }
   .feed-item {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 10px;
-    padding: 9px 0;
+    gap: 8px;
+    padding: 8px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 13px;
+    font-size: 12.5px;
   }
   .feed-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .feed-time { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .feed-time { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
 
-  /* Badges */
+  /* Estimator */
+  .est-range { width: 100%; accent-color: var(--blue); cursor: pointer; margin: 8px 0 4px; }
+  .est-val { font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: var(--blue); }
+
+  /* Badges & Pills */
   .badge {
     display: inline-flex;
     align-items: center;
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 6px;
     font-size: 11px;
     font-weight: 700;
@@ -410,7 +584,6 @@
   .badge.brand { background: var(--brand-soft); color: var(--brand); }
   .badge.due { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
 
-  /* Filter Pills */
   .pills { display: flex; gap: 6px; flex-wrap: wrap; }
   .pill {
     border: 1px solid var(--border);
@@ -419,36 +592,36 @@
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
-    padding: 6px 12px;
+    padding: 5px 11px;
     border-radius: 999px;
     cursor: pointer;
   }
-  .pill.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+  .pill.active { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
 
   /* CRM List */
   .crm-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 0;
+    gap: 10px;
+    padding: 11px 0;
     border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
   }
   .crm-row:last-child { border-bottom: none; padding-bottom: 0; }
   .crm-main { min-width: 200px; flex: 1; }
-  .crm-studio { font-weight: 700; font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .crm-meta { font-size: 12px; color: var(--soft); margin-top: 2px; }
-  .crm-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .crm-select { width: auto; padding: 5px 9px; font-size: 12px; font-weight: 600; border-radius: 8px; }
+  .crm-studio { font-weight: 700; font-size: 13.5px; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .crm-meta { font-size: 11.5px; color: var(--soft); margin-top: 2px; }
+  .crm-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .crm-select { width: auto; padding: 5px 8px; font-size: 12px; font-weight: 600; border-radius: 8px; }
 
   /* Vault Media Cards */
   .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .poster-vault-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .poster-vault-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
   .media-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 12px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -464,28 +637,28 @@
   .media-preview.vertical { aspect-ratio: 9 / 14; background: #09090F; }
   .media-preview.poster { aspect-ratio: 4 / 5; background: #F8FAFC; }
   .media-preview img, .media-preview video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .media-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-  .media-title { font-weight: 700; font-size: 13.5px; color: var(--ink); margin: 0; }
+  .media-body { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }
+  .media-title { font-weight: 700; font-size: 13px; color: var(--ink); margin: 0; }
   .media-meta { font-size: 11.5px; color: var(--soft); margin-top: 2px; }
-  .media-date { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .media-date { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-top: 2px; }
   .media-foot { display: flex; gap: 6px; align-items: center; }
 
   /* Script Cards */
   .script-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 16px 18px;
+    border-radius: 12px;
+    padding: 15px 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
   .script-box {
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 13px;
+    border-radius: 9px;
+    padding: 11px 12px;
+    font-size: 12.5px;
     line-height: 1.55;
     color: var(--ink);
     white-space: pre-wrap;
@@ -495,7 +668,7 @@
   .modal-bg {
     position: fixed;
     inset: 0;
-    background: rgba(11, 37, 69, 0.45);
+    background: rgba(11, 27, 52, 0.45);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -505,17 +678,17 @@
   }
   .modal-box {
     width: 100%;
-    max-width: 480px;
+    max-width: 460px;
     max-height: 90vh;
     overflow-y: auto;
     background: var(--surface);
     border-radius: 16px;
     border: 1px solid var(--border);
-    padding: 22px 24px;
-    box-shadow: 0 24px 64px rgba(11, 37, 69, 0.22);
+    padding: 20px 22px;
+    box-shadow: 0 24px 64px rgba(11, 27, 52, 0.22);
   }
-  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
 
   /* Toast */
   .toast {
@@ -523,11 +696,11 @@
     bottom: 22px;
     left: 50%;
     transform: translateX(-50%) translateY(14px);
-    background: #0B2545;
+    background: #0F172A;
     color: #FFFFFF;
-    padding: 10px 18px;
+    padding: 9px 17px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     opacity: 0;
     pointer-events: none;
@@ -536,17 +709,20 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  @media (max-width: 860px) {
-    .grid-4, .roadmap-row, .poster-vault-grid { grid-template-columns: repeat(2, 1fr); }
-    .grid-3, .media-grid, .momentum-grid, .grid-2 { grid-template-columns: 1fr; }
-    .wrap { padding: 14px 12px 56px; }
-    .card { padding: 15px; }
+  @media (max-width: 820px) {
+    .metric-row, .poster-vault-grid { grid-template-columns: repeat(2, 1fr); }
+    .m-cell { border-right: none; padding-right: 0; }
+    .grid-2, .grid-3, .media-grid, .perk-grid { grid-template-columns: 1fr; }
+    .wrap { padding: 14px 12px 52px; }
+    .hero-momentum { padding: 16px; }
+    .d-dot { width: 32px; }
   }
   @media (max-width: 640px) {
     .topbar-inner { padding: 0 12px; gap: 6px; }
     .topbar .hq-chip, #btn-nav-copy-ref { display: none; }
     .user-pill { padding: 4px 8px; font-size: 11.5px; }
-    .brand-row span { font-size: 14px; }
+    .brand-row span { font-size: 13.5px; }
+    .tc-cluster { max-width: 135px; }
   }
 </style>
 </head>
@@ -562,10 +738,10 @@
         <img src="/assets/logo/logo-64.png" alt="eqstudio.link" onerror="this.style.display='none';" />
         <span>eqstudio.link</span>
       </span>
-      <span class="hq-chip">GROWTH HQ</span>
+      <span class="hq-chip">HQ</span>
     </div>
     <h1 class="login-title">Team Sign In</h1>
-    <p class="login-sub">Internal partner portal for sprint tracking, CRM, and promo assets.</p>
+    <p class="login-sub">Internal hub for growth sprints, CRM, and promo assets.</p>
 
     <div id="login-err" class="err-banner hidden"></div>
 
@@ -578,7 +754,7 @@
         <label class="field-label" for="login-pass">Password</label>
         <input type="password" id="login-pass" autocomplete="current-password" placeholder="Enter your password" required />
       </div>
-      <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%; padding:11px; margin-top:4px;">
+      <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%; padding:10px; margin-top:4px;">
         Sign In →
       </button>
     </form>
@@ -586,23 +762,22 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
-     MAIN GROWTH HQ APP (100% SIMPLE ENGLISH)
+     MAIN GROWTH HQ APP (HIGH-CONTRAST COLOR ZONES + COMPACT)
      ═══════════════════════════════════════════════════════════ -->
 <div id="app-view" class="hidden">
   <header class="topbar">
     <div class="topbar-inner">
-      <div style="display:flex; align-items:center; gap:9px;">
+      <div style="display:flex; align-items:center; gap:8px;">
         <a href="/hq" class="brand-row">
           <img src="/assets/logo/logo-64.png" alt="eqstudio.link" onerror="this.style.display='none';" />
           <span>eqstudio.link</span>
         </a>
-        <span class="hq-chip">GROWTH HQ</span>
+        <span class="hq-chip">HQ</span>
       </div>
 
       <div class="nav-right">
-        <button type="button" class="btn btn-sm btn-soft" id="btn-nav-copy-ref">Copy Ref Link</button>
+        <button type="button" class="btn btn-sm btn-soft" id="btn-nav-copy-ref">Copy Ref</button>
 
-        <!-- Quick Links Dropdown -->
         <div class="dropdown-wrap">
           <button type="button" class="btn btn-sm" id="btn-quick-dd">Quick Links ▾</button>
           <div class="dropdown-menu hidden" id="quick-dd-menu">
@@ -617,7 +792,7 @@
 
         <span class="user-pill">
           <span id="top-user-name">-</span>
-          <span class="streak-pill" id="top-streak-pill">0d</span>
+          <span class="streak-chip" id="top-streak-pill">0d</span>
         </span>
       </div>
     </div>
@@ -635,162 +810,152 @@
   </nav>
 
   <main class="wrap">
-    <!-- First-login password notice -->
-    <div id="pw-notice" class="notice-bar amber hidden">
-      <span><strong>Security Reminder:</strong> You are using a temporary password. Set your personal password anytime in Account.</span>
-      <button type="button" class="btn btn-sm" data-jump-tab="account">Change Password →</button>
+    <!-- Security reminder (only when temp password active) -->
+    <div id="pw-notice" class="focus-strip warn hidden">
+      <span><strong>Reminder:</strong> You are on a temporary password. Update it anytime in Account.</span>
+      <button type="button" class="btn btn-sm" data-jump-tab="account">Change →</button>
     </div>
 
-    <!-- Team Focus Banner -->
-    <div id="announce-bar" class="notice-bar brand hidden">
-      <div><strong style="color:var(--brand);">Team Focus:</strong> <span id="announce-text"></span></div>
-      <button type="button" class="btn btn-sm btn-soft hidden" id="btn-open-sprint-modal">Edit Sprint</button>
+    <!-- Slim Blue Team Focus Strip -->
+    <div id="announce-bar" class="focus-strip hidden">
+      <div><strong>Team Focus:</strong> <span id="announce-text"></span></div>
+      <button type="button" class="btn btn-sm hidden" id="btn-open-sprint-modal">Edit Sprint</button>
     </div>
 
     <!-- ──────────────────────────────────────────────────────
-         TAB 1: OVERVIEW
+         TAB 1: OVERVIEW (COLOR-CODED & MINIMIZED)
          ────────────────────────────────────────────────────── -->
     <section id="tab-overview" class="tab-panel">
-      <div class="grid-4" style="margin-bottom:16px;">
-        <div class="kpi hero">
-          <div class="kpi-label">Active Studios</div>
-          <div class="kpi-val" id="kpi-team-active">0</div>
-          <div class="kpi-sub" id="kpi-sprint-ratio">Sprint goal: 10</div>
+
+      <!-- ZONE 1: DARK HERO CARD — TODAY'S 1 MOVE (Distinct Visual Anchor!) -->
+      <div class="hero-momentum">
+        <div class="hero-top">
+          <div>
+            <div class="hero-eyebrow">TODAY'S 1 MOVE · 5 MINS</div>
+            <h2 class="hero-h">Keep your eqstudio.link streak alive.</h2>
+            <p class="hero-sub">Sent 1 DM, followed up 1 lead, or shared 1 post today? Tap Check-In.</p>
+          </div>
+          <button type="button" class="btn btn-amber" id="btn-daily-checkin" style="padding:10px 18px; font-size:13.5px;">
+            ✓ Daily Check-In (+10 pts)
+          </button>
         </div>
-        <div class="kpi">
-          <div class="kpi-label">Total Sign-Ups</div>
-          <div class="kpi-val" id="kpi-team-signups">0</div>
-          <div class="kpi-sub" id="kpi-team-paid">0 paid plans</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">CRM Prospects</div>
-          <div class="kpi-val" id="kpi-crm-total">0</div>
-          <div class="kpi-sub" id="kpi-crm-hot">0 warm / signed up</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Sprint Time Left</div>
-          <div class="kpi-val" id="kpi-days-left">-</div>
-          <div class="kpi-sub" id="kpi-sprint-dates">-</div>
+
+        <div class="hero-bottom">
+          <div class="dark-dots" id="week-dots-row"></div>
+          <div class="hero-stats">
+            <span class="hero-pill" id="checkin-streak-badge">0-Day Streak</span>
+            <span class="hero-pill pts" id="my-points-badge">0 pts</span>
+          </div>
         </div>
       </div>
 
-      <!-- Sprint Progress -->
-      <div class="card">
-        <div class="card-head" style="margin-bottom:4px;">
-          <div>
-            <h2 class="card-title" id="sprint-title-display">Sprint 1 — First 7 Days</h2>
-            <p class="card-sub">Live sign-ups synced directly from eqstudio.link referral tracking.</p>
+      <!-- ZONE 2: UNIFIED COMPACT SPRINT METRIC STRIP (White + Emerald Accent) -->
+      <div class="sprint-strip">
+        <div class="metric-row">
+          <div class="m-cell green">
+            <div class="m-lbl">Active Studios</div>
+            <div class="m-val" id="kpi-team-active">0</div>
+            <div class="m-sub" id="kpi-sprint-ratio">Goal: 10</div>
           </div>
-          <span class="mono" style="font-size:13px; font-weight:700; color:var(--brand);" id="sprint-pct-label">0 / 10 (0%)</span>
+          <div class="m-cell">
+            <div class="m-lbl">Total Sign-Ups</div>
+            <div class="m-val" id="kpi-team-signups">0</div>
+            <div class="m-sub" id="kpi-team-paid">0 paid</div>
+          </div>
+          <div class="m-cell blue">
+            <div class="m-lbl">CRM Leads</div>
+            <div class="m-val" id="kpi-crm-total">0</div>
+            <div class="m-sub" id="kpi-crm-hot">0 warm</div>
+          </div>
+          <div class="m-cell">
+            <div class="m-lbl">Sprint Left</div>
+            <div class="m-val" id="kpi-days-left">-</div>
+            <div class="m-sub" id="kpi-sprint-dates">-</div>
+          </div>
+        </div>
+
+        <div class="sprint-bar-row">
+          <strong style="font-size:13px;" id="sprint-title-display">Sprint 1 — First 7 Days</strong>
+          <span class="mono" style="font-size:12px; font-weight:700; color:var(--emerald);" id="sprint-pct-label">0 / 10 (0%)</span>
         </div>
         <div class="progress-track"><div class="progress-fill" id="sprint-bar" style="width:0%;"></div></div>
-        <div class="roadmap-row">
-          <div class="rm-step" id="rm-10"><strong>10 Studios</strong><span>Sprint 1 Goal · 35% Tier</span></div>
-          <div class="rm-step" id="rm-25"><strong>25 Studios</strong><span>Founding Partner · 40% Tier</span></div>
-          <div class="rm-step" id="rm-50"><strong>50 Studios</strong><span>Strong Traction + Ads</span></div>
-          <div class="rm-step" id="rm-100"><strong>100 Studios</strong><span>Nationwide Scale</span></div>
+        <div class="milestone-pills">
+          <span class="ms-chip" id="rm-10">10 · 35% Tier</span>
+          <span class="ms-chip" id="rm-25">25 · 40% Founding</span>
+          <span class="ms-chip" id="rm-50">50 · Scale</span>
+          <span class="ms-chip" id="rm-100">100 · Nationwide</span>
         </div>
       </div>
 
-      <!-- Light 1-Minute Daily Momentum & Zero-Budget Partner Perks -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">Daily Momentum &amp; Partner Perks</h2>
-            <p class="card-sub">Light routine built for busy partners — just 1 small move a day keeps your streak alive.</p>
+      <!-- ZONE 3: MINIMIZED COMPACT DRAWERS (Warm Amber Rewards + Soft Blue Calculator) -->
+      <div class="grid-2" style="margin-bottom:0;">
+        <details class="mini-drawer amber-tint">
+          <summary>
+            <span>Partner Rewards <span style="font-weight:500; color:var(--amber);" id="perks-summary-txt">· 0/3 unlocked</span></span>
+            <span class="chev">▼</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="perk-grid">
+              <div class="perk-mini" id="perk-100">
+                <strong>Free Studio Pro</strong>
+                <span>For your own business</span>
+                <span class="p-tag" id="perk-100-status">0 / 100 pts</span>
+              </div>
+              <div class="perk-mini" id="perk-300">
+                <strong>Lead Priority</strong>
+                <span>Organic sign-ups share</span>
+                <span class="p-tag" id="perk-300-status">0 / 300 pts</span>
+              </div>
+              <div class="perk-mini" id="perk-500">
+                <strong>+5% Bonus (30d)</strong>
+                <span>Extra commission boost</span>
+                <span class="p-tag" id="perk-500-status">0 / 500 pts</span>
+              </div>
+            </div>
+            <div style="font-size:11px; color:var(--soft); margin-top:8px;">Earn pts: Check-In +10 · Log Studio +15 · Upload +10 · Active Sign-Up +100</div>
           </div>
-          <span class="mono" style="font-size:13px; font-weight:800; color:var(--brand);" id="my-points-badge">0 pts</span>
-        </div>
+        </details>
 
-        <div class="momentum-grid">
-          <div class="checkin-box">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
-                <strong style="font-size:14px;">Today's 1 Move (5 mins)</strong>
-                <span class="streak-pill" id="checkin-streak-badge">0-Day Streak</span>
+        <details class="mini-drawer blue-tint">
+          <summary>
+            <span>Income Estimator <span class="mono" style="font-weight:700; color:var(--blue);" id="est-summary-txt">· RM 265.50/mo</span></span>
+            <span class="chev">▼</span>
+          </summary>
+          <div class="drawer-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+              <span class="est-val" id="est-monthly-rm">RM 265.50<span style="font-size:12px; color:var(--soft); font-weight:600;">/mo</span></span>
+              <div class="pills" id="est-tier-pills">
+                <button type="button" class="pill active" data-est-rate="0.30">30%</button>
+                <button type="button" class="pill" data-est-rate="0.35">35%</button>
+                <button type="button" class="pill" data-est-rate="0.40">40%</button>
               </div>
-              <p style="margin:0; font-size:12.5px; color:var(--soft);">Sent 1 DM, followed up 1 lead, or shared 1 post today? Tap below to log your day.</p>
             </div>
-
-            <div class="week-dots" id="week-dots-row"></div>
-
-            <button type="button" class="btn btn-primary" id="btn-daily-checkin" style="width:100%; padding:10px;">
-              ✓ Daily Check-In (+10 pts)
-            </button>
+            <input type="range" class="est-range" id="est-slider" min="1" max="50" value="15" />
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--soft);">
+              <span id="est-studios-label" class="mono">15 Pro studios (RM 59/mo)</span>
+              <span>Passive recurring</span>
+            </div>
           </div>
-
-          <div class="perk-list">
-            <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--soft); margin-bottom:2px;">Partner Rewards (Earn via Check-In + CRM + Sign-Ups)</div>
-            <div class="perk-row" id="perk-100">
-              <div>
-                <strong>Free Studio Pro Account</strong>
-                <div style="font-size:11.5px; color:var(--soft);">Use eqstudio.link Pro free for your own business</div>
-              </div>
-              <span class="perk-pts" id="perk-100-status">100 pts / 7d</span>
-            </div>
-            <div class="perk-row" id="perk-300">
-              <div>
-                <strong>Priority Inbound Lead Share</strong>
-                <div style="font-size:11.5px; color:var(--soft);">Organic sign-ups without a ref code assigned to top active partner</div>
-              </div>
-              <span class="perk-pts" id="perk-300-status">300 pts</span>
-            </div>
-            <div class="perk-row" id="perk-500">
-              <div>
-                <strong>+5% Bonus Commission (30 Days)</strong>
-                <div style="font-size:11.5px; color:var(--soft);">Extra 5% commission boost on all paid upgrades next month</div>
-              </div>
-              <span class="perk-pts" id="perk-500-status">500 pts</span>
-            </div>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Points: Check-In +10 · Log Studio +15 · Upload Asset +10 · Active Sign-Up +100</div>
-          </div>
-        </div>
+        </details>
       </div>
 
-      <!-- 2-Column: Mini Commission Estimator + Live Activity Feed -->
-      <div class="grid-2" style="margin-bottom:16px;">
+      <!-- ZONE 4: MINIMALIST COMPACT TEAM ROSTER + LIVE ACTIVITY -->
+      <div class="grid-2">
         <div class="card" style="margin-bottom:0;">
-          <div class="card-head" style="margin-bottom:8px;">
-            <div>
-              <h2 class="card-title">Recurring Income Estimator</h2>
-              <p class="card-sub">Estimate your monthly passive share on Studio Pro (RM 59/mo).</p>
-            </div>
-            <div class="pills" id="est-tier-pills">
-              <button type="button" class="pill active" data-est-rate="0.30">30%</button>
-              <button type="button" class="pill" data-est-rate="0.35">35%</button>
-              <button type="button" class="pill" data-est-rate="0.40">40%</button>
-            </div>
+          <div class="card-head" style="margin-bottom:6px;">
+            <h2 class="card-title">Team</h2>
+            <span style="font-size:11.5px; color:var(--soft);">Active · Streak · Pts</span>
           </div>
-          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px;">
-            <div class="est-val" id="est-monthly-rm">RM 265.50<span style="font-size:13px; color:var(--soft); font-weight:600;"> / mo</span></div>
-            <span class="mono" style="font-size:12.5px; font-weight:700; color:var(--ink);" id="est-studios-label">15 Pro studios</span>
-          </div>
-          <input type="range" class="est-range" id="est-slider" min="1" max="50" value="15" />
-          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);" class="mono">
-            <span>1 studio</span><span>25 studios</span><span>50 studios</span>
-          </div>
+          <div class="team-compact-list" id="team-roster-grid"></div>
         </div>
 
         <div class="card" style="margin-bottom:0;">
-          <div class="card-head" style="margin-bottom:8px;">
-            <div>
-              <h2 class="card-title">Live Team Activity</h2>
-              <p class="card-sub">Recent moves across Eqmal, Marwan &amp; Hafiz.</p>
-            </div>
+          <div class="card-head" style="margin-bottom:6px;">
+            <h2 class="card-title">Recent Activity</h2>
+            <span style="font-size:11.5px; color:var(--soft);">Live updates</span>
           </div>
-          <div class="feed-list" id="activity-feed-list"></div>
+          <div id="activity-feed-list"></div>
         </div>
-      </div>
-
-      <!-- Team Board -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">Team Board</h2>
-            <p class="card-sub">Each partner's niche focus, live sign-ups, streak &amp; points.</p>
-          </div>
-        </div>
-        <div class="grid-3" id="team-roster-grid"></div>
       </div>
     </section>
 
@@ -817,7 +982,7 @@
             <button type="button" class="pill" data-crm-filter="berminat">Interested</button>
             <button type="button" class="pill" data-crm-filter="daftar">Signed Up</button>
           </div>
-          <input type="text" id="crm-search" placeholder="Search studio or niche..." style="max-width:250px;" />
+          <input type="text" id="crm-search" placeholder="Search studio or niche..." style="max-width:240px;" />
         </div>
 
         <div id="crm-list"></div>
@@ -825,60 +990,65 @@
     </section>
 
     <!-- ──────────────────────────────────────────────────────
-         TAB 3: MATERIALS & TEAM UPLOADS
+         TAB 3: MATERIALS (COMPACT COLLAPSIBLE POSTER DRAWERS)
          ────────────────────────────────────────────────────── -->
     <section id="tab-vault" class="tab-panel hidden">
       <div class="card">
         <div class="card-head">
           <div>
             <h2 class="card-title">Promo Materials &amp; Team Uploads</h2>
-            <p class="card-sub">Upload, preview, download, or delete assets here — keep WhatsApp clean.</p>
+            <p class="card-sub">Upload, preview, download, or delete files here instead of WhatsApp.</p>
           </div>
           <button type="button" class="btn btn-primary" id="btn-open-upload-modal">+ Upload Material</button>
         </div>
 
-        <div class="pills" id="vault-filter-pills" style="margin-bottom:16px;">
-          <button type="button" class="pill active" data-vault-filter="all">All Assets</button>
-          <button type="button" class="pill" data-vault-filter="team">Team Uploads</button>
-          <button type="button" class="pill" data-vault-filter="videos">Official Videos</button>
-          <button type="button" class="pill" data-vault-filter="carousel">Carousel Posters</button>
-          <button type="button" class="pill" data-vault-filter="story">Story Posters</button>
-        </div>
-
-        <div id="vault-section-team" style="margin-bottom:24px;">
+        <!-- Team Uploads (Always Front & Center) -->
+        <div style="margin-bottom:20px;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-            <strong style="font-size:13.5px;">Team Uploads (Eqmal · Marwan · Hafiz)</strong>
-            <span class="mono" style="font-size:12px; color:var(--soft);" id="team-mat-count">0 files</span>
+            <strong style="font-size:13px;">Team Uploads (Eqmal · Marwan · Hafiz)</strong>
+            <span class="mono" style="font-size:11.5px; color:var(--soft);" id="team-mat-count">0 files</span>
           </div>
           <div class="media-grid" id="team-materials-grid"></div>
         </div>
 
-        <div id="vault-section-videos" style="margin-bottom:24px;">
-          <strong style="display:block; font-size:13.5px; margin-bottom:10px;">Official Kinetic Videos 9:16 (HD)</strong>
+        <!-- Official Videos (Always visible, compact 3-col) -->
+        <div style="margin-bottom:16px;">
+          <strong style="display:block; font-size:13px; margin-bottom:10px;">Official Kinetic Videos 9:16 (HD)</strong>
           <div class="media-grid" id="official-videos-grid"></div>
         </div>
 
-        <div id="vault-section-carousel" style="margin-bottom:24px;">
-          <strong style="display:block; font-size:13.5px; margin-bottom:10px;">Official Carousel Posters (4:5 · IG / FB / Threads)</strong>
-          <div class="poster-vault-grid" id="official-carousel-grid"></div>
-        </div>
+        <!-- Minimized Collapsible Drawers for 26 Posters so page stays super clean! -->
+        <details class="mini-drawer" style="margin-bottom:10px;">
+          <summary>
+            <span>Official Carousel Posters (4:5 · IG / FB / Threads) <span class="mono" style="color:var(--soft); font-size:11.5px;" id="car-count">· 13 files</span></span>
+            <span class="chev">▼</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="poster-vault-grid" id="official-carousel-grid"></div>
+          </div>
+        </details>
 
-        <div id="vault-section-story">
-          <strong style="display:block; font-size:13.5px; margin-bottom:10px;">Official Story Posters (9:16 · IG Story / WhatsApp / TikTok)</strong>
-          <div class="poster-vault-grid" id="official-story-grid"></div>
-        </div>
+        <details class="mini-drawer" style="margin-bottom:0;">
+          <summary>
+            <span>Official Story Posters (9:16 · Story / Status / TikTok) <span class="mono" style="color:var(--soft); font-size:11.5px;" id="sto-count">· 13 files</span></span>
+            <span class="chev">▼</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="poster-vault-grid" id="official-story-grid"></div>
+          </div>
+        </details>
       </div>
     </section>
 
     <!-- ──────────────────────────────────────────────────────
-         TAB 4: SCRIPTS & PLAYBOOK (NO XIAOHONGSHU!)
+         TAB 4: SCRIPTS
          ────────────────────────────────────────────────────── -->
     <section id="tab-scripts" class="tab-panel hidden">
       <div class="card">
         <div class="card-head">
           <div>
             <h2 class="card-title">Smart Outreach Scripts</h2>
-            <p class="card-sub">Your referral link (<span class="mono" style="color:var(--brand);" id="script-my-ref">-</span>) is automatically inserted into every template.</p>
+            <p class="card-sub">Your referral link (<span class="mono" style="color:var(--brand);" id="script-my-ref">-</span>) is auto-inserted into every script.</p>
           </div>
         </div>
         <div class="grid-2" id="scripts-grid"></div>
@@ -893,17 +1063,17 @@
         <div class="card-head">
           <div>
             <h2 class="card-title">Market Notes &amp; Objections</h2>
-            <p class="card-sub">Log real questions or objections from studios so we can sharpen our product and pitch.</p>
+            <p class="card-sub">Log real questions or objections from studios to improve our pitch and product.</p>
           </div>
         </div>
-        <form id="feedback-form" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
-          <select id="fb-tag" style="width:155px;">
+        <form id="feedback-form" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+          <select id="fb-tag" style="width:150px;">
             <option value="bantahan">Objection</option>
             <option value="soalan">Question</option>
             <option value="idea">Product Idea</option>
             <option value="kemenangan">Win</option>
           </select>
-          <input type="text" id="fb-content" placeholder="Example: Salon asked if they can manage 2 staff schedules..." style="flex:1; min-width:220px;" required />
+          <input type="text" id="fb-content" placeholder="Example: Salon asked if 2 staff can share one page..." style="flex:1; min-width:220px;" required />
           <button type="submit" class="btn btn-primary">Post Note</button>
         </form>
         <div id="feedback-list"></div>
@@ -917,7 +1087,7 @@
       <div class="grid-2">
         <div class="card">
           <h2 class="card-title" style="margin-bottom:4px;">Profile &amp; Niche Focus</h2>
-          <p class="card-sub" style="margin-bottom:14px;">Update your target cluster shown on the Team Board.</p>
+          <p class="card-sub" style="margin-bottom:14px;">Update your target cluster shown on the Team list.</p>
           <form id="cluster-form">
             <div class="form-group">
               <label class="field-label">Username</label>
@@ -933,7 +1103,7 @@
 
         <div class="card">
           <h2 class="card-title" style="margin-bottom:4px;">Change Password</h2>
-          <p class="card-sub" style="margin-bottom:14px;">Stored securely with salted SHA-256 hashing on the server.</p>
+          <p class="card-sub" style="margin-bottom:14px;">Stored securely with salted SHA-256 hashing.</p>
           <form id="pw-form">
             <div class="form-group">
               <label class="field-label">Current Password</label>
@@ -948,12 +1118,11 @@
         </div>
       </div>
 
-      <!-- Founder Panel -->
       <div id="founder-panel" class="card hidden" style="border-color:var(--brand-border);">
         <div class="card-head">
           <div>
             <h2 class="card-title" style="color:var(--brand);">Founder Controls (Eqmal)</h2>
-            <p class="card-sub">Manage sprint targets, reset partner passwords, or restore removed kit assets.</p>
+            <p class="card-sub">Edit sprint goals, reset partner passwords, or restore removed kit files.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-soft btn-sm" id="btn-open-sprint-modal-2">Edit Sprint Goal</button>
@@ -961,7 +1130,7 @@
           </div>
         </div>
         <form id="reset-pw-form" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
-          <div style="width:180px;">
+          <div style="width:170px;">
             <label class="field-label">Team Member</label>
             <select id="reset-target">
               <option value="marwan">Marwan</option>
@@ -979,7 +1148,7 @@
   </main>
 </div>
 
-<!-- MODAL 1: ADD STUDIO TO CRM -->
+<!-- MODAL 1: ADD STUDIO -->
 <div id="modal-crm" class="modal-bg hidden">
   <div class="modal-box">
     <div class="modal-head">
@@ -994,7 +1163,7 @@
       </div>
       <div class="grid-2">
         <div class="form-group">
-          <label class="field-label">Niche / Category</label>
+          <label class="field-label">Niche</label>
           <select id="crm-niche">
             <option>Nail / Lash / Hair</option>
             <option>MUA / Spa</option>
@@ -1044,7 +1213,7 @@
     <form id="upload-form">
       <div class="form-group">
         <label class="field-label">Title</label>
-        <input type="text" id="up-title" placeholder="Example: Salon Promo Video v2 / English Poster" required />
+        <input type="text" id="up-title" placeholder="Example: Salon Promo Video v2" required />
       </div>
       <div class="form-group">
         <label class="field-label">Category</label>
@@ -1065,7 +1234,7 @@
       </div>
       <div id="up-progress-wrap" class="hidden" style="margin-bottom:12px;">
         <div style="font-size:12px; font-weight:700; color:var(--brand);" id="up-progress-text">Uploading...</div>
-        <div class="progress-track" style="height:7px; margin:6px 0 0;"><div class="progress-fill" id="up-progress-bar" style="width:20%;"></div></div>
+        <div class="progress-track" style="height:6px; margin:6px 0 0;"><div class="progress-fill" id="up-progress-bar" style="width:20%;"></div></div>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="btn" data-close-modal="modal-upload">Cancel</button>
@@ -1075,7 +1244,7 @@
   </div>
 </div>
 
-<!-- MODAL 3: EDIT SPRINT (FOUNDER) -->
+<!-- MODAL 3: EDIT SPRINT -->
 <div id="modal-sprint" class="modal-bg hidden">
   <div class="modal-box">
     <div class="modal-head">
@@ -1120,7 +1289,6 @@
   const TOKEN_KEY = 'eqstudio_hq_token';
   let state = null;
   let crmFilter = 'all';
-  let vaultFilter = 'all';
   let estRate = 0.30;
 
   const STATUS_LABELS = {
@@ -1130,40 +1298,20 @@
     daftar: 'Signed Up',
     kiv: 'KIV',
   };
-
-  const TAG_LABELS = {
-    bantahan: 'Objection',
-    soalan: 'Question',
-    idea: 'Product Idea',
-    kemenangan: 'Win',
-  };
-
-  const CAT_LABELS = {
-    video: 'Video',
-    poster: 'Poster',
-    skrip: 'Script',
-    dokumen: 'Doc',
-  };
+  const TAG_LABELS = { bantahan: 'Objection', soalan: 'Question', idea: 'Product Idea', kemenangan: 'Win' };
+  const CAT_LABELS = { video: 'Video', poster: 'Poster', skrip: 'Script', dokumen: 'Doc' };
 
   const OFFICIAL_VIDEOS = [
-    { key: 'vid-promo-30s', title: 'Kinetic Promo Video (30s)', desc: 'Fast hook for IG Reels, TikTok & WhatsApp Status.', date: '30 Dec 2026', file: '/assets/hq-media/videos/promo-30s-vertical-eqstudio.mp4', poster: '/assets/hq-media/story/story-01-cover.png' },
-    { key: 'vid-pov-60s', title: 'Customer POV Workflow (60s)', desc: 'Full client journey: Mini-Website -> QR -> Google Cal -> Self-Reschedule.', date: '30 Dec 2026', file: '/assets/hq-media/videos/customer-pov-60s-vertical-eqstudio.mp4', poster: '/assets/hq-media/story/story-02-mini-website.png' },
-    { key: 'vid-dash-60s', title: 'Owner Dashboard Tour (60s)', desc: 'Full owner walkthrough: Profile, Intake, Chatbox, A4 Invoice & Tax.', date: '30 Dec 2026', file: '/assets/hq-media/videos/tutorial-kinetic-60s-vertical-eqstudio.mp4', poster: '/assets/hq-media/story/story-07-dashboard-laporan.png' },
+    { key: 'vid-promo-30s', title: 'Kinetic Promo Video (30s)', desc: 'Fast hook for Reels, TikTok & Status.', date: '30 Dec 2026', file: '/assets/hq-media/videos/promo-30s-vertical-eqstudio.mp4', poster: '/assets/hq-media/story/story-01-cover.png' },
+    { key: 'vid-pov-60s', title: 'Customer POV Workflow (60s)', desc: 'Mini-Website -> QR -> Google Cal -> Reschedule.', date: '30 Dec 2026', file: '/assets/hq-media/videos/customer-pov-60s-vertical-eqstudio.mp4', poster: '/assets/hq-media/story/story-02-mini-website.png' },
+    { key: 'vid-dash-60s', title: 'Owner Dashboard Tour (60s)', desc: 'Profile, Intake, Chatbox, A4 Invoice & Tax.', date: '30 Dec 2026', file: '/assets/hq-media/videos/tutorial-kinetic-60s-vertical-eqstudio.mp4', poster: '/assets/hq-media/story/story-07-dashboard-laporan.png' },
   ];
 
   const OFFICIAL_POSTERS = [
-    ['01-cover', 'Main Cover'],
-    ['02-mini-website', 'Bio Mini-Website'],
-    ['03-slot-deposit', 'Slots & QR Deposit'],
-    ['04-invois-a4', 'Auto A4 Invoice'],
-    ['05-reminder', 'Auto Reminders'],
-    ['06-pakej-portal', 'Packages & Portal'],
-    ['07-dashboard-laporan', 'Dashboard Overview'],
-    ['08-cta', 'Start Free CTA'],
-    ['09-chatbox', 'Client Chatbox'],
-    ['10-kalendar-sync', 'Google Calendar Sync'],
-    ['11-borang-intake', 'Intake Questions'],
-    ['12-tempahan-portal', 'Self-Reschedule Portal'],
+    ['01-cover', 'Main Cover'], ['02-mini-website', 'Bio Mini-Website'], ['03-slot-deposit', 'Slots & QR Deposit'],
+    ['04-invois-a4', 'Auto A4 Invoice'], ['05-reminder', 'Auto Reminders'], ['06-pakej-portal', 'Packages & Portal'],
+    ['07-dashboard-laporan', 'Dashboard Overview'], ['08-cta', 'Start Free CTA'], ['09-chatbox', 'Client Chatbox'],
+    ['10-kalendar-sync', 'Google Calendar Sync'], ['11-borang-intake', 'Intake Questions'], ['12-tempahan-portal', 'Self-Reschedule'],
     ['13-cashflow-cukai', 'Cash-Flow & Tax'],
   ];
 
@@ -1175,12 +1323,7 @@
     if (!iso) return '—';
     try {
       return new Date(iso).toLocaleString('en-MY', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
+        day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true,
       });
     } catch { return iso; }
   }
@@ -1193,8 +1336,7 @@
     if (mins < 60) return `${mins}m ago`;
     const hrs = Math.floor(mins / 60);
     if (hrs < 24) return `${hrs}h ago`;
-    const days = Math.floor(hrs / 24);
-    return `${days}d ago`;
+    return `${Math.floor(hrs / 24)}d ago`;
   }
 
   function isFollowUpDue(item) {
@@ -1212,12 +1354,8 @@
   }
 
   async function copyText(val, label) {
-    try {
-      await navigator.clipboard.writeText(val);
-      showToast(label || 'Copied to clipboard!');
-    } catch {
-      prompt('Copy this text:', val);
-    }
+    try { await navigator.clipboard.writeText(val); showToast(label || 'Copied!'); }
+    catch { prompt('Copy this text:', val); }
   }
 
   function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
@@ -1228,34 +1366,18 @@
     const tok = getToken();
     if (tok) headers['Authorization'] = 'Bearer ' + tok;
     if (method === 'POST') headers['Content-Type'] = 'application/json';
-    const res = await fetch('/api/hq', {
-      method,
-      headers,
-      body: method === 'POST' ? JSON.stringify(payload || {}) : undefined,
-    });
+    const res = await fetch('/api/hq', { method, headers, body: method === 'POST' ? JSON.stringify(payload || {}) : undefined });
     const data = await res.json().catch(() => ({}));
     if (res.status === 401 && (!payload || payload.action !== 'login')) {
-      setToken('');
-      showLogin();
-      throw new Error(data.error || 'Session expired. Please sign in again.');
+      setToken(''); showLogin();
+      throw new Error(data.error || 'Session expired.');
     }
-    if (!res.ok) {
-      const err = new Error(data.error || 'Request failed.');
-      err.data = data;
-      throw err;
-    }
+    if (!res.ok) throw new Error(data.error || 'Request failed.');
     return data;
   }
 
-  function showLogin() {
-    document.getElementById('app-view').classList.add('hidden');
-    document.getElementById('login-view').classList.remove('hidden');
-  }
-
-  function showApp() {
-    document.getElementById('login-view').classList.add('hidden');
-    document.getElementById('app-view').classList.remove('hidden');
-  }
+  function showLogin() { document.getElementById('app-view').classList.add('hidden'); document.getElementById('login-view').classList.remove('hidden'); }
+  function showApp() { document.getElementById('login-view').classList.add('hidden'); document.getElementById('app-view').classList.remove('hidden'); }
 
   function switchTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
@@ -1270,8 +1392,9 @@
   function updateEstimator() {
     const n = Number(document.getElementById('est-slider').value || 15);
     const rm = (n * 59 * estRate).toFixed(2);
-    document.getElementById('est-monthly-rm').innerHTML = `RM ${rm}<span style="font-size:13px; color:var(--soft); font-weight:600;"> / mo</span>`;
-    document.getElementById('est-studios-label').textContent = `${n} Pro ${n === 1 ? 'studio' : 'studios'}`;
+    document.getElementById('est-monthly-rm').innerHTML = `RM ${rm}<span style="font-size:12px; color:var(--soft); font-weight:600;">/mo</span>`;
+    document.getElementById('est-summary-txt').textContent = `· RM ${rm}/mo`;
+    document.getElementById('est-studios-label').textContent = `${n} Pro ${n === 1 ? 'studio' : 'studios'} (RM 59/mo)`;
   }
 
   function renderAll() {
@@ -1280,7 +1403,7 @@
     const myMom = (momentum && momentum[me.username]) || { checked_in_today: false, current_streak: 0, points: 0, week_dots: [], perks: {} };
 
     document.getElementById('top-user-name').textContent = me.display_name;
-    document.getElementById('top-streak-pill').textContent = `${myMom.current_streak}d streak`;
+    document.getElementById('top-streak-pill').textContent = `${myMom.current_streak}d`;
     document.getElementById('pw-notice').classList.toggle('hidden', !me.must_change_password);
 
     const hasAnn = Boolean(sprint.announcement && sprint.announcement.trim());
@@ -1289,26 +1412,52 @@
     document.getElementById('btn-open-sprint-modal').classList.toggle('hidden', me.role !== 'founder');
     document.getElementById('founder-panel').classList.toggle('hidden', me.role !== 'founder');
 
-    // Quick Links Dropdown Commission Dashboard link
     const ddRakan = document.getElementById('dd-rakan-dash');
-    if (me.rakan_dashboard_url) {
-      ddRakan.href = me.rakan_dashboard_url;
-      ddRakan.classList.remove('hidden');
+    if (me.rakan_dashboard_url) { ddRakan.href = me.rakan_dashboard_url; ddRakan.classList.remove('hidden'); }
+    else { ddRakan.classList.add('hidden'); }
+
+    // Hero Daily Momentum
+    document.getElementById('my-points-badge').textContent = `${myMom.points} pts`;
+    document.getElementById('checkin-streak-badge').textContent = `${myMom.current_streak}-Day Streak`;
+    document.getElementById('week-dots-row').innerHTML = (myMom.week_dots || []).map(d => `
+      <div class="d-dot ${d.done ? 'done' : ''}">${esc(d.label)}<span>${d.done ? '✓' : '·'}</span></div>
+    `).join('');
+
+    const ciBtn = document.getElementById('btn-daily-checkin');
+    if (myMom.checked_in_today) {
+      ciBtn.className = 'btn btn-emerald';
+      ciBtn.textContent = '✓ Checked In Today';
+      ciBtn.disabled = true;
     } else {
-      ddRakan.classList.add('hidden');
+      ciBtn.className = 'btn btn-amber';
+      ciBtn.textContent = '✓ Daily Check-In (+10 pts)';
+      ciBtn.disabled = false;
     }
 
-    // KPIs
+    // Perks drawer summary
+    const p100 = !!(myMom.perks && myMom.perks.pro_unlocked);
+    const p300 = !!(myMom.perks && myMom.perks.lead_priority_unlocked);
+    const p500 = !!(myMom.perks && myMom.perks.bonus_commission_unlocked);
+    const unlockedCount = (p100 ? 1 : 0) + (p300 ? 1 : 0) + (p500 ? 1 : 0);
+    document.getElementById('perks-summary-txt').textContent = `· ${unlockedCount}/3 unlocked (${myMom.points} pts)`;
+    document.getElementById('perk-100').classList.toggle('unlocked', p100);
+    document.getElementById('perk-300').classList.toggle('unlocked', p300);
+    document.getElementById('perk-500').classList.toggle('unlocked', p500);
+    document.getElementById('perk-100-status').textContent = p100 ? '✓ Unlocked' : `${Math.min(myMom.points, 100)} / 100 pts`;
+    document.getElementById('perk-300-status').textContent = p300 ? '✓ Unlocked' : `${Math.min(myMom.points, 300)} / 300 pts`;
+    document.getElementById('perk-500-status').textContent = p500 ? '✓ Unlocked' : `${Math.min(myMom.points, 500)} / 500 pts`;
+
+    // Unified Sprint Metric Strip
     const activeCount = ref_stats.team_active_users || 0;
     const target = sprint.target_signups || 10;
     const pct = Math.min(100, Math.round((activeCount / target) * 100));
     document.getElementById('kpi-team-active').textContent = activeCount;
-    document.getElementById('kpi-sprint-ratio').textContent = `Sprint goal: ${target} studios`;
+    document.getElementById('kpi-sprint-ratio').textContent = `Goal: ${target}`;
     document.getElementById('kpi-team-signups').textContent = ref_stats.team_total_signups || 0;
-    document.getElementById('kpi-team-paid').textContent = `${ref_stats.team_paid_users || 0} paid plans`;
+    document.getElementById('kpi-team-paid').textContent = `${ref_stats.team_paid_users || 0} paid`;
     document.getElementById('kpi-crm-total').textContent = outreach.length;
     const hotCount = outreach.filter(o => ['balas', 'berminat', 'daftar'].includes(o.status)).length;
-    document.getElementById('kpi-crm-hot').textContent = `${hotCount} warm / signed up`;
+    document.getElementById('kpi-crm-hot').textContent = `${hotCount} warm`;
 
     const dEnd = new Date(sprint.sprint_end + 'T23:59:59+08:00');
     const diffDays = Math.max(0, Math.ceil((dEnd - new Date()) / (1000 * 60 * 60 * 24)));
@@ -1320,42 +1469,34 @@
     document.getElementById('sprint-bar').style.width = pct + '%';
     [10, 25, 50, 100].forEach(n => document.getElementById('rm-' + n).classList.toggle('done', activeCount >= n));
 
-    // Daily Momentum & Perks
-    document.getElementById('my-points-badge').textContent = `${myMom.points} pts`;
-    document.getElementById('checkin-streak-badge').textContent = `${myMom.current_streak}-Day Streak`;
-    document.getElementById('week-dots-row').innerHTML = (myMom.week_dots || []).map(d => `
-      <div class="w-dot ${d.done ? 'done' : ''}">
-        <span>${esc(d.label)}</span>
-        <span class="dot-mark">${d.done ? '✓' : '·'}</span>
-      </div>
-    `).join('');
+    // Compact Minimalist Team Roster
+    document.getElementById('team-roster-grid').innerHTML = members.map(m => {
+      const st = (ref_stats.by_code && m.ref_code && ref_stats.by_code[m.ref_code]) || { active_users: 0 };
+      const mom = (momentum && momentum[m.username]) || { current_streak: 0, points: 0 };
+      const init = (m.display_name || m.username || '?')[0].toUpperCase();
+      return `
+        <div class="tc-row">
+          <div class="tc-left">
+            <span class="tc-avatar av-${esc(m.username)}">${esc(init)}</span>
+            <div style="min-width:0;">
+              <div class="tc-name">${esc(m.display_name)}</div>
+              <div class="tc-cluster">${esc(m.cluster_name)}</div>
+            </div>
+          </div>
+          <div class="tc-stats">
+            <span class="mini-stat green">${st.active_users} act</span>
+            <span class="mini-stat amber">${mom.current_streak}d</span>
+            <span class="mini-stat">${mom.points}p</span>
+          </div>
+        </div>
+      `;
+    }).join('');
 
-    const ciBtn = document.getElementById('btn-daily-checkin');
-    if (myMom.checked_in_today) {
-      ciBtn.className = 'btn btn-emerald';
-      ciBtn.textContent = '✓ Checked In Today (+10 pts earned)';
-      ciBtn.disabled = true;
-    } else {
-      ciBtn.className = 'btn btn-primary';
-      ciBtn.textContent = '✓ Daily Check-In (+10 pts)';
-      ciBtn.disabled = false;
-    }
-
-    const p100 = !!(myMom.perks && myMom.perks.pro_unlocked);
-    const p300 = !!(myMom.perks && myMom.perks.lead_priority_unlocked);
-    const p500 = !!(myMom.perks && myMom.perks.bonus_commission_unlocked);
-    document.getElementById('perk-100').classList.toggle('unlocked', p100);
-    document.getElementById('perk-300').classList.toggle('unlocked', p300);
-    document.getElementById('perk-500').classList.toggle('unlocked', p500);
-    document.getElementById('perk-100-status').textContent = p100 ? '✓ Unlocked' : `${Math.min(myMom.points, 100)} / 100 pts`;
-    document.getElementById('perk-300-status').textContent = p300 ? '✓ Unlocked' : `${Math.min(myMom.points, 300)} / 300 pts`;
-    document.getElementById('perk-500-status').textContent = p500 ? '✓ Unlocked' : `${Math.min(myMom.points, 500)} / 500 pts`;
-
-    // Live Activity Feed
+    // Compact Recent Activity (Latest 4)
     const feedEl = document.getElementById('activity-feed-list');
-    const feed = (activity_feed || []).slice(0, 6);
+    const feed = (activity_feed || []).slice(0, 4);
     if (!feed.length) {
-      feedEl.innerHTML = `<div style="color:var(--soft); font-size:13px; padding:12px 0;">No team activity yet. Tap Daily Check-In or add a studio to start!</div>`;
+      feedEl.innerHTML = `<div style="color:var(--soft); font-size:12.5px; padding:10px 0;">No team moves yet. Tap Daily Check-In above to start!</div>`;
     } else {
       feedEl.innerHTML = feed.map(ev => `
         <div class="feed-item">
@@ -1364,28 +1505,6 @@
         </div>
       `).join('');
     }
-
-    // Team Board
-    document.getElementById('team-roster-grid').innerHTML = members.map(m => {
-      const st = (ref_stats.by_code && m.ref_code && ref_stats.by_code[m.ref_code]) || { active_users: 0 };
-      const crmCount = outreach.filter(o => o.owner_username === m.username).length;
-      const mom = (momentum && momentum[m.username]) || { current_streak: 0, points: 0 };
-      return `
-        <div class="kpi">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-            <strong style="font-size:15px;">${esc(m.display_name)}</strong>
-            <span class="badge ${m.role === 'founder' ? 'brand' : ''}">${m.role === 'founder' ? 'Founder' : 'Partner'}</span>
-          </div>
-          <div style="font-size:12px; color:var(--soft); margin-bottom:10px;">${esc(m.cluster_name)}</div>
-          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:5px; text-align:center; background:var(--bg); border-radius:9px; padding:8px 4px;">
-            <div><div class="mono" style="font-weight:800; font-size:14px; color:var(--brand);">${st.active_users}</div><div style="font-size:10px; color:var(--soft);">Active</div></div>
-            <div><div class="mono" style="font-weight:800; font-size:14px;">${crmCount}</div><div style="font-size:10px; color:var(--soft);">CRM</div></div>
-            <div><div class="mono" style="font-weight:800; font-size:14px; color:var(--amber);">${mom.current_streak}d</div><div style="font-size:10px; color:var(--soft);">Streak</div></div>
-            <div><div class="mono" style="font-weight:800; font-size:14px; color:var(--emerald);">${mom.points}</div><div style="font-size:10px; color:var(--soft);">Pts</div></div>
-          </div>
-        </div>
-      `;
-    }).join('');
 
     document.getElementById('acc-username').value = me.username;
     document.getElementById('acc-cluster').value = me.cluster_name || '';
@@ -1409,7 +1528,7 @@
 
     const el = document.getElementById('crm-list');
     if (!list.length) {
-      el.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--soft); font-size:13px;">No studio records here yet. Click <strong>+ Add Studio</strong> to log your first prospect.</div>`;
+      el.innerHTML = `<div style="text-align:center; padding:26px 12px; color:var(--soft); font-size:13px;">No studio records here yet. Click <strong>+ Add Studio</strong> to log a prospect.</div>`;
       return;
     }
 
@@ -1425,7 +1544,7 @@
               ${due ? '<span class="badge due">Follow-up due</span>' : ''}
             </div>
             <div class="crm-meta">${esc(o.niche)} · ${esc(o.channel)} · Owner: <strong>${esc(o.owner_username)}</strong> · ${esc(fmtDateTime(o.created_at))}${o.contact_link ? ' · ' + esc(o.contact_link) : ''}</div>
-            ${o.notes ? `<div style="font-size:12.5px; color:var(--body); margin-top:4px;">${esc(o.notes)}</div>` : ''}
+            ${o.notes ? `<div style="font-size:12px; color:var(--body); margin-top:3px;">${esc(o.notes)}</div>` : ''}
           </div>
           <div class="crm-actions">
             <select class="crm-select" data-crm-status="${esc(o.id)}">
@@ -1439,22 +1558,16 @@
 
     el.querySelectorAll('[data-crm-status]').forEach(sel => {
       sel.addEventListener('change', async () => {
-        try {
-          await api('POST', { action: 'update_outreach', id: sel.dataset.crmStatus, status: sel.value });
-          showToast('CRM status updated!');
-          await refreshBootstrap();
-        } catch (err) { showToast(err.message); }
+        try { await api('POST', { action: 'update_outreach', id: sel.dataset.crmStatus, status: sel.value }); showToast('Status updated!'); await refreshBootstrap(); }
+        catch (err) { showToast(err.message); }
       });
     });
 
     el.querySelectorAll('[data-crm-del]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        if (!confirm('Delete this studio record from CRM?')) return;
-        try {
-          await api('POST', { action: 'delete_outreach', id: btn.dataset.crmDel });
-          showToast('Record deleted.');
-          await refreshBootstrap();
-        } catch (err) { showToast(err.message); }
+        if (!confirm('Delete this studio from CRM?')) return;
+        try { await api('POST', { action: 'delete_outreach', id: btn.dataset.crmDel }); showToast('Deleted.'); await refreshBootstrap(); }
+        catch (err) { showToast(err.message); }
       });
     });
   }
@@ -1463,17 +1576,12 @@
     const hiddenSet = new Set((state.sprint && state.sprint.hidden_official_files) || []);
     const isFounder = state.me.role === 'founder';
 
-    document.getElementById('vault-section-team').classList.toggle('hidden', !(vaultFilter === 'all' || vaultFilter === 'team'));
-    document.getElementById('vault-section-videos').classList.toggle('hidden', !(vaultFilter === 'all' || vaultFilter === 'videos'));
-    document.getElementById('vault-section-carousel').classList.toggle('hidden', !(vaultFilter === 'all' || vaultFilter === 'carousel'));
-    document.getElementById('vault-section-story').classList.toggle('hidden', !(vaultFilter === 'all' || vaultFilter === 'story'));
-
-    // 1. Dynamic Team Uploads (with Delete + Date/Time!)
+    // Team Uploads
     const mats = state.materials || [];
     document.getElementById('team-mat-count').textContent = `${mats.length} ${mats.length === 1 ? 'file' : 'files'}`;
     const teamGrid = document.getElementById('team-materials-grid');
     if (!mats.length) {
-      teamGrid.innerHTML = `<div style="grid-column:1/-1; background:var(--bg); border:1px dashed var(--border-strong); border-radius:12px; padding:22px; text-align:center; color:var(--soft); font-size:13px;">No team uploads yet. Anyone can click <strong>+ Upload Material</strong> above to share new videos, posters, or docs.</div>`;
+      teamGrid.innerHTML = `<div style="grid-column:1/-1; background:var(--bg); border:1px dashed var(--border-strong); border-radius:11px; padding:18px; text-align:center; color:var(--soft); font-size:12.5px;">No team uploads yet. Click <strong>+ Upload Material</strong> above to share new videos, posters, or docs.</div>`;
     } else {
       teamGrid.innerHTML = mats.map(m => {
         const isImg = (m.mime_type || '').startsWith('image/') || /\.(png|jpe?g|webp)$/i.test(m.file_url);
@@ -1484,7 +1592,7 @@
           ? `<video controls playsinline preload="metadata" src="${esc(m.file_url)}"></video>`
           : isImg
             ? `<img src="${esc(m.file_url)}" alt="${esc(m.title)}" loading="lazy" />`
-            : `<div style="color:#FFF; font-family:var(--font-mono); font-size:13px; font-weight:700; padding:12px; text-align:center;">FILE · ${esc((CAT_LABELS[m.category] || m.category).toUpperCase())}</div>`;
+            : `<div style="color:#FFF; font-family:var(--font-mono); font-size:12.5px; font-weight:700; padding:12px;">FILE · ${esc((CAT_LABELS[m.category] || m.category).toUpperCase())}</div>`;
         return `
           <div class="media-card">
             <div class="media-preview">${preview}</div>
@@ -1496,7 +1604,7 @@
                 </div>
                 <div class="media-meta">By <strong>${esc(m.uploaded_by)}</strong>${sizeMb ? ' · ' + sizeMb : ''}</div>
                 <div class="media-date">Uploaded: ${esc(fmtDateTime(m.created_at))}</div>
-                ${m.description ? `<div style="font-size:12px; color:var(--body); margin-top:4px;">${esc(m.description)}</div>` : ''}
+                ${m.description ? `<div style="font-size:11.5px; color:var(--body); margin-top:4px;">${esc(m.description)}</div>` : ''}
               </div>
               <div class="media-foot">
                 <a href="${esc(m.file_url)}" download target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="flex:1;">Download ↓</a>
@@ -1509,24 +1617,18 @@
 
       teamGrid.querySelectorAll('[data-mat-del]').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (!confirm('Delete this material permanently?')) return;
-          try {
-            await api('POST', { action: 'delete_material', id: btn.dataset.matDel });
-            showToast('Material deleted.');
-            await refreshBootstrap();
-          } catch (err) { showToast(err.message); }
+          if (!confirm('Delete this uploaded material permanently?')) return;
+          try { await api('POST', { action: 'delete_material', id: btn.dataset.matDel }); showToast('Deleted.'); await refreshBootstrap(); }
+          catch (err) { showToast(err.message); }
         });
       });
     }
 
-    // 2. Official Videos (with Founder Remove + Date)
+    // Official Videos
     const visibleVids = OFFICIAL_VIDEOS.filter(v => !hiddenSet.has(v.key));
-    const vidGrid = document.getElementById('official-videos-grid');
-    vidGrid.innerHTML = visibleVids.map(v => `
+    document.getElementById('official-videos-grid').innerHTML = visibleVids.map(v => `
       <div class="media-card">
-        <div class="media-preview vertical">
-          <video controls playsinline preload="metadata" poster="${v.poster}" src="${v.file}"></video>
-        </div>
+        <div class="media-preview vertical"><video controls playsinline preload="metadata" poster="${v.poster}" src="${v.file}"></video></div>
         <div class="media-body">
           <div>
             <p class="media-title">${esc(v.title)}</p>
@@ -1541,16 +1643,16 @@
       </div>
     `).join('');
 
-    // 3. Official Carousel Posters
+    // Carousel & Story Drawers
     const visibleCar = OFFICIAL_POSTERS.filter(([slug]) => !hiddenSet.has('car-' + slug));
-    const carGrid = document.getElementById('official-carousel-grid');
-    carGrid.innerHTML = visibleCar.map(([slug, label]) => `
+    document.getElementById('car-count').textContent = `· ${visibleCar.length} files`;
+    document.getElementById('official-carousel-grid').innerHTML = visibleCar.map(([slug, label]) => `
       <div class="media-card">
         <div class="media-preview poster"><img src="/assets/hq-media/carousel/carousel-${slug}.png" alt="${esc(label)}" loading="lazy" /></div>
-        <div class="media-body" style="padding:10px;">
+        <div class="media-body" style="padding:9px;">
           <div>
-            <p class="media-title" style="font-size:12.5px;">${esc(label)}</p>
-            <div class="media-date">Official Kit · 30 Dec 2026</div>
+            <p class="media-title" style="font-size:12px;">${esc(label)}</p>
+            <div class="media-date">30 Dec 2026</div>
           </div>
           <div class="media-foot">
             <a href="/assets/hq-media/carousel/carousel-${slug}.png" download class="btn btn-sm" style="flex:1;">Download ↓</a>
@@ -1560,16 +1662,15 @@
       </div>
     `).join('');
 
-    // 4. Official Story Posters
     const visibleSto = OFFICIAL_POSTERS.filter(([slug]) => !hiddenSet.has('sto-' + slug));
-    const stoGrid = document.getElementById('official-story-grid');
-    stoGrid.innerHTML = visibleSto.map(([slug, label]) => `
+    document.getElementById('sto-count').textContent = `· ${visibleSto.length} files`;
+    document.getElementById('official-story-grid').innerHTML = visibleSto.map(([slug, label]) => `
       <div class="media-card">
         <div class="media-preview vertical"><img src="/assets/hq-media/story/story-${slug}.png" alt="${esc(label)}" loading="lazy" /></div>
-        <div class="media-body" style="padding:10px;">
+        <div class="media-body" style="padding:9px;">
           <div>
-            <p class="media-title" style="font-size:12.5px;">${esc(label)}</p>
-            <div class="media-date">Official Kit · 30 Dec 2026</div>
+            <p class="media-title" style="font-size:12px;">${esc(label)}</p>
+            <div class="media-date">30 Dec 2026</div>
           </div>
           <div class="media-foot">
             <a href="/assets/hq-media/story/story-${slug}.png" download class="btn btn-sm" style="flex:1;">Download ↓</a>
@@ -1581,12 +1682,9 @@
 
     document.querySelectorAll('[data-hide-off]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        if (!confirm('Remove this item from the Materials Vault? (You can restore anytime in Account)')) return;
-        try {
-          await api('POST', { action: 'hide_official_material', file_key: btn.dataset.hideOff });
-          showToast('Item removed from Vault.');
-          await refreshBootstrap();
-        } catch (err) { showToast(err.message); }
+        if (!confirm('Remove this item from Vault? (Can be restored in Account)')) return;
+        try { await api('POST', { action: 'hide_official_material', file_key: btn.dataset.hideOff }); showToast('Removed from Vault.'); await refreshBootstrap(); }
+        catch (err) { showToast(err.message); }
       });
     });
   }
@@ -1597,44 +1695,20 @@
     document.getElementById('script-my-ref').textContent = refUrl;
 
     const scripts = [
-      {
-        tag: 'CLUSTER 1 · ENGLISH (NAIL / LASH / HAIR / SPA)',
-        title: 'Clean SaaS DM — Prevent No-Shows with DuitNow QR',
-        text: `Hi [Studio Name], love your portfolio!\n\nNoticed you're still taking bookings manually via WhatsApp/DM. We built eqstudio.link for Malaysian studios — clients pick their own slot 24/7, pay deposit via DuitNow QR (0% commission), and auto-sync to Google Calendar.\n\nTest the live demo here (no sign-up needed):\n${demoUrl}\n\nStart a free page for your studio anytime:\n${refUrl}`,
-      },
-      {
-        tag: 'CLUSTER 2 · ENGLISH (CAR DETAILING / PET / PILATES / PHOTO)',
-        title: 'Clean SaaS DM — Intake Form & Self-Reschedule',
-        text: `Hi [Studio Name], awesome work!\n\nQuick question — are you still handling bookings and reschedules manually on WhatsApp? eqstudio.link gives service studios a clean booking page with custom intake questions, 0% fee DuitNow QR deposits, Google Calendar 2-way sync & client self-reschedule.\n\nLive preview (no login needed):\n${demoUrl}\n\nFree starter plan here:\n${refUrl}`,
-      },
-      {
-        tag: 'CLUSTER 1 · CASUAL BM (MUA / SALON / SPA)',
-        title: 'BM Outreach — Focus on Saving Time & 0% Commission',
-        text: `Hi [Nama Studio], cantik sangat hasil kerja kat profil ni!\n\nNampak macam booking sekarang masih balas manual kat WhatsApp kan? eqstudio.link mudahkan studio servis Malaysia — pelanggan pilih slot sendiri 24/7, bayar deposit guna DuitNow QR (0% komisen) & auto-sync Google Calendar.\n\nBoleh cuba live demo dulu (tak perlu daftar):\n${demoUrl}\n\nKalau nak cuba buat link percuma untuk studio:\n${refUrl}`,
-      },
-      {
-        tag: 'DAY-3 FOLLOW-UP',
-        title: 'Short & Friendly Follow-Up',
-        text: `Hi [Studio Name], just checking in — did you get a chance to test the live booking demo? Happy to walk you through the 2-minute free setup anytime. Here's the link if you want to try it out: ${refUrl}`,
-      },
-      {
-        tag: 'REELS / TIKTOK / THREADS CAPTION',
-        title: 'Organic Traffic Caption (Pair with 30s Promo Video)',
-        text: `Still answering "Is this slot available?" at 11 PM on WhatsApp?\n\nWith eqstudio.link:\n- Clients book their own slot 24/7\n- DuitNow QR deposit (0% commission)\n- Auto A4 invoices & Google Calendar sync\n- Free to start (no credit card)\n\nTry it free: ${refUrl}`,
-      },
-      {
-        tag: 'OBJECTION HANDLING',
-        title: 'When they say: "I am used to WhatsApp / looks hard to set up"',
-        text: `Totally fair — most studios feel the same at first! Once clients start clicking one link in your bio to lock slots with a deposit, the hours saved every week really add up. Setup takes ~2 minutes and it's free to start, so there's zero risk to test: ${refUrl}`,
-      },
+      { tag: 'CLUSTER 1 · BEAUTY & SALONS (EN)', title: 'Clean SaaS DM — Stop No-Shows with DuitNow QR', text: `Hi [Studio Name], love your portfolio!\n\nNoticed you're still taking bookings manually via WhatsApp/DM. We built eqstudio.link for Malaysian studios — clients pick their own slot 24/7, pay deposit via DuitNow QR (0% commission), and auto-sync to Google Calendar.\n\nTest the live demo here (no sign-up needed):\n${demoUrl}\n\nStart a free page for your studio anytime:\n${refUrl}` },
+      { tag: 'CLUSTER 2 · DETAILING / PETS / FITNESS (EN)', title: 'Clean SaaS DM — Intake Form & Self-Reschedule', text: `Hi [Studio Name], awesome work!\n\nQuick question — are you still handling bookings and reschedules manually on WhatsApp? eqstudio.link gives service studios a clean booking page with custom intake questions, 0% fee DuitNow QR deposits, Google Calendar 2-way sync & client self-reschedule.\n\nLive preview (no login needed):\n${demoUrl}\n\nFree starter plan here:\n${refUrl}` },
+      { tag: 'CLUSTER 1 · CASUAL BM', title: 'BM Outreach — Save Time & 0% Commission', text: `Hi [Nama Studio], cantik sangat hasil kerja kat profil ni!\n\nNampak macam booking sekarang masih balas manual kat WhatsApp kan? eqstudio.link mudahkan studio servis Malaysia — pelanggan pilih slot sendiri 24/7, bayar deposit guna DuitNow QR (0% komisen) & auto-sync Google Calendar.\n\nBoleh cuba live demo dulu (tak perlu daftar):\n${demoUrl}\n\nKalau nak cuba buat link percuma untuk studio:\n${refUrl}` },
+      { tag: 'DAY-3 FOLLOW-UP', title: 'Short Friendly Follow-Up', text: `Hi [Studio Name], just checking in — did you get a chance to test the live booking demo? Happy to walk you through the 2-minute free setup anytime. Here's the link if you want to try it out: ${refUrl}` },
+      { tag: 'REELS / TIKTOK / THREADS CAPTION', title: 'Organic Caption (Pair with 30s Promo Video)', text: `Still answering "Is this slot available?" at 11 PM on WhatsApp?\n\nWith eqstudio.link:\n- Clients book their own slot 24/7\n- DuitNow QR deposit (0% commission)\n- Auto A4 invoices & Google Calendar sync\n- Free to start (no credit card)\n\nTry it free: ${refUrl}` },
+      { tag: 'OBJECTION HANDLING', title: 'When they say: "Used to WhatsApp / looks hard"', text: `Totally fair — most studios feel the same at first! Once clients start clicking one link in your bio to lock slots with a deposit, the hours saved every week really add up. Setup takes ~2 minutes and it's free to start: ${refUrl}` },
     ];
 
     const grid = document.getElementById('scripts-grid');
     grid.innerHTML = scripts.map((s, idx) => `
       <div class="script-card">
         <div>
-          <span class="badge brand" style="margin-bottom:6px;">${esc(s.tag)}</span>
-          <div style="font-weight:800; font-size:14.5px; color:var(--ink);">${esc(s.title)}</div>
+          <span class="badge brand" style="margin-bottom:5px;">${esc(s.tag)}</span>
+          <div style="font-weight:800; font-size:14px; color:var(--ink);">${esc(s.title)}</div>
         </div>
         <div class="script-box">${esc(s.text)}</div>
         <div style="display:flex; justify-content:flex-end;">
@@ -1644,10 +1718,7 @@
     `).join('');
 
     grid.querySelectorAll('[data-copy-script]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = scripts[Number(btn.dataset.copyScript)];
-        copyText(s.text, 'Script copied with your ?ref= link!');
-      });
+      btn.addEventListener('click', () => copyText(scripts[Number(btn.dataset.copyScript)].text, 'Script copied with your ?ref= link!'));
     });
   }
 
@@ -1665,89 +1736,55 @@
           <div class="crm-main">
             <div style="display:flex; gap:6px; align-items:center; margin-bottom:4px; flex-wrap:wrap;">
               <span class="badge ${f.tag === 'kemenangan' ? 'daftar' : f.tag === 'bantahan' ? 'kiv' : 'brand'}">${esc(TAG_LABELS[f.tag] || f.tag)}</span>
-              <span style="font-size:12px; color:var(--soft);">By <strong>${esc(f.author_username)}</strong> · ${esc(fmtDateTime(f.created_at))}</span>
+              <span style="font-size:11.5px; color:var(--soft);">By <strong>${esc(f.author_username)}</strong> · ${esc(fmtDateTime(f.created_at))}</span>
               ${f.resolved ? '<span class="badge daftar">✓ Resolved</span>' : ''}
             </div>
-            <div style="font-size:13.5px; color:${f.resolved ? 'var(--soft)' : 'var(--ink)'}; text-decoration:${f.resolved ? 'line-through' : 'none'};">${esc(f.content)}</div>
+            <div style="font-size:13px; color:${f.resolved ? 'var(--soft)' : 'var(--ink)'}; text-decoration:${f.resolved ? 'line-through' : 'none'};">${esc(f.content)}</div>
           </div>
           <div class="crm-actions">
-            <button type="button" class="btn btn-sm" data-fb-resolve="${esc(f.id)}">${f.resolved ? 'Reopen' : 'Mark Done'}</button>
+            <button type="button" class="btn btn-sm" data-fb-resolve="${esc(f.id)}">${f.resolved ? 'Reopen' : 'Done'}</button>
             ${canDel ? `<button type="button" class="btn btn-sm btn-danger" data-fb-del="${esc(f.id)}">Delete</button>` : ''}
           </div>
         </div>
       `;
     }).join('');
 
-    el.querySelectorAll('[data-fb-resolve]').forEach(b => {
-      b.addEventListener('click', async () => {
-        try {
-          await api('POST', { action: 'toggle_feedback_resolved', id: b.dataset.fbResolve });
-          await refreshBootstrap();
-        } catch (err) { showToast(err.message); }
-      });
-    });
-
-    el.querySelectorAll('[data-fb-del]').forEach(b => {
-      b.addEventListener('click', async () => {
-        if (!confirm('Delete this note?')) return;
-        try {
-          await api('POST', { action: 'delete_feedback', id: b.dataset.fbDel });
-          await refreshBootstrap();
-        } catch (err) { showToast(err.message); }
-      });
-    });
+    el.querySelectorAll('[data-fb-resolve]').forEach(b => b.addEventListener('click', async () => {
+      try { await api('POST', { action: 'toggle_feedback_resolved', id: b.dataset.fbResolve }); await refreshBootstrap(); } catch (err) { showToast(err.message); }
+    }));
+    el.querySelectorAll('[data-fb-del]').forEach(b => b.addEventListener('click', async () => {
+      if (!confirm('Delete this note?')) return;
+      try { await api('POST', { action: 'delete_feedback', id: b.dataset.fbDel }); await refreshBootstrap(); } catch (err) { showToast(err.message); }
+    }));
   }
 
   async function refreshBootstrap() {
-    try {
-      state = await api('GET');
-      showApp();
-      renderAll();
-    } catch (err) {
-      showToast(err.message);
-    }
+    try { state = await api('GET'); showApp(); renderAll(); }
+    catch (err) { showToast(err.message); }
   }
 
-  // ── Dropdown Logic ──
+  // Dropdown
   const ddMenu = document.getElementById('quick-dd-menu');
-  document.getElementById('btn-quick-dd').addEventListener('click', (e) => {
-    e.stopPropagation();
-    ddMenu.classList.toggle('hidden');
-  });
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.dropdown-wrap')) ddMenu.classList.add('hidden');
-  });
+  document.getElementById('btn-quick-dd').addEventListener('click', (e) => { e.stopPropagation(); ddMenu.classList.toggle('hidden'); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.dropdown-wrap')) ddMenu.classList.add('hidden'); });
 
-  // ── Auth & Topbar Events ──
+  // Auth & Nav
   document.getElementById('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const errEl = document.getElementById('login-err');
     const btn = document.getElementById('login-btn');
-    errEl.classList.add('hidden');
-    btn.disabled = true;
-    btn.textContent = 'Signing in...';
+    errEl.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Signing in...';
     try {
-      const res = await api('POST', {
-        action: 'login',
-        username: document.getElementById('login-user').value,
-        password: document.getElementById('login-pass').value,
-      });
+      const res = await api('POST', { action: 'login', username: document.getElementById('login-user').value, password: document.getElementById('login-pass').value });
       setToken(res.token);
       document.getElementById('login-pass').value = '';
       await refreshBootstrap();
     } catch (err) {
-      errEl.textContent = err.message || 'Sign in failed.';
-      errEl.classList.remove('hidden');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Sign In →';
-    }
+      errEl.textContent = err.message || 'Sign in failed.'; errEl.classList.remove('hidden');
+    } finally { btn.disabled = false; btn.textContent = 'Sign In →'; }
   });
 
-  function doCopyRef() {
-    ddMenu.classList.add('hidden');
-    copyText(myRefLink(), 'Referral link copied!');
-  }
+  function doCopyRef() { ddMenu.classList.add('hidden'); copyText(myRefLink(), 'Referral link copied!'); }
   document.getElementById('btn-nav-copy-ref').addEventListener('click', doCopyRef);
   document.getElementById('dd-copy-ref').addEventListener('click', doCopyRef);
   document.getElementById('dd-refresh').addEventListener('click', () => { ddMenu.classList.add('hidden'); refreshBootstrap(); showToast('Refreshed!'); });
@@ -1756,33 +1793,23 @@
   document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.querySelectorAll('[data-jump-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab)));
 
-  // Daily Check-In (1-Tap)
   document.getElementById('btn-daily-checkin').addEventListener('click', async () => {
-    try {
-      await api('POST', { action: 'daily_checkin' });
-      showToast('Checked in! +10 pts added to your streak.');
-      await refreshBootstrap();
-    } catch (err) { showToast(err.message); }
+    try { await api('POST', { action: 'daily_checkin' }); showToast('Checked in! +10 pts added.'); await refreshBootstrap(); }
+    catch (err) { showToast(err.message); }
   });
 
-  // Estimator
   document.getElementById('est-slider').addEventListener('input', updateEstimator);
-  document.querySelectorAll('[data-est-rate]').forEach(p => {
-    p.addEventListener('click', () => {
-      estRate = Number(p.dataset.estRate);
-      document.querySelectorAll('[data-est-rate]').forEach(x => x.classList.toggle('active', x === p));
-      updateEstimator();
-    });
-  });
+  document.querySelectorAll('[data-est-rate]').forEach(p => p.addEventListener('click', () => {
+    estRate = Number(p.dataset.estRate);
+    document.querySelectorAll('[data-est-rate]').forEach(x => x.classList.toggle('active', x === p));
+    updateEstimator();
+  }));
 
-  // CRM
-  document.querySelectorAll('[data-crm-filter]').forEach(p => {
-    p.addEventListener('click', () => {
-      crmFilter = p.dataset.crmFilter;
-      document.querySelectorAll('[data-crm-filter]').forEach(x => x.classList.toggle('active', x === p));
-      renderCRM();
-    });
-  });
+  document.querySelectorAll('[data-crm-filter]').forEach(p => p.addEventListener('click', () => {
+    crmFilter = p.dataset.crmFilter;
+    document.querySelectorAll('[data-crm-filter]').forEach(x => x.classList.toggle('active', x === p));
+    renderCRM();
+  }));
   document.getElementById('crm-search').addEventListener('input', renderCRM);
 
   document.getElementById('btn-open-crm-modal').addEventListener('click', () => {
@@ -1795,35 +1822,14 @@
     e.preventDefault();
     const warn = document.getElementById('crm-dup-warn');
     const btn = document.getElementById('crm-submit-btn');
-    warn.classList.add('hidden');
-    btn.disabled = true;
+    warn.classList.add('hidden'); btn.disabled = true;
     try {
-      await api('POST', {
-        action: 'add_outreach',
-        studio_name: document.getElementById('crm-studio').value,
-        niche: document.getElementById('crm-niche').value,
-        channel: document.getElementById('crm-channel').value,
-        contact_link: document.getElementById('crm-contact').value,
-        notes: document.getElementById('crm-notes').value,
-      });
+      await api('POST', { action: 'add_outreach', studio_name: document.getElementById('crm-studio').value, niche: document.getElementById('crm-niche').value, channel: document.getElementById('crm-channel').value, contact_link: document.getElementById('crm-contact').value, notes: document.getElementById('crm-notes').value });
       document.getElementById('modal-crm').classList.add('hidden');
-      showToast('Studio saved to CRM (+15 pts)!');
+      showToast('Studio saved (+15 pts)!');
       await refreshBootstrap();
-    } catch (err) {
-      warn.textContent = err.message;
-      warn.classList.remove('hidden');
-    } finally {
-      btn.disabled = false;
-    }
-  });
-
-  // Vault
-  document.querySelectorAll('[data-vault-filter]').forEach(p => {
-    p.addEventListener('click', () => {
-      vaultFilter = p.dataset.vaultFilter;
-      document.querySelectorAll('[data-vault-filter]').forEach(x => x.classList.toggle('active', x === p));
-      renderVault();
-    });
+    } catch (err) { warn.textContent = err.message; warn.classList.remove('hidden'); }
+    finally { btn.disabled = false; }
   });
 
   document.getElementById('btn-open-upload-modal').addEventListener('click', () => {
@@ -1842,100 +1848,52 @@
     const progTxt = document.getElementById('up-progress-text');
     const file = document.getElementById('up-file').files?.[0];
     errEl.classList.add('hidden');
-
     if (!file) { errEl.textContent = 'Please select a file.'; errEl.classList.remove('hidden'); return; }
     if (file.size > 26214400) { errEl.textContent = 'File exceeds 25 MB limit.'; errEl.classList.remove('hidden'); return; }
 
-    btn.disabled = true;
-    progWrap.classList.remove('hidden');
-    progBar.style.width = '25%';
-    progTxt.textContent = 'Preparing secure upload...';
-
+    btn.disabled = true; progWrap.classList.remove('hidden'); progBar.style.width = '25%'; progTxt.textContent = 'Preparing upload...';
     try {
       const signed = await api('POST', { action: 'create_upload_url', filename: file.name, file_size: file.size });
-      progBar.style.width = '55%';
-      progTxt.textContent = 'Uploading file to storage...';
-
-      const putRes = await fetch(signed.upload_url, {
-        method: 'PUT',
-        headers: { 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' },
-        body: file,
-      });
+      progBar.style.width = '55%'; progTxt.textContent = 'Uploading file...';
+      const putRes = await fetch(signed.upload_url, { method: 'PUT', headers: { 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' }, body: file });
       if (!putRes.ok) throw new Error('Upload failed (' + putRes.status + ').');
-
-      progBar.style.width = '85%';
-      progTxt.textContent = 'Saving to Materials Vault...';
-
-      await api('POST', {
-        action: 'register_material',
-        title: document.getElementById('up-title').value,
-        category: document.getElementById('up-cat').value,
-        description: document.getElementById('up-desc').value,
-        file_url: signed.public_url,
-        storage_path: signed.storage_path,
-        mime_type: file.type,
-        file_size: file.size,
-      });
-
+      progBar.style.width = '85%'; progTxt.textContent = 'Saving to Vault...';
+      await api('POST', { action: 'register_material', title: document.getElementById('up-title').value, category: document.getElementById('up-cat').value, description: document.getElementById('up-desc').value, file_url: signed.public_url, storage_path: signed.storage_path, mime_type: file.type, file_size: file.size });
       progBar.style.width = '100%';
       document.getElementById('modal-upload').classList.add('hidden');
-      showToast('Material uploaded (+10 pts)!');
+      showToast('Uploaded (+10 pts)!');
       await refreshBootstrap();
-    } catch (err) {
-      errEl.textContent = err.message || 'Upload failed.';
-      errEl.classList.remove('hidden');
-    } finally {
-      btn.disabled = false;
-      progWrap.classList.add('hidden');
-    }
+    } catch (err) { errEl.textContent = err.message || 'Upload failed.'; errEl.classList.remove('hidden'); }
+    finally { btn.disabled = false; progWrap.classList.add('hidden'); }
   });
 
-  // Market Notes
   document.getElementById('feedback-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    try {
-      await api('POST', { action: 'add_feedback', tag: document.getElementById('fb-tag').value, content: document.getElementById('fb-content').value });
-      document.getElementById('fb-content').value = '';
-      showToast('Market note posted!');
-      await refreshBootstrap();
-    } catch (err) { showToast(err.message); }
+    try { await api('POST', { action: 'add_feedback', tag: document.getElementById('fb-tag').value, content: document.getElementById('fb-content').value }); document.getElementById('fb-content').value = ''; showToast('Note posted!'); await refreshBootstrap(); }
+    catch (err) { showToast(err.message); }
   });
 
-  // Account & Founder Controls
   document.getElementById('cluster-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    try {
-      await api('POST', { action: 'update_cluster', cluster_name: document.getElementById('acc-cluster').value });
-      showToast('Niche focus saved!');
-      await refreshBootstrap();
-    } catch (err) { showToast(err.message); }
+    try { await api('POST', { action: 'update_cluster', cluster_name: document.getElementById('acc-cluster').value }); showToast('Focus saved!'); await refreshBootstrap(); }
+    catch (err) { showToast(err.message); }
   });
 
   document.getElementById('pw-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    try {
-      await api('POST', { action: 'change_password', current_password: document.getElementById('pw-cur').value, new_password: document.getElementById('pw-new').value });
-      document.getElementById('pw-form').reset();
-      showToast('Password updated!');
-      await refreshBootstrap();
-    } catch (err) { showToast(err.message); }
+    try { await api('POST', { action: 'change_password', current_password: document.getElementById('pw-cur').value, new_password: document.getElementById('pw-new').value }); document.getElementById('pw-form').reset(); showToast('Password updated!'); await refreshBootstrap(); }
+    catch (err) { showToast(err.message); }
   });
 
   document.getElementById('reset-pw-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    try {
-      await api('POST', { action: 'founder_reset_password', target_username: document.getElementById('reset-target').value, new_password: document.getElementById('reset-new-pw').value });
-      document.getElementById('reset-new-pw').value = '';
-      showToast('Partner password reset!');
-    } catch (err) { showToast(err.message); }
+    try { await api('POST', { action: 'founder_reset_password', target_username: document.getElementById('reset-target').value, new_password: document.getElementById('reset-new-pw').value }); document.getElementById('reset-new-pw').value = ''; showToast('Password reset!'); }
+    catch (err) { showToast(err.message); }
   });
 
   document.getElementById('btn-restore-official').addEventListener('click', async () => {
-    try {
-      await api('POST', { action: 'restore_official_materials' });
-      showToast('All official kit items restored!');
-      await refreshBootstrap();
-    } catch (err) { showToast(err.message); }
+    try { await api('POST', { action: 'restore_official_materials' }); showToast('Official kit restored!'); await refreshBootstrap(); }
+    catch (err) { showToast(err.message); }
   });
 
   function openSprintModal() {
@@ -1953,26 +1911,15 @@
   document.getElementById('sprint-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
-      await api('POST', {
-        action: 'update_sprint',
-        sprint_title: document.getElementById('sp-title').value,
-        target_signups: Number(document.getElementById('sp-target').value),
-        sprint_start: document.getElementById('sp-start').value,
-        sprint_end: document.getElementById('sp-end').value,
-        announcement: document.getElementById('sp-announce').value,
-      });
+      await api('POST', { action: 'update_sprint', sprint_title: document.getElementById('sp-title').value, target_signups: Number(document.getElementById('sp-target').value), sprint_start: document.getElementById('sp-start').value, sprint_end: document.getElementById('sp-end').value, announcement: document.getElementById('sp-announce').value });
       document.getElementById('modal-sprint').classList.add('hidden');
       showToast('Sprint updated!');
       await refreshBootstrap();
     } catch (err) { showToast(err.message); }
   });
 
-  document.querySelectorAll('[data-close-modal]').forEach(btn => {
-    btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.add('hidden'));
-  });
-  document.querySelectorAll('.modal-bg').forEach(bg => {
-    bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.add('hidden'); });
-  });
+  document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.add('hidden')));
+  document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.add('hidden'); }));
 
   if (getToken()) refreshBootstrap();
   else showLogin();

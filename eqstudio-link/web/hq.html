@@ -918,22 +918,27 @@
 
         <details class="mini-drawer blue-tint">
           <summary>
-            <span>Income Estimator <span class="mono" style="font-weight:700; color:var(--blue);" id="est-summary-txt">· RM 265.50/mo</span></span>
+            <span>Income Estimator <span class="mono" style="font-weight:700; color:var(--blue);" id="est-summary-txt">· RM 220.50/mo</span></span>
             <span class="chev">▼</span>
           </summary>
           <div class="drawer-body">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
-              <span class="est-val" id="est-monthly-rm">RM 265.50<span style="font-size:12px; color:var(--soft); font-weight:600;">/mo</span></span>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="est-val" id="est-monthly-rm">RM 220.50<span style="font-size:12px; color:var(--soft); font-weight:600;">/mo</span></span>
               <div class="pills" id="est-tier-pills">
                 <button type="button" class="pill active" data-est-rate="0.30">30%</button>
                 <button type="button" class="pill" data-est-rate="0.35">35%</button>
                 <button type="button" class="pill" data-est-rate="0.40">40%</button>
               </div>
             </div>
+            <div class="pills" id="est-plan-pills" style="margin-bottom:6px;">
+              <button type="button" class="pill" data-est-plan="39" data-est-plan-label="Solo Lite">Solo Lite · RM39</button>
+              <button type="button" class="pill active" data-est-plan="49" data-est-plan-label="Lite + Pro mix">50/50 Mix · RM49</button>
+              <button type="button" class="pill" data-est-plan="59" data-est-plan-label="Studio Pro">Studio Pro · RM59</button>
+            </div>
             <input type="range" class="est-range" id="est-slider" min="1" max="50" value="15" />
-            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--soft);">
-              <span id="est-studios-label" class="mono">15 Pro studios (RM 59/mo)</span>
-              <span>Passive recurring</span>
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:11px; color:var(--soft);">
+              <span id="est-studios-label" class="mono">15 paid studios (Lite + Pro mix · RM49/mo)</span>
+              <span>Applies to both Solo Lite &amp; Studio Pro</span>
             </div>
           </div>
         </details>
@@ -1290,6 +1295,8 @@
   let state = null;
   let crmFilter = 'all';
   let estRate = 0.30;
+  let estPlanPrice = 49;
+  let estPlanLabel = 'Lite + Pro mix';
 
   const STATUS_LABELS = {
     dihubungi: 'Contacted',
@@ -1391,10 +1398,10 @@
 
   function updateEstimator() {
     const n = Number(document.getElementById('est-slider').value || 15);
-    const rm = (n * 59 * estRate).toFixed(2);
+    const rm = (n * estPlanPrice * estRate).toFixed(2);
     document.getElementById('est-monthly-rm').innerHTML = `RM ${rm}<span style="font-size:12px; color:var(--soft); font-weight:600;">/mo</span>`;
     document.getElementById('est-summary-txt').textContent = `· RM ${rm}/mo`;
-    document.getElementById('est-studios-label').textContent = `${n} Pro ${n === 1 ? 'studio' : 'studios'} (RM 59/mo)`;
+    document.getElementById('est-studios-label').textContent = `${n} paid ${n === 1 ? 'studio' : 'studios'} (${estPlanLabel} · RM${estPlanPrice}/mo)`;
   }
 
   function renderAll() {
@@ -1802,6 +1809,12 @@
   document.querySelectorAll('[data-est-rate]').forEach(p => p.addEventListener('click', () => {
     estRate = Number(p.dataset.estRate);
     document.querySelectorAll('[data-est-rate]').forEach(x => x.classList.toggle('active', x === p));
+    updateEstimator();
+  }));
+  document.querySelectorAll('[data-est-plan]').forEach(p => p.addEventListener('click', () => {
+    estPlanPrice = Number(p.dataset.estPlan);
+    estPlanLabel = p.dataset.estPlanLabel || 'Paid';
+    document.querySelectorAll('[data-est-plan]').forEach(x => x.classList.toggle('active', x === p));
     updateEstimator();
   }));
 
